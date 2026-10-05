@@ -47,6 +47,30 @@ async function boot(page){
   await expect(page.locator('#stage-title')).toContainText('Orientation to the Path');
 }
 
+test('approved phone layout preserves readable labels and usable touch targets in every mode',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await boot(page);
+  for(const theme of ['day','twilight','night']){
+    await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+    await page.getByRole('button',{name:'Today',exact:true}).click();
+    for(const selector of ['#menu-button','#theme-cycle','.ascend-accessible-entry']){
+      const box=await page.locator(selector).boundingBox();
+      expect(box?.height,`${theme}: ${selector} touch height`).toBeGreaterThanOrEqual(44);
+    }
+    for(const button of await page.locator('.bottom-nav button').all()){
+      expect(await button.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(12);
+    }
+    await page.getByRole('button',{name:'Path',exact:true}).click();
+    await expect(page.locator('.path-orientation')).toBeVisible();
+    for(const selector of ['.path-orientation small','.path-orientation strong','.month-copy strong','.month-state']){
+      for(const label of await page.locator(selector).all()){
+        expect(await label.evaluate(node=>parseFloat(getComputedStyle(node).fontSize)),`${theme}: ${selector}`).toBeGreaterThanOrEqual(12);
+      }
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),`${theme}: horizontal overflow`).toBe(true);
+  }
+});
+
 test('empty Journal never persists and meaningful Journal persists remotely when authenticated',async({page})=>{
   await boot(page);
   await page.getByRole('button',{name:'Journal',exact:true}).click();

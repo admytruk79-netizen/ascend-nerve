@@ -38,7 +38,7 @@ body.ascend-master-ui #me .rhythm-card p,
 body.ascend-master-ui #me .auth-card p,
 body.ascend-master-ui #me .mirror-content{
   color:var(--asc-muted)!important;
-  font-size:12px!important;
+  font-size:14px!important;
   line-height:1.55!important;
 }
 
