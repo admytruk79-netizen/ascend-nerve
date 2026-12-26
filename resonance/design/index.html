@@ -1,0 +1,3034 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Resonance Cards</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1116;--panel:#141e25;--text:#f1e9d9;--muted:#b9c0bb;--gold:#d6b77a;--red:#c93a40;--teal:#7fa6a3;--line:#33424a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#1d3235,transparent 45%),var(--bg);color:var(--text);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:1240px;margin:auto;padding:20px}h1,h2{font-family:Georgia,serif;font-weight:400}button,input,select{font:inherit;min-height:48px}button{border:1px solid var(--line);background:#17232b;color:var(--text);border-radius:14px;padding:10px 16px;cursor:pointer}button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -3px var(--red);color:#ffe9b8}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.diamond{width:150px;height:150px;transform:rotate(45deg);border:2px solid var(--gold);border-radius:18px;background:linear-gradient(135deg,#ffffff22,#ffffff05);backdrop-filter:blur(14px)}.diamond span{display:block;transform:rotate(-45deg);font-family:Georgia,serif;font-size:20px}.diamond b{color:var(--red)}
+.status{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.card{padding:0;overflow:hidden;text-align:left}.card img{width:100%;display:block;aspect-ratio:2/3}.card div{padding:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}label{display:block;margin-bottom:8px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--gold)}select{width:100%;background:#17232b;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px}
+@media(max-width:640px){main{padding:14px}.hero{grid-template-columns:1fr}.diamond{width:118px;height:118px;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><main>
+<header class="hero"><div><p>ASCEND · RESONANCE CARDS</p><h1>One system. Its organs. Its cards.</h1><p>Press the diamond once to choose a system. Press again to raise intensity. Or use the slider.</p><p class="status" id="status" role="status">Step 1 of 3 · Choose a bodily system</p></div>
+<button class="diamond" id="diamond" aria-label="Press once to choose system, press again to raise intensity"><span>Resonance<br><b>◆</b></span></button></header>
+<section><h2>1 · Bodily system</h2><div class="chips" id="systems"></div>
+<h2>2 · Organ within the system</h2><div class="chips" id="organs"></div>
+<div class="controls"><div class="panel"><label for="level">3 · Intensity <output id="levelOut">3.0</output></label><input id="level" type="range" min="0" max="9" step="0.1" value="3"><p>Still ← → Immersive. Visual and sound presentation only.</p></div>
+<div class="panel"><label for="sound">Natural sound</label><select id="sound"><option value="off">Silent</option><option value="rain">Rain</option><option value="sea">Sea</option><option value="wind">Wind</option><option value="drum">Low drum</option></select><button id="soundBtn">Play sound</button></div>
+<div class="panel"><h3>Wearable</h3><p id="wearStatus">Not connected · optional, read only</p><label><input type="checkbox" checked> Heart rate</label><label><input type="checkbox"> HRV</label><label><input type="checkbox"> Sleep</label><button id="wearBtn">Connect wearable</button></div></div>
+<h2 id="deckTitle">Cards</h2><div class="grid" id="deck"></div></section></main>
+<script>
+const DATA={
+  "name": "Resonance Cards",
+  "count": 108,
+  "masterSlots": [
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "systems": {
+    "nervous": {
+      "label": "Nervous",
+      "motif": "bezkonechnyk",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "count": 23
+    },
+    "digestive": {
+      "label": "Digestive",
+      "motif": "sown field",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "count": 19
+    },
+    "endocrine": {
+      "label": "Endocrine",
+      "motif": "ruzha",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "count": 13
+    },
+    "circulatory": {
+      "label": "Circulatory",
+      "motif": "kalyna",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "count": 11
+    },
+    "musculoskeletal": {
+      "label": "Musculoskeletal",
+      "motif": "oak",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "count": 10
+    },
+    "immune": {
+      "label": "Immune",
+      "motif": "protection diamond",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "count": 9
+    },
+    "urinary": {
+      "label": "Urinary",
+      "motif": "wave",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "count": 8
+    },
+    "respiratory": {
+      "label": "Respiratory",
+      "motif": "mirrored birds",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "count": 7
+    },
+    "reproductive": {
+      "label": "Reproductive",
+      "motif": "Petrykivka flower",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "count": 5
+    },
+    "integumentary": {
+      "label": "Skin",
+      "motif": "rushnyk border",
+      "soundBed": "rain",
+      "breath": "4\u20134",
+      "count": 3
+    }
+  },
+  "cards": [
+    {
+      "id": 1,
+      "title": "The Flame Of Purity",
+      "phrase": "Ancient wisdom flows through the threshold of now",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/001.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 2,
+      "title": "Cosmic Harmony",
+      "phrase": "Balance emerges from the dance of opposites",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/002.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 3,
+      "title": "The Spiral of Wisdom",
+      "phrase": "Consciousness expands through sacred geometry",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/003.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 4,
+      "title": "Celestial Awakening",
+      "phrase": "Divine light blossoms within sacred structure",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        13,
+        100
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/004.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 5,
+      "title": "Flame of Glory",
+      "phrase": "Pure consciousness rises from earthly foundations",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/005.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 6,
+      "title": "Boundless Cycle",
+      "phrase": "Unity reveals itself through infinite expressions",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        13,
+        100,
+        4
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/006.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 7,
+      "title": "The Dormant Spirit",
+      "phrase": "New universes birth from sacred potential",
+      "primaryDomain": "reproductive",
+      "anatomicalFocus": "reproductive organs",
+      "system": "reproductive",
+      "secondaryDomains": [
+        "endocrine"
+      ],
+      "gesture": "potential",
+      "operations": [],
+      "complementaryKeys": [
+        85,
+        93,
+        76
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Reproductive",
+      "motif": "Petrykivka flower",
+      "motifMeaning": "life in bloom",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/007.svg",
+      "plainLabel": "Reproductive \u00b7 reproductive"
+    },
+    {
+      "id": 8,
+      "title": "The Radiant Source",
+      "phrase": "Pure awareness illuminates all existence",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/008.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 9,
+      "title": "The Rainbow Feather",
+      "phrase": "Spectrum consciousness unfolds in divine harmony",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/009.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 10,
+      "title": "The Solar Axis",
+      "phrase": "Love radiates through infinite dimensions",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        24,
+        95,
+        2
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/010.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 11,
+      "title": "The Star Of Justice",
+      "phrase": "Perfect balance illuminates the sacred intersection",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        40,
+        80
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/011.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 12,
+      "title": "The Voice Of Silence",
+      "phrase": "Universal intelligence flows through neural pathways of light",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        38,
+        67,
+        3
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/012.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 13,
+      "title": "The Crown Of Radiance",
+      "phrase": "Divine blueprints manifest through inner order",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        100,
+        4
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/013.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 14,
+      "title": "The Lotus of Renewal",
+      "phrase": "Purity emerges from the depths of experience",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        43,
+        106,
+        15
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/014.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 15,
+      "title": "The Pillar of Spirit",
+      "phrase": "Healing waters flow through channels of renewal",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/015.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 16,
+      "title": "The Emerald Order",
+      "phrase": "Sacred geometry activates multilayer awareness",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        13,
+        100
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/016.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 17,
+      "title": "The Bridge Between Worlds",
+      "phrase": "Divine symmetry flows through the vertical spine of being",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "reconnection"
+      ],
+      "complementaryKeys": [
+        20,
+        59,
+        45
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/017.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 18,
+      "title": "The Root Of Shadow",
+      "phrase": "In the marriage of opposing forces, wholeness is born",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        72
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/018.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 19,
+      "title": "The Tree Of Emanations",
+      "phrase": "Each possibility contains the seed of all others",
+      "primaryDomain": "bones",
+      "anatomicalFocus": "bones and joints",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "muscles"
+      ],
+      "gesture": "structure",
+      "operations": [
+        "consolidation"
+      ],
+      "complementaryKeys": [
+        69,
+        103,
+        46
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/019.svg",
+      "plainLabel": "Musculoskeletal \u00b7 bones"
+    },
+    {
+      "id": 20,
+      "title": "The Spine of Crystalline Wisdom",
+      "phrase": "Sacred geometry flows through the channel of your being",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "alignment"
+      ],
+      "complementaryKeys": [
+        17,
+        59,
+        45
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/020.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 21,
+      "title": "The Sacred Polarity",
+      "phrase": "The spectrum of creation lives in your energy centers",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        40,
+        80
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/021.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 22,
+      "title": "The Radiant Crown",
+      "phrase": "Where two circles meet, the eternal mystery is revealed",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/022.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 23,
+      "title": "The Veil of Maya",
+      "phrase": "What melts away reveals what cannot be destroyed",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        31,
+        78,
+        1
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/023.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 24,
+      "title": "The Sphere of Harmony",
+      "phrase": "Balancing forces, the sphere of harmony aligned with cosmic devotion",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [
+        "settling"
+      ],
+      "complementaryKeys": [
+        10,
+        95,
+        2
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/024.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 25,
+      "title": "The Prismatic Stream",
+      "phrase": "Flowing current embodying divine glory and destiny",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        40,
+        80,
+        11
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/025.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 26,
+      "title": "The Temporal Mirage",
+      "phrase": "Time as both the binding illusion and eternal essence",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        34,
+        70,
+        33
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/026.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 27,
+      "title": "The Alchemical Hourglass",
+      "phrase": "Surrender to the sacred constriction that births immortal essence",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/027.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 28,
+      "title": "The Radiant Flame",
+      "phrase": "Central fire bursting outward as divine illumination",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/028.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 29,
+      "title": "The Primordial Spark",
+      "phrase": "The divine spark of wisdom, origin of creation and consciousness",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        13,
+        100
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/029.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 30,
+      "title": "The New Order",
+      "phrase": "Order and renewal through divine truth.",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        72
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/030.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 31,
+      "title": "The Holy Fire",
+      "phrase": "The eternal flame as mediator between spirit and matter.",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        78,
+        1
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/031.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 32,
+      "title": "The Phoenix Gateway",
+      "phrase": "Flame rising as the strength of divine sovereignty",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/032.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 33,
+      "title": "The Inner Compass",
+      "phrase": "The inner guidance of humility and attunement.",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        26,
+        34,
+        70
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/033.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 34,
+      "title": "The Cosmic Cycle",
+      "phrase": "The cycles of time reflecting divine perfection.",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        26,
+        70,
+        33
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/034.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 35,
+      "title": "The Solar Storm",
+      "phrase": "From stillness, infinite movement; from movement, perfect stillness",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [
+        "expansion"
+      ],
+      "complementaryKeys": [
+        77,
+        86,
+        47
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/035.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 36,
+      "title": "The Crystalline Silence",
+      "phrase": "In the geometry of stillness, all questions find their answer",
+      "primaryDomain": "skin",
+      "anatomicalFocus": "skin",
+      "system": "integumentary",
+      "secondaryDomains": [
+        "immune"
+      ],
+      "gesture": "containment",
+      "operations": [
+        "settling"
+      ],
+      "complementaryKeys": [
+        98,
+        108
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Skin",
+      "motif": "rushnyk border",
+      "motifMeaning": "woven boundary",
+      "soundBed": "rain",
+      "breath": "4\u20134",
+      "artwork": "artworks/036.svg",
+      "plainLabel": "Skin \u00b7 skin"
+    },
+    {
+      "id": 37,
+      "title": "The Integrity",
+      "phrase": "Guardian of vows and the embodiment of trust",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/037.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 38,
+      "title": "The Illuminating Consciousness",
+      "phrase": "Radiance awakening the higher vision.",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        67,
+        3
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/038.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 39,
+      "title": "The Star Navigator",
+      "phrase": "Striving upward through trials with noble thought",
+      "primaryDomain": "muscles",
+      "anatomicalFocus": "muscles and connective tissue",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "bones",
+        "spine"
+      ],
+      "gesture": "movement",
+      "operations": [],
+      "complementaryKeys": [
+        51,
+        75,
+        99
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/039.svg",
+      "plainLabel": "Musculoskeletal \u00b7 muscles"
+    },
+    {
+      "id": 40,
+      "title": "The Cosmic Harbor",
+      "phrase": "The stillness of waters mirroring cosmic order.",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        80,
+        11
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/040.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 41,
+      "title": "The Sacred Flame Rise",
+      "phrase": "From deep earth, through dark water, into bright stars",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/041.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 42,
+      "title": "The Source of Guidance",
+      "phrase": "The supreme guiding intelligence at the center of all.",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/042.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 43,
+      "title": "The Inner Sanctuary",
+      "phrase": "In the depths of stillness, golden light awakens",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [
+        "settling"
+      ],
+      "complementaryKeys": [
+        14,
+        106,
+        15
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/043.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 44,
+      "title": "The Divine Descent",
+      "phrase": "Heaven's light seeks the prepared vessel",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        71,
+        72,
+        18
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/044.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 45,
+      "title": "The Axis Of Light",
+      "phrase": "All directions converge at the center of being",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "alignment"
+      ],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/045.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 46,
+      "title": "The Shards Of Revelation",
+      "phrase": "From unity comes infinite creative expression",
+      "primaryDomain": "bones",
+      "anatomicalFocus": "bones and joints",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "muscles"
+      ],
+      "gesture": "structure",
+      "operations": [],
+      "complementaryKeys": [
+        19,
+        69,
+        103
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/046.svg",
+      "plainLabel": "Musculoskeletal \u00b7 bones"
+    },
+    {
+      "id": 47,
+      "title": "The Cosmic Weaver",
+      "phrase": "Mind dissolves into the fabric of space itself",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [
+        "reconnection"
+      ],
+      "complementaryKeys": [
+        35,
+        77,
+        86
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/047.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 48,
+      "title": "The Master of Elements",
+      "phrase": "Four sacred forms unite in the heart's pure fire",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/048.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 49,
+      "title": "The Cosmic Spiral",
+      "phrase": "In the great turning, stillness is found at the center",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        26,
+        34,
+        70
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/049.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 50,
+      "title": "The Vesica Gateway",
+      "phrase": "Where two infinities meet, sacred geometry is born",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        40,
+        80
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/050.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 51,
+      "title": "The Geometric Dance",
+      "phrase": "Sacred forms cascade through the cosmic current",
+      "primaryDomain": "muscles",
+      "anatomicalFocus": "muscles and connective tissue",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "bones",
+        "spine"
+      ],
+      "gesture": "movement",
+      "operations": [],
+      "complementaryKeys": [
+        75,
+        99,
+        39
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/051.svg",
+      "plainLabel": "Musculoskeletal \u00b7 muscles"
+    },
+    {
+      "id": 52,
+      "title": "The Primal Triad",
+      "phrase": "Triangle ascends, circle embraces, square grounds all being",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        26,
+        34,
+        70
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/052.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 53,
+      "title": "The Elemental Juggling",
+      "phrase": "What seems solid dissolves into living streams of light",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        40,
+        80
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/053.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 54,
+      "title": "The Cosmic Flute",
+      "phrase": "Seven lights ascend the spine of the cosmos",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/054.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 55,
+      "title": "Master Of Self",
+      "phrase": "Under double light, the soul spreads wings of flame",
+      "primaryDomain": "muscles",
+      "anatomicalFocus": "muscles and connective tissue",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "bones",
+        "spine"
+      ],
+      "gesture": "movement",
+      "operations": [],
+      "complementaryKeys": [
+        51,
+        75,
+        99
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/055.svg",
+      "plainLabel": "Musculoskeletal \u00b7 muscles"
+    },
+    {
+      "id": 56,
+      "title": "Focus Keeper",
+      "phrase": "One small flame contains the essence of the cosmic fire",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/056.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 57,
+      "title": "The Temple Gateway",
+      "phrase": "Through sacred architecture, consciousness finds its home",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [
+        "consolidation"
+      ],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/057.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 58,
+      "title": "The Higher Intention",
+      "phrase": "Consciousness explodes into infinite spectrum of being",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [],
+      "complementaryKeys": [
+        35,
+        77,
+        86
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/058.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 59,
+      "title": "The Spinal Serpent",
+      "phrase": "Through the depths flows the golden thread of eternal wisdom",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "alignment"
+      ],
+      "complementaryKeys": [
+        17,
+        20,
+        45
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/059.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 60,
+      "title": "Spatial Dance",
+      "phrase": "Each point of light is connected to every other",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [
+        "integration"
+      ],
+      "complementaryKeys": [
+        35,
+        77,
+        86
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/060.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 61,
+      "title": "The Paisley Garden",
+      "phrase": "In endless patterns, the one becomes the many",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        72
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/061.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 62,
+      "title": "Twisted Mind",
+      "phrase": "All paths interweave in the sacred knot of being",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/062.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 63,
+      "title": "The Dragon Current",
+      "phrase": "Through spiraling winds, the ancient wisdom rises",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/063.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 64,
+      "title": "The Loving Exchange",
+      "phrase": "In giving and receiving, two become one light",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/064.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 65,
+      "title": "The Solar Mandala",
+      "phrase": "From the eternal center, all light radiates outward",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/065.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 66,
+      "title": "Deception",
+      "phrase": "Softness guides the endless journey inward",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        72
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/066.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 67,
+      "title": "The Fractal Dawn",
+      "phrase": "Clarity cuts through illusion's veil",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        3
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/067.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 68,
+      "title": "The Eye Of the Eternal",
+      "phrase": "From the heart's eye, all perspectives unite",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/068.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 69,
+      "title": "The Sacred Convergence",
+      "phrase": "Where light meets light, transformation begins",
+      "primaryDomain": "bones",
+      "anatomicalFocus": "bones and joints",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "muscles"
+      ],
+      "gesture": "structure",
+      "operations": [
+        "integration"
+      ],
+      "complementaryKeys": [
+        19,
+        103,
+        46
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/069.svg",
+      "plainLabel": "Musculoskeletal \u00b7 bones"
+    },
+    {
+      "id": 70,
+      "title": "The Stellar Seed",
+      "phrase": "Movement and stillness create cosmic rhythm",
+      "primaryDomain": "metabolic",
+      "anatomicalFocus": "pancreas",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "endocrine",
+        "digestion"
+      ],
+      "gesture": "regulation",
+      "operations": [],
+      "complementaryKeys": [
+        26,
+        34,
+        33
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/070.svg",
+      "plainLabel": "Endocrine \u00b7 metabolic"
+    },
+    {
+      "id": 71,
+      "title": "The Spiral of Radiance",
+      "phrase": "In surrender, chaos becomes sacred order",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        72,
+        18
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/071.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 72,
+      "title": "The Golden Vessel",
+      "phrase": "Receptivity shapes the container of wisdom",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        18
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/072.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 73,
+      "title": "The Brewing Storm",
+      "phrase": "All paths lead to the same luminous source",
+      "primaryDomain": "bones",
+      "anatomicalFocus": "bones and joints",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "muscles"
+      ],
+      "gesture": "structure",
+      "operations": [],
+      "complementaryKeys": [
+        19,
+        69,
+        103
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/073.svg",
+      "plainLabel": "Musculoskeletal \u00b7 bones"
+    },
+    {
+      "id": 74,
+      "title": "Verdant Emanation",
+      "phrase": "The heart's fire purifies with gentle power",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/074.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 75,
+      "title": "Continuity",
+      "phrase": "Layer upon layer, beauty has no end",
+      "primaryDomain": "muscles",
+      "anatomicalFocus": "muscles and connective tissue",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "bones",
+        "spine"
+      ],
+      "gesture": "movement",
+      "operations": [
+        "continuity"
+      ],
+      "complementaryKeys": [
+        51,
+        99,
+        39
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/075.svg",
+      "plainLabel": "Musculoskeletal \u00b7 muscles"
+    },
+    {
+      "id": 76,
+      "title": "The Goddess Within",
+      "phrase": "In joyful play, opposites find harmony",
+      "primaryDomain": "reproductive",
+      "anatomicalFocus": "reproductive organs",
+      "system": "reproductive",
+      "secondaryDomains": [
+        "endocrine"
+      ],
+      "gesture": "potential",
+      "operations": [],
+      "complementaryKeys": [
+        7,
+        85,
+        93
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Reproductive",
+      "motif": "Petrykivka flower",
+      "motifMeaning": "life in bloom",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/076.svg",
+      "plainLabel": "Reproductive \u00b7 reproductive"
+    },
+    {
+      "id": 77,
+      "title": "The Celestial Expansion",
+      "phrase": "In flowing rhythm, wave and ocean unite",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [
+        "expansion"
+      ],
+      "complementaryKeys": [
+        35,
+        86,
+        47
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/077.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 78,
+      "title": "The Ascendant",
+      "phrase": "Through the flame of transformation, new life emerges",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        1
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/078.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 79,
+      "title": "The Arrows of Deception",
+      "phrase": "In chaos, infinite possibility awaits",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/079.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 80,
+      "title": "The Flowing Veil",
+      "phrase": "Strength bends without breaking, flows without losing form",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [
+        "continuity"
+      ],
+      "complementaryKeys": [
+        25,
+        40,
+        11
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/080.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 81,
+      "title": "The Fractal Infinity",
+      "phrase": "From center to circumference, love radiates perfectly",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/081.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 82,
+      "title": "The Lightning Tree",
+      "phrase": "Sudden illumination branches through all understanding",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/082.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 83,
+      "title": "The Moonlit Lotus",
+      "phrase": "In darkness, the flower of consciousness blooms eternal",
+      "primaryDomain": "reproductive",
+      "anatomicalFocus": "reproductive organs",
+      "system": "reproductive",
+      "secondaryDomains": [
+        "endocrine"
+      ],
+      "gesture": "potential",
+      "operations": [],
+      "complementaryKeys": [
+        7,
+        85,
+        93
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Reproductive",
+      "motif": "Petrykivka flower",
+      "motifMeaning": "life in bloom",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/083.svg",
+      "plainLabel": "Reproductive \u00b7 reproductive"
+    },
+    {
+      "id": 84,
+      "title": "The Triumph of Light",
+      "phrase": "From the abyss, the luminous lotus blooms",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/084.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 85,
+      "title": "The Primordial Egg",
+      "phrase": "In stillness, all worlds are held in potential",
+      "primaryDomain": "reproductive",
+      "anatomicalFocus": "reproductive organs",
+      "system": "reproductive",
+      "secondaryDomains": [
+        "endocrine"
+      ],
+      "gesture": "potential",
+      "operations": [],
+      "complementaryKeys": [
+        7,
+        93,
+        76
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Reproductive",
+      "motif": "Petrykivka flower",
+      "motifMeaning": "life in bloom",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/085.svg",
+      "plainLabel": "Reproductive \u00b7 reproductive"
+    },
+    {
+      "id": 86,
+      "title": "The Flight of Spirit",
+      "phrase": "Wings of light lift the soul beyond the abyss",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [
+        "expansion"
+      ],
+      "complementaryKeys": [
+        35,
+        77,
+        47
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/086.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 87,
+      "title": "The Bridge of Radiance",
+      "phrase": "Light spans the chasm, and the soul crosses",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "reconnection"
+      ],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/087.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 88,
+      "title": "The Solar Fountain",
+      "phrase": "The golden source overflows into creation",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        95
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/088.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 89,
+      "title": "The Crown of Absoluteness",
+      "phrase": "Order and harmony shine in sacred design",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        13,
+        100
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/089.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 90,
+      "title": "The Mind Unbound",
+      "phrase": "Infinite streams weave the path of ascent",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/090.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 91,
+      "title": "The Living Book",
+      "phrase": "Each page reveals the hidden flame",
+      "primaryDomain": "brain",
+      "anatomicalFocus": "brain",
+      "system": "nervous",
+      "secondaryDomains": [
+        "spine",
+        "endocrine"
+      ],
+      "gesture": "perception",
+      "operations": [],
+      "complementaryKeys": [
+        12,
+        38,
+        67
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/091.svg",
+      "plainLabel": "Nervous \u00b7 brain"
+    },
+    {
+      "id": 92,
+      "title": "The Golden Thread",
+      "phrase": "The thread of eternity weaves through the void",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [
+        "reconnection",
+        "continuity"
+      ],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/092.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 93,
+      "title": "The Radiant Sphere",
+      "phrase": "Within the radiant sphere, the flower awakens",
+      "primaryDomain": "reproductive",
+      "anatomicalFocus": "reproductive organs",
+      "system": "reproductive",
+      "secondaryDomains": [
+        "endocrine"
+      ],
+      "gesture": "potential",
+      "operations": [],
+      "complementaryKeys": [
+        7,
+        85,
+        76
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Reproductive",
+      "motif": "Petrykivka flower",
+      "motifMeaning": "life in bloom",
+      "soundBed": "sea",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/093.svg",
+      "plainLabel": "Reproductive \u00b7 reproductive"
+    },
+    {
+      "id": 94,
+      "title": "The Hidden Expanse",
+      "phrase": "The web of stars reveals the hidden order",
+      "primaryDomain": "lungs",
+      "anatomicalFocus": "lungs",
+      "system": "respiratory",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "expansion",
+      "operations": [],
+      "complementaryKeys": [
+        35,
+        77,
+        86
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Respiratory",
+      "motif": "mirrored birds",
+      "motifMeaning": "breath in flight",
+      "soundBed": "wind",
+      "breath": "4\u20136",
+      "artwork": "artworks/094.svg",
+      "plainLabel": "Respiratory \u00b7 lungs"
+    },
+    {
+      "id": 95,
+      "title": "The Heart of Light",
+      "phrase": "From the depths of being, love ascends as flame",
+      "primaryDomain": "heart",
+      "anatomicalFocus": "heart",
+      "system": "circulatory",
+      "secondaryDomains": [
+        "lungs"
+      ],
+      "gesture": "rhythm",
+      "operations": [],
+      "complementaryKeys": [
+        10,
+        24,
+        2
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Circulatory",
+      "motif": "kalyna",
+      "motifMeaning": "berries",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/095.svg",
+      "plainLabel": "Circulatory \u00b7 heart"
+    },
+    {
+      "id": 96,
+      "title": "The Divine Descent",
+      "phrase": "What you have learned becomes real in what you care for.",
+      "primaryDomain": "digestion",
+      "anatomicalFocus": "stomach and intestines",
+      "system": "digestive",
+      "secondaryDomains": [
+        "liver",
+        "metabolic"
+      ],
+      "gesture": "assimilation",
+      "operations": [],
+      "complementaryKeys": [
+        44,
+        71,
+        72
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/096.svg",
+      "plainLabel": "Digestive \u00b7 digestion"
+    },
+    {
+      "id": 97,
+      "title": "The Spiral Ascent",
+      "phrase": "The golden stair rises through worlds of light",
+      "primaryDomain": "spine",
+      "anatomicalFocus": "spinal cord",
+      "system": "nervous",
+      "secondaryDomains": [
+        "brain",
+        "muscles"
+      ],
+      "gesture": "connection",
+      "operations": [],
+      "complementaryKeys": [
+        17,
+        20,
+        59
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Nervous",
+      "motif": "bezkonechnyk",
+      "motifMeaning": "endless line",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/097.svg",
+      "plainLabel": "Nervous \u00b7 spine"
+    },
+    {
+      "id": 98,
+      "title": "The Veils of Passage",
+      "phrase": "Between veils, the path of choice appears",
+      "primaryDomain": "skin",
+      "anatomicalFocus": "skin",
+      "system": "integumentary",
+      "secondaryDomains": [
+        "immune"
+      ],
+      "gesture": "containment",
+      "operations": [],
+      "complementaryKeys": [
+        36,
+        108
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Skin",
+      "motif": "rushnyk border",
+      "motifMeaning": "woven boundary",
+      "soundBed": "rain",
+      "breath": "4\u20134",
+      "artwork": "artworks/098.svg",
+      "plainLabel": "Skin \u00b7 skin"
+    },
+    {
+      "id": 99,
+      "title": "The Flower of Forms",
+      "phrase": "The living geometry blossoms from unity",
+      "primaryDomain": "muscles",
+      "anatomicalFocus": "muscles and connective tissue",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "bones",
+        "spine"
+      ],
+      "gesture": "movement",
+      "operations": [
+        "integration"
+      ],
+      "complementaryKeys": [
+        51,
+        75,
+        39
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/099.svg",
+      "plainLabel": "Musculoskeletal \u00b7 muscles"
+    },
+    {
+      "id": 100,
+      "title": "The Triune Light",
+      "phrase": "The One radiates as triangle and cube",
+      "primaryDomain": "endocrine",
+      "anatomicalFocus": "endocrine glands",
+      "system": "endocrine",
+      "secondaryDomains": [
+        "metabolic",
+        "reproductive"
+      ],
+      "gesture": "coordination",
+      "operations": [],
+      "complementaryKeys": [
+        6,
+        13,
+        4
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Endocrine",
+      "motif": "ruzha",
+      "motifMeaning": "sun",
+      "soundBed": "wind",
+      "breath": "4\u20134\u20136",
+      "artwork": "artworks/100.svg",
+      "plainLabel": "Endocrine \u00b7 endocrine"
+    },
+    {
+      "id": 101,
+      "title": "The Twin Suns",
+      "phrase": "The greater light awakens the lesser flame",
+      "primaryDomain": "kidneys",
+      "anatomicalFocus": "kidneys",
+      "system": "urinary",
+      "secondaryDomains": [
+        "heart"
+      ],
+      "gesture": "balance",
+      "operations": [],
+      "complementaryKeys": [
+        25,
+        40,
+        80
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Urinary",
+      "motif": "wave",
+      "motifMeaning": "water line",
+      "soundBed": "sea",
+      "breath": "4\u20136",
+      "artwork": "artworks/101.svg",
+      "plainLabel": "Urinary \u00b7 kidneys"
+    },
+    {
+      "id": 102,
+      "title": "The Black Sun Of Revelation",
+      "phrase": "In the eclipse, hidden fire is unveiled",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/102.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 103,
+      "title": "Pyramid of the Radiant Flower",
+      "phrase": "From foundation to crown, geometry blossoms",
+      "primaryDomain": "bones",
+      "anatomicalFocus": "bones and joints",
+      "system": "musculoskeletal",
+      "secondaryDomains": [
+        "muscles"
+      ],
+      "gesture": "structure",
+      "operations": [],
+      "complementaryKeys": [
+        19,
+        69,
+        46
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Musculoskeletal",
+      "motif": "oak",
+      "motifMeaning": "leaf",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/103.svg",
+      "plainLabel": "Musculoskeletal \u00b7 bones"
+    },
+    {
+      "id": 104,
+      "title": "Sacred Fire Rising",
+      "phrase": "What breaks becomes the seed of design",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/104.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 105,
+      "title": "Pillar of Fire at Dawn",
+      "phrase": "The horizon burns into ascent",
+      "primaryDomain": "liver",
+      "anatomicalFocus": "liver",
+      "system": "digestive",
+      "secondaryDomains": [
+        "digestion",
+        "metabolic"
+      ],
+      "gesture": "transformation",
+      "operations": [],
+      "complementaryKeys": [
+        23,
+        31,
+        78
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Digestive",
+      "motif": "sown field",
+      "motifMeaning": "rhombus",
+      "soundBed": "low drum",
+      "breath": "4\u20134",
+      "artwork": "artworks/105.svg",
+      "plainLabel": "Digestive \u00b7 liver"
+    },
+    {
+      "id": 106,
+      "title": "The Citadel",
+      "phrase": "The spire of eternity pierces the heavens",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [
+        "consolidation"
+      ],
+      "complementaryKeys": [
+        14,
+        43,
+        15
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/106.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 107,
+      "title": "Salvation",
+      "phrase": "The celestial bow bends across the night",
+      "primaryDomain": "immune",
+      "anatomicalFocus": "lymphatic and immune system",
+      "system": "immune",
+      "secondaryDomains": [
+        "skin"
+      ],
+      "gesture": "protection",
+      "operations": [],
+      "complementaryKeys": [
+        14,
+        43,
+        106
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Immune",
+      "motif": "protection diamond",
+      "motifMeaning": "shield of pattern",
+      "soundBed": "rain",
+      "breath": "4\u20136",
+      "artwork": "artworks/107.svg",
+      "plainLabel": "Immune \u00b7 immune"
+    },
+    {
+      "id": 108,
+      "title": "The Temple",
+      "phrase": "Circles within circles weave the eternal hymn",
+      "primaryDomain": "skin",
+      "anatomicalFocus": "skin",
+      "system": "integumentary",
+      "secondaryDomains": [
+        "immune"
+      ],
+      "gesture": "containment",
+      "operations": [
+        "integration"
+      ],
+      "complementaryKeys": [
+        36,
+        98
+      ],
+      "review": "provisional domain-derived assignment; individual interpretation and artwork review required",
+      "systemLabel": "Skin",
+      "motif": "rushnyk border",
+      "motifMeaning": "woven boundary",
+      "soundBed": "rain",
+      "breath": "4\u20134",
+      "artwork": "artworks/108.svg",
+      "plainLabel": "Skin \u00b7 skin"
+    }
+  ]
+};let system='nervous',organ='all',presses=0,audio=null;
+const $=id=>document.getElementById(id);
+function status(t){$('status').textContent=t}
+function renderSystems(){$('systems').replaceChildren(...Object.entries(DATA.systems).map(([k,v])=>{const b=document.createElement('button');b.textContent=`${v.label} · ${v.count}`;b.setAttribute('aria-pressed',k===system);b.onclick=()=>{system=k;organ='all';presses=1;render()};return b}))}
+function renderOrgans(){const organs=[...new Set(DATA.cards.filter(c=>c.system===system).map(c=>c.primaryDomain))];$('organs').replaceChildren(...['all',...organs].map(o=>{const n=o==='all'?DATA.systems[system].count:DATA.cards.filter(c=>c.system===system&&c.primaryDomain===o).length;const b=document.createElement('button');b.textContent=(o==='all'?'Whole system':o)+` · ${n}`;b.setAttribute('aria-pressed',o===organ);b.onclick=()=>{organ=o;render()};return b}))}
+function renderDeck(){const cards=DATA.cards.filter(c=>c.system===system&&(organ==='all'||c.primaryDomain===organ));$('deckTitle').textContent=`${DATA.systems[system].label} · ${organ==='all'?'whole system':organ} · ${cards.length} cards · ${DATA.systems[system].motif}`;$('deck').replaceChildren(...cards.map(c=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img loading="lazy" src="${c.artwork}" alt=""><div><b>${c.id}. ${c.title}</b><br>${c.plainLabel}<br>${c.soundBed} · breath ${c.breath}</div>`;b.onclick=()=>status(`Card ${c.id} · ${c.title} · ${c.plainLabel}. Press diamond again for intensity, or begin with the slider.`);return b}))}
+function render(){renderSystems();renderOrgans();renderDeck();status(`Step 2 of 3 · ${DATA.systems[system].label} chosen. Choose whole system or an organ, then intensity.`)}
+$('diamond').onclick=()=>{presses++;navigator.vibrate?.(presses===1?30:[30,60,30]);if(presses===1){document.querySelector('#systems button')?.focus();status('Step 1 of 3 · Choose a bodily system below')}else{let v=Math.min(9,Number($('level').value)+1);$('level').value=v;$('levelOut').textContent=v.toFixed(1);status(`Intensity ${v.toFixed(1)} · ${DATA.systems[system].label}. Slider gives fine control.`)}}
+$('level').oninput=e=>$('levelOut').textContent=Number(e.target.value).toFixed(1);
+$('wearBtn').onclick=()=>{$('wearStatus').textContent='Demo state · Connected read-only. Native Health Connect / HealthKit adapter required in the app. Data never controls intensity.';$('wearBtn').textContent='Disconnect'};
+$('soundBtn').onclick=async()=>{if(audio){audio.close();audio=null;$('soundBtn').textContent='Play sound';return}const kind=$('sound').value;if(kind==='off'){status('Choose rain, sea, wind or low drum first. Silence is always an option.');return}audio=new AudioContext();const gain=audio.createGain();gain.gain.value=.08;gain.connect(audio.destination);if(kind==='drum'){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=55;g.gain.value=.5;o.connect(g).connect(gain);o.start();const pulse=setInterval(()=>{if(!audio)return clearInterval(pulse);g.gain.setValueAtTime(.5,audio.currentTime);g.gain.exponentialRampToValueAtTime(.05,audio.currentTime+.7)},2400)}else{const len=2*audio.sampleRate,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=audio.createBufferSource();src.buffer=buf;src.loop=true;const f=audio.createBiquadFilter();f.type=kind==='rain'?'highpass':'lowpass';f.frequency.value=kind==='rain'?900:kind==='sea'?500:350;src.connect(f).connect(gain);src.start()}$('soundBtn').textContent='Stop sound'};
+render();
+</script></body></html>

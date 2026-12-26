@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Ascendant">
+<defs><radialGradient id="bg" cx="50%" cy="38%"><stop offset="0" stop-color="#22343a"/><stop offset=".55" stop-color="#121c22"/><stop offset="1" stop-color="#090f13"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><rect x="24" y="24" width="552" height="852" rx="28" fill="none" stroke="#c9a86a" stroke-opacity=".55" stroke-width="2"/>
+<text x="300" y="82" text-anchor="middle" fill="#c9a86a" font-family="Georgia,serif" font-size="25" letter-spacing="7">078</text>
+<g transform="translate(300 360) rotate(-22)" fill="none" stroke="#c9a86a" stroke-width="5" stroke-linecap="round"><path d="M0 -150 L150 0 L0 150 L-150 0 Z" opacity="1.0"/><path d="M0 -112 L112 0 L0 112 L-112 0 Z" opacity="0.85"/><path d="M0 -74 L74 0 L0 74 L-74 0 Z" opacity="0.7"/><path d="M0 -36 L36 0 L0 36 L-36 0 Z" opacity="0.55"/><circle cx="0" cy="-74" r="10" fill="#8e2f35" stroke="none"/><circle cx="74" cy="0" r="10" fill="#8e2f35" stroke="none"/><circle cx="0" cy="74" r="10" fill="#8e2f35" stroke="none"/><circle cx="-74" cy="0" r="10" fill="#8e2f35" stroke="none"/><circle cx="0" cy="0" r="10" fill="#8e2f35" stroke="none"/></g>
+<text x="300" y="625" text-anchor="middle" fill="#f1e9d9" font-family="Georgia,serif" font-size="38">The Ascendant</text>
+<text x="300" y="672" text-anchor="middle" fill="#b9c0bb" font-family="Georgia,serif" font-style="italic" font-size="21">Through the flame of transformation, new life emerges</text>
+<path d="M210 716 H390" stroke="#8e2f35" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="300" y="762" text-anchor="middle" fill="#c9a86a" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">DIGESTIVE</text>
+<text x="300" y="798" text-anchor="middle" fill="#a4aaa8" font-family="Arial,sans-serif" font-size="18">sown field · rhombus</text>
+<path d="M24 852 H576" stroke="#8e2f35" stroke-width="7" stroke-dasharray="22 14 10 14"/></svg>

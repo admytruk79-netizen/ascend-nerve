@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Loving Exchange">
+<defs><radialGradient id="bg" cx="50%" cy="38%"><stop offset="0" stop-color="#22343a"/><stop offset=".55" stop-color="#121c22"/><stop offset="1" stop-color="#090f13"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><rect x="24" y="24" width="552" height="852" rx="28" fill="none" stroke="#d6b77a" stroke-opacity=".55" stroke-width="2"/>
+<text x="300" y="82" text-anchor="middle" fill="#d6b77a" font-family="Georgia,serif" font-size="25" letter-spacing="7">064</text>
+<g transform="translate(300 360) rotate(-7)" fill="none" stroke="#d6b77a" stroke-width="5" stroke-linecap="round"><path d="M-10 150 C0 60 20 -20 70 -120 M0 40 C-60 10 -100 -30 -120 -90 M15 -10 C70 -30 110 -70 125 -125"/><circle cx="70" cy="-125" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="105" cy="-95" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="40" cy="-95" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="-120" cy="-95" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="-90" cy="-65" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="-140" cy="-60" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="125" cy="-130" r="24" fill="#b3232a" stroke="#d6b77a"/><circle cx="95" cy="-155" r="24" fill="#b3232a" stroke="#d6b77a"/><path d="M-20 120 C-110 90 -130 0 -70 -55 C-10 0 0 70 -20 120" fill="#7fa6a3" opacity=".55"/></g>
+<text x="300" y="625" text-anchor="middle" fill="#f1e9d9" font-family="Georgia,serif" font-size="38">The Loving Exchange</text>
+<text x="300" y="672" text-anchor="middle" fill="#b9c0bb" font-family="Georgia,serif" font-style="italic" font-size="21">In giving and receiving, two become one light</text>
+<path d="M210 716 H390" stroke="#b3232a" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="300" y="762" text-anchor="middle" fill="#d6b77a" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">CIRCULATORY</text>
+<text x="300" y="798" text-anchor="middle" fill="#a4aaa8" font-family="Arial,sans-serif" font-size="18">kalyna · berries</text>
+<path d="M24 852 H576" stroke="#b3232a" stroke-width="7" stroke-dasharray="22 14 10 14"/></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="The Twin Suns">
+<defs><radialGradient id="bg" cx="50%" cy="38%"><stop offset="0" stop-color="#22343a"/><stop offset=".55" stop-color="#121c22"/><stop offset="1" stop-color="#090f13"/></radialGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/><rect x="24" y="24" width="552" height="852" rx="28" fill="none" stroke="#e3c98f" stroke-opacity=".55" stroke-width="2"/>
+<text x="300" y="82" text-anchor="middle" fill="#e3c98f" font-family="Georgia,serif" font-size="25" letter-spacing="7">101</text>
+<g transform="translate(300 360) rotate(8)" fill="none" stroke="#e3c98f" stroke-width="5" stroke-linecap="round"><path d="M-170 -126 C-90 -181 -20 -71 55 -126 C105 -164 140 -146 175 -126" opacity="0.61"/><path d="M-170 -84 C-90 -139 -20 -29 55 -84 C105 -122 140 -104 175 -84" opacity="0.74"/><path d="M-170 -42 C-90 -97 -20 13 55 -42 C105 -80 140 -62 175 -42" opacity="0.87"/><path d="M-170 0 C-90 -55 -20 55 55 0 C105 -38 140 -20 175 0" opacity="1.0"/><path d="M-170 42 C-90 -13 -20 97 55 42 C105 4 140 22 175 42" opacity="0.87"/><path d="M-170 84 C-90 29 -20 139 55 84 C105 46 140 64 175 84" opacity="0.74"/><path d="M-170 126 C-90 71 -20 181 55 126 C105 88 140 106 175 126" opacity="0.61"/></g>
+<text x="300" y="625" text-anchor="middle" fill="#f1e9d9" font-family="Georgia,serif" font-size="38">The Twin Suns</text>
+<text x="300" y="672" text-anchor="middle" fill="#b9c0bb" font-family="Georgia,serif" font-style="italic" font-size="21">The greater light awakens the lesser flame</text>
+<path d="M210 716 H390" stroke="#a63a2e" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="300" y="762" text-anchor="middle" fill="#e3c98f" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">URINARY</text>
+<text x="300" y="798" text-anchor="middle" fill="#a4aaa8" font-family="Arial,sans-serif" font-size="18">wave · water line</text>
+<path d="M24 852 H576" stroke="#a63a2e" stroke-width="7" stroke-dasharray="22 14 10 14"/></svg>

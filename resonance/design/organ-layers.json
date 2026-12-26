@@ -1,0 +1,728 @@
+{
+  "count": 70,
+  "organs": [
+    "brain",
+    "spine",
+    "liver",
+    "digestion",
+    "endocrine",
+    "metabolic",
+    "heart",
+    "bones",
+    "muscles",
+    "immune",
+    "kidneys",
+    "lungs",
+    "reproductive",
+    "skin"
+  ],
+  "layers": [
+    "Physical",
+    "Etheric",
+    "Astral",
+    "Mental",
+    "I"
+  ],
+  "cards": [
+    {
+      "organ": "brain",
+      "system": "nervous",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/brain-1-physical.svg"
+    },
+    {
+      "organ": "brain",
+      "system": "nervous",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/brain-2-etheric.svg"
+    },
+    {
+      "organ": "brain",
+      "system": "nervous",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/brain-3-astral.svg"
+    },
+    {
+      "organ": "brain",
+      "system": "nervous",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/brain-4-mental.svg"
+    },
+    {
+      "organ": "brain",
+      "system": "nervous",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/brain-5-i.svg"
+    },
+    {
+      "organ": "spine",
+      "system": "nervous",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/spine-1-physical.svg"
+    },
+    {
+      "organ": "spine",
+      "system": "nervous",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/spine-2-etheric.svg"
+    },
+    {
+      "organ": "spine",
+      "system": "nervous",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/spine-3-astral.svg"
+    },
+    {
+      "organ": "spine",
+      "system": "nervous",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/spine-4-mental.svg"
+    },
+    {
+      "organ": "spine",
+      "system": "nervous",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "bezkonechnyk",
+      "artwork": "organ-layers/spine-5-i.svg"
+    },
+    {
+      "organ": "liver",
+      "system": "digestive",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "sown field",
+      "artwork": "organ-layers/liver-1-physical.svg"
+    },
+    {
+      "organ": "liver",
+      "system": "digestive",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "sown field",
+      "artwork": "organ-layers/liver-2-etheric.svg"
+    },
+    {
+      "organ": "liver",
+      "system": "digestive",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "sown field",
+      "artwork": "organ-layers/liver-3-astral.svg"
+    },
+    {
+      "organ": "liver",
+      "system": "digestive",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "sown field",
+      "artwork": "organ-layers/liver-4-mental.svg"
+    },
+    {
+      "organ": "liver",
+      "system": "digestive",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "sown field",
+      "artwork": "organ-layers/liver-5-i.svg"
+    },
+    {
+      "organ": "digestion",
+      "system": "digestive",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "sown field",
+      "artwork": "organ-layers/digestion-1-physical.svg"
+    },
+    {
+      "organ": "digestion",
+      "system": "digestive",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "sown field",
+      "artwork": "organ-layers/digestion-2-etheric.svg"
+    },
+    {
+      "organ": "digestion",
+      "system": "digestive",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "sown field",
+      "artwork": "organ-layers/digestion-3-astral.svg"
+    },
+    {
+      "organ": "digestion",
+      "system": "digestive",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "sown field",
+      "artwork": "organ-layers/digestion-4-mental.svg"
+    },
+    {
+      "organ": "digestion",
+      "system": "digestive",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "sown field",
+      "artwork": "organ-layers/digestion-5-i.svg"
+    },
+    {
+      "organ": "endocrine",
+      "system": "endocrine",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "ruzha",
+      "artwork": "organ-layers/endocrine-1-physical.svg"
+    },
+    {
+      "organ": "endocrine",
+      "system": "endocrine",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "ruzha",
+      "artwork": "organ-layers/endocrine-2-etheric.svg"
+    },
+    {
+      "organ": "endocrine",
+      "system": "endocrine",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "ruzha",
+      "artwork": "organ-layers/endocrine-3-astral.svg"
+    },
+    {
+      "organ": "endocrine",
+      "system": "endocrine",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "ruzha",
+      "artwork": "organ-layers/endocrine-4-mental.svg"
+    },
+    {
+      "organ": "endocrine",
+      "system": "endocrine",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "ruzha",
+      "artwork": "organ-layers/endocrine-5-i.svg"
+    },
+    {
+      "organ": "metabolic",
+      "system": "endocrine",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "ruzha",
+      "artwork": "organ-layers/metabolic-1-physical.svg"
+    },
+    {
+      "organ": "metabolic",
+      "system": "endocrine",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "ruzha",
+      "artwork": "organ-layers/metabolic-2-etheric.svg"
+    },
+    {
+      "organ": "metabolic",
+      "system": "endocrine",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "ruzha",
+      "artwork": "organ-layers/metabolic-3-astral.svg"
+    },
+    {
+      "organ": "metabolic",
+      "system": "endocrine",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "ruzha",
+      "artwork": "organ-layers/metabolic-4-mental.svg"
+    },
+    {
+      "organ": "metabolic",
+      "system": "endocrine",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "ruzha",
+      "artwork": "organ-layers/metabolic-5-i.svg"
+    },
+    {
+      "organ": "heart",
+      "system": "circulatory",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "kalyna",
+      "artwork": "organ-layers/heart-1-physical.svg"
+    },
+    {
+      "organ": "heart",
+      "system": "circulatory",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "kalyna",
+      "artwork": "organ-layers/heart-2-etheric.svg"
+    },
+    {
+      "organ": "heart",
+      "system": "circulatory",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "kalyna",
+      "artwork": "organ-layers/heart-3-astral.svg"
+    },
+    {
+      "organ": "heart",
+      "system": "circulatory",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "kalyna",
+      "artwork": "organ-layers/heart-4-mental.svg"
+    },
+    {
+      "organ": "heart",
+      "system": "circulatory",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "kalyna",
+      "artwork": "organ-layers/heart-5-i.svg"
+    },
+    {
+      "organ": "bones",
+      "system": "musculoskeletal",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "oak",
+      "artwork": "organ-layers/bones-1-physical.svg"
+    },
+    {
+      "organ": "bones",
+      "system": "musculoskeletal",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "oak",
+      "artwork": "organ-layers/bones-2-etheric.svg"
+    },
+    {
+      "organ": "bones",
+      "system": "musculoskeletal",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "oak",
+      "artwork": "organ-layers/bones-3-astral.svg"
+    },
+    {
+      "organ": "bones",
+      "system": "musculoskeletal",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "oak",
+      "artwork": "organ-layers/bones-4-mental.svg"
+    },
+    {
+      "organ": "bones",
+      "system": "musculoskeletal",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "oak",
+      "artwork": "organ-layers/bones-5-i.svg"
+    },
+    {
+      "organ": "muscles",
+      "system": "musculoskeletal",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "oak",
+      "artwork": "organ-layers/muscles-1-physical.svg"
+    },
+    {
+      "organ": "muscles",
+      "system": "musculoskeletal",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "oak",
+      "artwork": "organ-layers/muscles-2-etheric.svg"
+    },
+    {
+      "organ": "muscles",
+      "system": "musculoskeletal",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "oak",
+      "artwork": "organ-layers/muscles-3-astral.svg"
+    },
+    {
+      "organ": "muscles",
+      "system": "musculoskeletal",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "oak",
+      "artwork": "organ-layers/muscles-4-mental.svg"
+    },
+    {
+      "organ": "muscles",
+      "system": "musculoskeletal",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "oak",
+      "artwork": "organ-layers/muscles-5-i.svg"
+    },
+    {
+      "organ": "immune",
+      "system": "immune",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "protection diamond",
+      "artwork": "organ-layers/immune-1-physical.svg"
+    },
+    {
+      "organ": "immune",
+      "system": "immune",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "protection diamond",
+      "artwork": "organ-layers/immune-2-etheric.svg"
+    },
+    {
+      "organ": "immune",
+      "system": "immune",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "protection diamond",
+      "artwork": "organ-layers/immune-3-astral.svg"
+    },
+    {
+      "organ": "immune",
+      "system": "immune",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "protection diamond",
+      "artwork": "organ-layers/immune-4-mental.svg"
+    },
+    {
+      "organ": "immune",
+      "system": "immune",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "protection diamond",
+      "artwork": "organ-layers/immune-5-i.svg"
+    },
+    {
+      "organ": "kidneys",
+      "system": "urinary",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "wave",
+      "artwork": "organ-layers/kidneys-1-physical.svg"
+    },
+    {
+      "organ": "kidneys",
+      "system": "urinary",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "wave",
+      "artwork": "organ-layers/kidneys-2-etheric.svg"
+    },
+    {
+      "organ": "kidneys",
+      "system": "urinary",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "wave",
+      "artwork": "organ-layers/kidneys-3-astral.svg"
+    },
+    {
+      "organ": "kidneys",
+      "system": "urinary",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "wave",
+      "artwork": "organ-layers/kidneys-4-mental.svg"
+    },
+    {
+      "organ": "kidneys",
+      "system": "urinary",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "wave",
+      "artwork": "organ-layers/kidneys-5-i.svg"
+    },
+    {
+      "organ": "lungs",
+      "system": "respiratory",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "mirrored birds",
+      "artwork": "organ-layers/lungs-1-physical.svg"
+    },
+    {
+      "organ": "lungs",
+      "system": "respiratory",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "mirrored birds",
+      "artwork": "organ-layers/lungs-2-etheric.svg"
+    },
+    {
+      "organ": "lungs",
+      "system": "respiratory",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "mirrored birds",
+      "artwork": "organ-layers/lungs-3-astral.svg"
+    },
+    {
+      "organ": "lungs",
+      "system": "respiratory",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "mirrored birds",
+      "artwork": "organ-layers/lungs-4-mental.svg"
+    },
+    {
+      "organ": "lungs",
+      "system": "respiratory",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "mirrored birds",
+      "artwork": "organ-layers/lungs-5-i.svg"
+    },
+    {
+      "organ": "reproductive",
+      "system": "reproductive",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "Petrykivka flower",
+      "artwork": "organ-layers/reproductive-1-physical.svg"
+    },
+    {
+      "organ": "reproductive",
+      "system": "reproductive",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "Petrykivka flower",
+      "artwork": "organ-layers/reproductive-2-etheric.svg"
+    },
+    {
+      "organ": "reproductive",
+      "system": "reproductive",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "Petrykivka flower",
+      "artwork": "organ-layers/reproductive-3-astral.svg"
+    },
+    {
+      "organ": "reproductive",
+      "system": "reproductive",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "Petrykivka flower",
+      "artwork": "organ-layers/reproductive-4-mental.svg"
+    },
+    {
+      "organ": "reproductive",
+      "system": "reproductive",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "Petrykivka flower",
+      "artwork": "organ-layers/reproductive-5-i.svg"
+    },
+    {
+      "organ": "skin",
+      "system": "integumentary",
+      "layer": 1,
+      "layerName": "Physical",
+      "meaning": "structure",
+      "colour": "earth black and gold",
+      "motif": "rushnyk border",
+      "artwork": "organ-layers/skin-1-physical.svg"
+    },
+    {
+      "organ": "skin",
+      "system": "integumentary",
+      "layer": 2,
+      "layerName": "Etheric",
+      "meaning": "life and rhythm",
+      "colour": "teal wave",
+      "motif": "rushnyk border",
+      "artwork": "organ-layers/skin-2-etheric.svg"
+    },
+    {
+      "organ": "skin",
+      "system": "integumentary",
+      "layer": 3,
+      "layerName": "Astral",
+      "meaning": "feeling and movement",
+      "colour": "kalyna red",
+      "motif": "rushnyk border",
+      "artwork": "organ-layers/skin-3-astral.svg"
+    },
+    {
+      "organ": "skin",
+      "system": "integumentary",
+      "layer": 4,
+      "layerName": "Mental",
+      "meaning": "form and clarity",
+      "colour": "white-gold geometry",
+      "motif": "rushnyk border",
+      "artwork": "organ-layers/skin-4-mental.svg"
+    },
+    {
+      "organ": "skin",
+      "system": "integumentary",
+      "layer": 5,
+      "layerName": "I",
+      "meaning": "integration and direction",
+      "colour": "ruzha centre",
+      "motif": "rushnyk border",
+      "artwork": "organ-layers/skin-5-i.svg"
+    }
+  ]
+}
