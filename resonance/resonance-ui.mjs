@@ -155,3 +155,8 @@ try{
  $('masters').replaceChildren(...engine.masterSlots.map(m=>{const s=document.createElement('span');s.textContent=m.number;s.title='Not approved or imported';return s;}));
  $('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;$('still-settings').checked=$('still').checked;renderTargets();intensity();refresh();setView('home');showWearable();
 }catch(e){$('art-title').textContent='Unable to load the collection';$('status').textContent=e.message;}
+
+// Phase 1: Levashov press logic and organ layers.
+let diamondPresses=0;
+document.getElementById('home-focus')?.addEventListener('click',()=>{diamondPresses++;navigator.vibrate?.(diamondPresses===1?30:[30,60,30]);const s=document.getElementById('step-status');if(diamondPresses>1){const level=document.getElementById('level');level.value=Math.min(9,Number(level.value)+1);level.dispatchEvent(new Event('input'));if(s)s.textContent='Intensity '+Number(level.value).toFixed(1)+' · slider gives fine control';}});
+document.getElementById('layer-buttons')?.addEventListener('click',e=>{const layer=e.target.dataset?.layer;if(!layer)return;for(const b of e.currentTarget.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===e.target));const s=document.getElementById('step-status');if(s)s.textContent='Layer '+layer+' of 5 · '+e.target.textContent;});
