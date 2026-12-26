@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createPlanner} from './planner.mjs';
+import {compileTimeline,cueAt} from './timeline.mjs';
+const registry=JSON.parse(readFileSync(new URL('./registry.json',import.meta.url)));
+const planner=createPlanner(registry);
+test('all targets and intensity endpoints',()=>{for(const target of Object.keys(registry.groups)){for(const intensity of [0,2,9]){const p=planner.plan({target,intensity});const t=compileTimeline(p);assert.equal(t.duration,intensity?480:0);assert.equal(t.cues.length>0,intensity>0);}}});
+test('continuous timeline and safe presentation',()=>{for(const duration of [240,720,1800]){const t=compileTimeline(planner.plan({intensity:9}),{duration,reducedMotion:true,music:false});assert.equal(t.cues[0].start,0);assert.equal(t.cues.at(-1).end,duration);for(let i=0;i<t.cues.length;i++){const c=t.cues[i];assert.ok(c.end>c.start);assert.equal(c.visual.flash,false);assert.equal(c.visual.motion,'still');assert.equal(c.audio.musicGain,0);assert.equal(cueAt(t,(c.start+c.end)/2),c);if(i)assert.ok(Math.abs(t.cues[i-1].end-c.start)<1e-8);}assert.equal(cueAt(t,duration),null);}});
+test('manual field coordinates required',()=>{assert.throws(()=>planner.plan({mode:'field'}));assert.doesNotThrow(()=>planner.plan({mode:'field',location:{x:.5,y:.5,radius:.1}}));});

@@ -1,0 +1,137 @@
+{
+  "notice": "Artistic interpretation, not evidence of organ effects. Do not override canonical mappings automatically.",
+  "profiles": [
+    {
+      "id": 1,
+      "source": "mobile-app/www/assets/journey/001.webp",
+      "observedForm": "ascending flame, opposing warm and cool streams, circular boundary",
+      "palette": "red-orange, blue, violet",
+      "gesture": "transformation",
+      "proposedPrimary": "liver",
+      "proposedSecondary": "spine",
+      "motion": "slow upward light along existing flame",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 2,
+      "source": "mobile-app/www/assets/journey/002.webp",
+      "observedForm": "central vortex and contrasting peripheral spheres",
+      "palette": "orange, cyan, teal",
+      "gesture": "reciprocity",
+      "proposedPrimary": "heart",
+      "proposedSecondary": "lungs",
+      "motion": "gentle circulation of existing color fields",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 3,
+      "source": "mobile-app/www/assets/journey/003.webp",
+      "observedForm": "gold spiral inside geometric framework",
+      "palette": "violet, gold",
+      "gesture": "concentration",
+      "proposedPrimary": "brain",
+      "proposedSecondary": "spine",
+      "motion": "slow inward-outward spiral illumination",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 4,
+      "source": "mobile-app/www/assets/journey/004.webp",
+      "observedForm": "lotus, interlaced lines and central spiral",
+      "palette": "pale blue, cream gold",
+      "gesture": "differentiation",
+      "proposedPrimary": "endocrine",
+      "proposedSecondary": "brain",
+      "motion": "gradual illumination of petal layers",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 5,
+      "source": "mobile-app/www/assets/journey/005.webp",
+      "observedForm": "axial flame passing through translucent lotus",
+      "palette": "orange, blue, gold",
+      "gesture": "metamorphosis",
+      "proposedPrimary": "liver",
+      "proposedSecondary": "metabolic",
+      "motion": "slow light progression through existing lotus",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 6,
+      "source": "mobile-app/www/assets/journey/006.webp",
+      "observedForm": "dark disk, golden circumference and spectral rays",
+      "palette": "grey, black, gold, spectral",
+      "gesture": "cyclicity",
+      "proposedPrimary": "endocrine",
+      "proposedSecondary": "metabolic",
+      "motion": "subtle circumferential light travel",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 7,
+      "source": "mobile-app/www/assets/journey/007.webp",
+      "observedForm": "ovoid enclosure, double spiral and gold centers",
+      "palette": "violet, muted rose, gold",
+      "gesture": "gestation",
+      "proposedPrimary": "reproductive",
+      "proposedSecondary": "endocrine",
+      "motion": "slow spiral reveal within fixed enclosure",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 8,
+      "source": "mobile-app/www/assets/journey/008.webp",
+      "observedForm": "two luminous centers and surrounding spiral",
+      "palette": "gold, dark green",
+      "gesture": "radiation",
+      "proposedPrimary": "brain",
+      "proposedSecondary": "heart",
+      "motion": "gradual reciprocal illumination of centers",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 9,
+      "source": "mobile-app/www/assets/journey/009.webp",
+      "observedForm": "feather with central axis and fine bilateral branches",
+      "palette": "blue, teal, yellow, orange",
+      "gesture": "branching",
+      "proposedPrimary": "lungs",
+      "proposedSecondary": "brain",
+      "motion": "subtle light along existing filaments",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 10,
+      "source": "mobile-app/www/assets/journey/010.webp",
+      "observedForm": "central sphere and looping returning field lines",
+      "palette": "gold, dark blue, red",
+      "gesture": "rhythm",
+      "proposedPrimary": "heart",
+      "proposedSecondary": "spine",
+      "motion": "slow traveling light along existing loops",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 11,
+      "source": "mobile-app/www/assets/journey/011.webp",
+      "observedForm": "opposed dark and bright stars, axial symmetry",
+      "palette": "olive, gold, black",
+      "gesture": "equilibrium",
+      "proposedPrimary": "kidneys",
+      "proposedSecondary": "heart",
+      "motion": "slow balanced contrast shift",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 12,
+      "source": "mobile-app/www/assets/journey/012.webp",
+      "observedForm": "silver sphere, branching contours and vertical axis",
+      "palette": "monochrome silver and black",
+      "gesture": "stillness",
+      "proposedPrimary": "brain",
+      "proposedSecondary": "spine",
+      "motion": "gentle axial illumination with static contours",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    }
+  ]
+}

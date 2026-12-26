@@ -1,0 +1,149 @@
+{
+  "notice": "Artistic interpretation, not evidence of organ effects. Do not override canonical mappings automatically.",
+  "profiles": [
+    {
+      "id": 13,
+      "source": "mobile-app/www/assets/journey/013.webp",
+      "blobSha": "95a85d8bfd66b3eeb1656192fec6c14fd8704419",
+      "observedForm": "golden sphere with radiating branching currents and lower arches",
+      "palette": "gold, red, deep blue",
+      "gesture": "coordination",
+      "proposedPrimary": "endocrine",
+      "proposedSecondary": "heart",
+      "motion": "slow reciprocal illumination between core and branches",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 14,
+      "source": "mobile-app/www/assets/journey/014.webp",
+      "blobSha": "a02068b9abefcb1dd5e6967b47cab45980be07de",
+      "observedForm": "green lotus on long stem above concentric rings",
+      "palette": "green, yellow",
+      "gesture": "renewal",
+      "proposedPrimary": "immune",
+      "proposedSecondary": "skin",
+      "motion": "gentle petal illumination from stem upward",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 15,
+      "source": "mobile-app/www/assets/journey/015.webp",
+      "blobSha": "d5eb3857b231751b0913fb9fe5d4a909479a9c90",
+      "observedForm": "vertical luminous fluid column with side curls and basal pool",
+      "palette": "cyan, teal, green",
+      "gesture": "continuity",
+      "proposedPrimary": "immune",
+      "proposedSecondary": "kidneys",
+      "motion": "slow directional light along existing column",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 16,
+      "source": "mobile-app/www/assets/journey/016.webp",
+      "blobSha": "36f2b6b92d765df3f95a5181a5fa61e6ec02a080",
+      "observedForm": "faceted crystalline center within intersecting circles and triangles",
+      "palette": "emerald, cyan, gold",
+      "gesture": "structure",
+      "proposedPrimary": "bones",
+      "proposedSecondary": "endocrine",
+      "motion": "progressive facet illumination without rotation",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 17,
+      "source": "mobile-app/www/assets/journey/017.webp",
+      "blobSha": "c05a07eb61f9bd89de3dded4990c557317ed7308",
+      "observedForm": "two translucent flowers joined by vertical light axis",
+      "palette": "white, grey, cream",
+      "gesture": "reconnection",
+      "proposedPrimary": "spine",
+      "proposedSecondary": "brain",
+      "motion": "gradual bidirectional illumination along connecting axis",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 18,
+      "source": "mobile-app/www/assets/journey/018.webp",
+      "blobSha": "bc2920db7aa0bad2631b267a9e4e30a0725748b5",
+      "observedForm": "mirrored leaf structures, axial join and contrasting fields",
+      "palette": "grey, white, red",
+      "gesture": "polarity",
+      "proposedPrimary": "digestion",
+      "proposedSecondary": "metabolic",
+      "motion": "alternating gentle emphasis of existing mirrored forms",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 19,
+      "source": "mobile-app/www/assets/journey/019.webp",
+      "blobSha": "cc2d3218d4c2485951137a30c0d24f0b47037881",
+      "observedForm": "three columns of linked luminous nodes and central geometric form",
+      "palette": "pale teal, dark blue",
+      "gesture": "network coordination",
+      "proposedPrimary": "endocrine",
+      "proposedSecondary": "brain",
+      "motion": "slow sequential illumination across existing links",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 20,
+      "source": "mobile-app/www/assets/journey/020.webp",
+      "blobSha": "e3067d9c8adb3551a9980c244a99a14dc230624f",
+      "observedForm": "vertical chain of translucent polyhedra with bilateral bowls",
+      "palette": "silver, blue, violet",
+      "gesture": "alignment",
+      "proposedPrimary": "bones",
+      "proposedSecondary": "spine",
+      "motion": "successive illumination of crystalline segments",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 21,
+      "source": "mobile-app/www/assets/journey/021.webp",
+      "blobSha": "a957718a909e7dcf50ea22ef16647b81b704fe0f",
+      "observedForm": "opposed branching leaf shapes joined at narrow center",
+      "palette": "blue, green, orange",
+      "gesture": "reciprocity",
+      "proposedPrimary": "kidneys",
+      "proposedSecondary": "lungs",
+      "motion": "slow alternating light along existing branches",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 22,
+      "source": "mobile-app/www/assets/journey/022.webp",
+      "blobSha": "cdea205b3de7dbc55bab62aa4a20de8873322298",
+      "observedForm": "spectral prism enclosed by translucent intersecting loops",
+      "palette": "pale blue, grey, spectral",
+      "gesture": "differentiation",
+      "proposedPrimary": "brain",
+      "proposedSecondary": "endocrine",
+      "motion": "gradual spectral reveal within prism",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 23,
+      "source": "mobile-app/www/assets/journey/023.webp",
+      "blobSha": "f5237d49add758e5f0f5ecba75ad0a2602a57d32",
+      "observedForm": "melting golden annulus around dark center with lower pool",
+      "palette": "gold, black, teal",
+      "gesture": "dissolution",
+      "proposedPrimary": "liver",
+      "proposedSecondary": "digestion",
+      "motion": "slow flowing highlights along existing molten contours",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    },
+    {
+      "id": 24,
+      "source": "mobile-app/www/assets/journey/024.webp",
+      "blobSha": "e22b0c9646bcffe36182d4273e4350fb7317d42a",
+      "observedForm": "eight warm circular forms surrounding blue central sphere",
+      "palette": "orange, blue, gold",
+      "gesture": "integration",
+      "proposedPrimary": "heart",
+      "proposedSecondary": "endocrine",
+      "motion": "gentle coordination of peripheral and central illumination",
+      "status": "visually inspected; symbolic correspondence only; author review pending"
+    }
+  ]
+}

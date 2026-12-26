@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#11161d"><title>ASCEND Resonance</title><link rel="stylesheet" href="./resonance.css"></head>
+<body>
+<main id="shell" class="shell" data-view="home" data-theme="night">
+<header id="masthead" class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><div><span class="brand-name">ASCEND</span><h1>Resonance</h1></div></div><span class="deck-total">108 Keys <span>·</span> 12 Master slots</span></header>
+<section id="home-screen" class="home-screen" aria-label="Home">
+<div class="home-art" aria-hidden="true"></div><div class="home-content">
+<div class="home-wordmark"><span>ASCEND</span><h2>Resonance</h2></div>
+<button id="home-focus" class="focus-diamond" type="button" aria-label="Choose your focus"><span class="diamond-glass" aria-hidden="true"></span><span class="diamond-label">Focus</span></button>
+<div class="home-links"><button id="home-keys" class="glass-row"><span>Explore Keys</span><span aria-hidden="true">›</span></button><button id="home-wind" class="glass-row"><span>Wind Down</span><span aria-hidden="true">›</span></button></div>
+</div></section>
+<div id="workspace" class="workspace" hidden>
+<section class="visual-panel" aria-label="Artwork and session playback">
+<div class="art-stage" id="stage"><div class="ambient"></div><div class="art-frame"><img id="art" alt=""><img id="art-next" alt="" hidden><div class="art-light"></div><div class="wind-dark" aria-hidden="true"></div><div id="missing" class="missing" hidden>Artwork unavailable</div></div><div class="stage-top"><span id="phase" class="phase">Preview</span><span id="key-number" class="key-number"></span></div><div class="stage-bottom"><h2 id="art-title">Loading cards…</h2><p id="art-phrase"></p></div></div>
+<div class="intensity" id="intensity-dock"><div class="intensity-head"><label for="level">Intensity</label><output for="level" id="level-value">3.0</output></div><input aria-label="Illumination intensity" type="range" id="level" min="0" max="9" value="3" step="0.1"><div class="range-labels"><span>Still</span><span>Immersive</span></div><p class="help">Adjusts the strength of the soft illumination.</p></div>
+<div class="transport" id="transport"><button id="play" class="primary" disabled>Begin session</button><button id="pause" disabled>Pause</button><button id="stop" disabled>End</button><div class="timeline"><input id="progress" aria-label="Session position" type="range" min="0" max="240" step="1" value="0" disabled><div class="time"><span id="elapsed">0:00</span><span id="duration">4:00</span></div></div></div>
+<p id="session-message" class="session-message" role="status"></p><div class="selection-heading"><h3 id="collection-heading">Selected Keys</h3><span id="selection-count"></span></div><div id="cards" class="cards"></div>
+</section>
+<section class="control-panel" aria-label="Session configuration">
+<div class="compose-heading"><h2>Choose your focus</h2><button id="compose-home" aria-label="Return home">×</button></div><button id="wind-mode" aria-pressed="false">Wind Down · 10 original scenes</button><div id="wind-settings" hidden><label for="wind-duration">Wind Down duration</label><select id="wind-duration"><option value="10" selected>10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
+<span class="field-label">Focus</span><div class="segmented" id="mode-buttons" aria-label="Focus type"><button data-mode="system" aria-pressed="true">System</button><button data-mode="organ" aria-pressed="false">Organ</button><button data-mode="key" aria-pressed="false">Key</button><button data-mode="whole" aria-pressed="false">Whole</button></div>
+<label class="sr-only" for="target">Focus selection</label><select id="target"></select>
+<label for="operation">Contemplative direction</label><select id="operation"></select>
+<label for="count">Composition</label><select id="count"><option value="1">Single Key</option><option value="3" selected>Three Keys</option><option value="5">Five Keys</option></select>
+<label for="relief">Opening &amp; return</label><select id="relief"><option value="holistic">Holistic</option><option value="emotional">Emotional</option><option value="acute">Acute</option><option value="calm">Calm</option></select>
+<div class="settings"><label><input id="still" type="checkbox"> Reduce motion</label><span class="audio-info">Silent visual session</span></div>
+<details><summary>Mapping &amp; artwork details</summary><label for="mapping">Symbolic mapping</label><select id="mapping"><option value="both">Compare both interpretations</option><option value="provisional">Earlier associations</option><option value="visual">Artwork interpretation</option></select><p id="reason"></p><p id="light-direction"></p></details>
+<div class="master"><div><h3>Master Keys</h3><p>109–120 · Awaiting artwork approval</p></div><div class="master-grid" id="masters" aria-label="Reserved Master Key slots"></div></div>
+<p class="notice">For reflection and relaxation. Organ and system associations are symbolic, not medical guidance or treatment.</p><p role="status" id="status" class="status"></p>
+</section></div>
+<section id="settings-screen" class="settings-screen" hidden aria-label="Settings">
+<h2>Settings</h2><div class="glass-settings"><h3>Appearance</h3><label for="theme">Atmosphere</label><select id="theme"><option value="night">Night</option><option value="twilight">Twilight</option><option value="day">Daylight</option></select><label class="motion-option"><input id="still-settings" type="checkbox"> Reduce motion</label></div>
+<div class="glass-settings"><h3>Wearables</h3><p id="wearable-status" role="status">Not connected</p><p class="notice">Optional read-only heart rate, HRV and sleep records. Your data stays within this session and does not control illumination.</p><div class="wearable-permissions"><label><input id="wearable-hr" type="checkbox" checked> Heart rate</label><label><input id="wearable-hrv" type="checkbox"> Heart rate variability</label><label><input id="wearable-sleep" type="checkbox"> Sleep duration</label></div><button id="wearable-connect">Connect wearable</button><div class="wearable-actions"><button id="wearable-read" disabled>Read latest</button><button id="wearable-disconnect" disabled>Disconnect</button></div><div id="wearable-records"></div></div>
+<p class="notice">Resonance is a silent visual reflection experience. Associations are symbolic, not medical guidance.</p></section>
+<nav id="navigation" class="glass-nav" aria-label="Primary navigation"><button id="nav-home" aria-pressed="true">Home</button><button id="nav-keys" aria-pressed="false">Keys</button><button id="nav-settings" aria-pressed="false">Settings</button></nav></main>
+<script type="module" src="./resonance-ui.mjs"></script></body></html>
