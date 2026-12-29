@@ -20,70 +20,70 @@
       "label": "Nervous",
       "motif": "bezkonechnyk",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "count": 23
     },
     "digestive": {
       "label": "Digestive",
       "motif": "sown field",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "count": 19
     },
     "endocrine": {
       "label": "Endocrine",
       "motif": "ruzha",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "count": 13
     },
     "circulatory": {
       "label": "Circulatory",
       "motif": "kalyna",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "count": 11
     },
     "musculoskeletal": {
       "label": "Musculoskeletal",
       "motif": "oak",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "count": 10
     },
     "immune": {
       "label": "Immune",
       "motif": "protection diamond",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "count": 9
     },
     "urinary": {
       "label": "Urinary",
       "motif": "wave",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "count": 8
     },
     "respiratory": {
       "label": "Respiratory",
       "motif": "mirrored birds",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "count": 7
     },
     "reproductive": {
       "label": "Reproductive",
       "motif": "Petrykivka flower",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "count": 5
     },
     "integumentary": {
       "label": "Skin",
       "motif": "rushnyk border",
       "soundBed": "rain",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "count": 3
     }
   },
@@ -111,9 +111,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/001.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 2,
@@ -137,9 +137,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/002.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 3,
@@ -164,9 +164,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/003.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 4,
@@ -191,9 +191,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/004.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 5,
@@ -218,9 +218,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/005.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 6,
@@ -245,9 +245,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/006.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 7,
@@ -271,9 +271,9 @@
       "motif": "Petrykivka flower",
       "motifMeaning": "life in bloom",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/007.svg",
-      "plainLabel": "Reproductive \u00b7 reproductive"
+      "plainLabel": "Reproductive"
     },
     {
       "id": 8,
@@ -298,9 +298,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/008.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 9,
@@ -325,9 +325,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/009.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 10,
@@ -351,9 +351,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/010.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 11,
@@ -377,9 +377,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/011.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 12,
@@ -404,9 +404,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/012.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 13,
@@ -431,9 +431,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/013.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 14,
@@ -457,9 +457,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/014.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 15,
@@ -483,9 +483,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/015.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 16,
@@ -510,9 +510,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/016.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 17,
@@ -539,9 +539,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/017.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 18,
@@ -566,9 +566,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/018.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 19,
@@ -594,9 +594,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/019.svg",
-      "plainLabel": "Musculoskeletal \u00b7 bones"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 20,
@@ -623,9 +623,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/020.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 21,
@@ -649,9 +649,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/021.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 22,
@@ -676,9 +676,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/022.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 23,
@@ -703,9 +703,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/023.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 24,
@@ -731,9 +731,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/024.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 25,
@@ -757,9 +757,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/025.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 26,
@@ -784,9 +784,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/026.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 27,
@@ -811,9 +811,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/027.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 28,
@@ -837,9 +837,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/028.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 29,
@@ -864,9 +864,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/029.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 30,
@@ -891,9 +891,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/030.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 31,
@@ -918,9 +918,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/031.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 32,
@@ -945,9 +945,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/032.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 33,
@@ -972,9 +972,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/033.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 34,
@@ -999,9 +999,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/034.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 35,
@@ -1027,9 +1027,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/035.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 36,
@@ -1054,9 +1054,9 @@
       "motif": "rushnyk border",
       "motifMeaning": "woven boundary",
       "soundBed": "rain",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/036.svg",
-      "plainLabel": "Skin \u00b7 skin"
+      "plainLabel": "Skin"
     },
     {
       "id": 37,
@@ -1080,9 +1080,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/037.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 38,
@@ -1107,9 +1107,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/038.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 39,
@@ -1134,9 +1134,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/039.svg",
-      "plainLabel": "Musculoskeletal \u00b7 muscles"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 40,
@@ -1160,9 +1160,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/040.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 41,
@@ -1187,9 +1187,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/041.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 42,
@@ -1214,9 +1214,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/042.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 43,
@@ -1242,9 +1242,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/043.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 44,
@@ -1269,9 +1269,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/044.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 45,
@@ -1298,9 +1298,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/045.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 46,
@@ -1324,9 +1324,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/046.svg",
-      "plainLabel": "Musculoskeletal \u00b7 bones"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 47,
@@ -1352,9 +1352,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/047.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 48,
@@ -1378,9 +1378,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/048.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 49,
@@ -1405,9 +1405,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/049.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 50,
@@ -1431,9 +1431,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/050.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 51,
@@ -1458,9 +1458,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/051.svg",
-      "plainLabel": "Musculoskeletal \u00b7 muscles"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 52,
@@ -1485,9 +1485,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/052.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 53,
@@ -1511,9 +1511,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/053.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 54,
@@ -1538,9 +1538,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/054.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 55,
@@ -1565,9 +1565,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/055.svg",
-      "plainLabel": "Musculoskeletal \u00b7 muscles"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 56,
@@ -1592,9 +1592,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/056.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 57,
@@ -1620,9 +1620,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/057.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 58,
@@ -1646,9 +1646,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/058.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 59,
@@ -1675,9 +1675,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/059.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 60,
@@ -1703,9 +1703,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/060.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 61,
@@ -1730,9 +1730,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/061.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 62,
@@ -1757,9 +1757,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/062.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 63,
@@ -1784,9 +1784,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/063.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 64,
@@ -1810,9 +1810,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/064.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 65,
@@ -1836,9 +1836,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/065.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 66,
@@ -1863,9 +1863,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/066.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 67,
@@ -1890,9 +1890,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/067.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 68,
@@ -1917,9 +1917,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/068.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 69,
@@ -1945,9 +1945,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/069.svg",
-      "plainLabel": "Musculoskeletal \u00b7 bones"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 70,
@@ -1972,9 +1972,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/070.svg",
-      "plainLabel": "Endocrine \u00b7 metabolic"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 71,
@@ -1999,9 +1999,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/071.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 72,
@@ -2026,9 +2026,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/072.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 73,
@@ -2052,9 +2052,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/073.svg",
-      "plainLabel": "Musculoskeletal \u00b7 bones"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 74,
@@ -2078,9 +2078,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/074.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 75,
@@ -2107,9 +2107,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/075.svg",
-      "plainLabel": "Musculoskeletal \u00b7 muscles"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 76,
@@ -2133,9 +2133,9 @@
       "motif": "Petrykivka flower",
       "motifMeaning": "life in bloom",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/076.svg",
-      "plainLabel": "Reproductive \u00b7 reproductive"
+      "plainLabel": "Reproductive"
     },
     {
       "id": 77,
@@ -2161,9 +2161,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/077.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 78,
@@ -2188,9 +2188,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/078.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 79,
@@ -2214,9 +2214,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/079.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 80,
@@ -2242,9 +2242,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/080.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 81,
@@ -2268,9 +2268,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/081.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 82,
@@ -2295,9 +2295,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/082.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 83,
@@ -2321,9 +2321,9 @@
       "motif": "Petrykivka flower",
       "motifMeaning": "life in bloom",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/083.svg",
-      "plainLabel": "Reproductive \u00b7 reproductive"
+      "plainLabel": "Reproductive"
     },
     {
       "id": 84,
@@ -2347,9 +2347,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/084.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 85,
@@ -2373,9 +2373,9 @@
       "motif": "Petrykivka flower",
       "motifMeaning": "life in bloom",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/085.svg",
-      "plainLabel": "Reproductive \u00b7 reproductive"
+      "plainLabel": "Reproductive"
     },
     {
       "id": 86,
@@ -2401,9 +2401,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/086.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 87,
@@ -2430,9 +2430,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/087.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 88,
@@ -2456,9 +2456,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/088.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 89,
@@ -2483,9 +2483,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/089.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 90,
@@ -2510,9 +2510,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/090.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 91,
@@ -2537,9 +2537,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/091.svg",
-      "plainLabel": "Nervous \u00b7 brain"
+      "plainLabel": "Nervous"
     },
     {
       "id": 92,
@@ -2567,9 +2567,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/092.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 93,
@@ -2593,9 +2593,9 @@
       "motif": "Petrykivka flower",
       "motifMeaning": "life in bloom",
       "soundBed": "sea",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/093.svg",
-      "plainLabel": "Reproductive \u00b7 reproductive"
+      "plainLabel": "Reproductive"
     },
     {
       "id": 94,
@@ -2619,9 +2619,9 @@
       "motif": "mirrored birds",
       "motifMeaning": "breath in flight",
       "soundBed": "wind",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/094.svg",
-      "plainLabel": "Respiratory \u00b7 lungs"
+      "plainLabel": "Respiratory"
     },
     {
       "id": 95,
@@ -2645,9 +2645,9 @@
       "motif": "kalyna",
       "motifMeaning": "berries",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/095.svg",
-      "plainLabel": "Circulatory \u00b7 heart"
+      "plainLabel": "Circulatory"
     },
     {
       "id": 96,
@@ -2672,9 +2672,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/096.svg",
-      "plainLabel": "Digestive \u00b7 digestion"
+      "plainLabel": "Digestive"
     },
     {
       "id": 97,
@@ -2699,9 +2699,9 @@
       "motif": "bezkonechnyk",
       "motifMeaning": "endless line",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/097.svg",
-      "plainLabel": "Nervous \u00b7 spine"
+      "plainLabel": "Nervous"
     },
     {
       "id": 98,
@@ -2724,9 +2724,9 @@
       "motif": "rushnyk border",
       "motifMeaning": "woven boundary",
       "soundBed": "rain",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/098.svg",
-      "plainLabel": "Skin \u00b7 skin"
+      "plainLabel": "Skin"
     },
     {
       "id": 99,
@@ -2753,9 +2753,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/099.svg",
-      "plainLabel": "Musculoskeletal \u00b7 muscles"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 100,
@@ -2780,9 +2780,9 @@
       "motif": "ruzha",
       "motifMeaning": "sun",
       "soundBed": "wind",
-      "breath": "4\u20134\u20136",
+      "breath": "4–4–6",
       "artwork": "artworks/100.svg",
-      "plainLabel": "Endocrine \u00b7 endocrine"
+      "plainLabel": "Endocrine"
     },
     {
       "id": 101,
@@ -2806,9 +2806,9 @@
       "motif": "wave",
       "motifMeaning": "water line",
       "soundBed": "sea",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/101.svg",
-      "plainLabel": "Urinary \u00b7 kidneys"
+      "plainLabel": "Urinary"
     },
     {
       "id": 102,
@@ -2833,9 +2833,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/102.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 103,
@@ -2859,9 +2859,9 @@
       "motif": "oak",
       "motifMeaning": "leaf",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/103.svg",
-      "plainLabel": "Musculoskeletal \u00b7 bones"
+      "plainLabel": "Musculoskeletal"
     },
     {
       "id": 104,
@@ -2886,9 +2886,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/104.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 105,
@@ -2913,9 +2913,9 @@
       "motif": "sown field",
       "motifMeaning": "rhombus",
       "soundBed": "low drum",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/105.svg",
-      "plainLabel": "Digestive \u00b7 liver"
+      "plainLabel": "Digestive"
     },
     {
       "id": 106,
@@ -2941,9 +2941,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/106.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 107,
@@ -2967,9 +2967,9 @@
       "motif": "protection diamond",
       "motifMeaning": "shield of pattern",
       "soundBed": "rain",
-      "breath": "4\u20136",
+      "breath": "4–6",
       "artwork": "artworks/107.svg",
-      "plainLabel": "Immune \u00b7 immune"
+      "plainLabel": "Immune"
     },
     {
       "id": 108,
@@ -2994,9 +2994,9 @@
       "motif": "rushnyk border",
       "motifMeaning": "woven boundary",
       "soundBed": "rain",
-      "breath": "4\u20134",
+      "breath": "4–4",
       "artwork": "artworks/108.svg",
-      "plainLabel": "Skin \u00b7 skin"
+      "plainLabel": "Skin"
     }
   ]
 }

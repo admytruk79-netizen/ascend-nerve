@@ -206,3 +206,26 @@ Symbols must carry the richness of Ukrainian design: layered petals,
 berries, leaves, birds, wheat, stepped borders, embroidery texture.
 Elaborate at card size, simplified only at icon size so small
 renderings stay legible. Rich floral presentation is the standard.
+
+## Portal home
+No Wind Down in Resonance Cards. Portal rows: Explore Systems,
+Resonance Cards, Settings.
+
+## Legal presentation rule
+No organ presentation, no anatomical imagery, no diagnosis, treatment
+or outcome language anywhere: store listing, onboarding, cards,
+notifications. Symbolic correspondence only, with a plain disclaimer.
+Languages ship as separate complete localisations (EN, UK, RU), each
+reviewed on its own, never machine-mixed.
+
+## Website design cues carried into the app
+Same language as hidden-laws.com: hexagonal pattern tiles designed
+for the hex edge to edge (ten systems as hexes), embroidered
+Carpathians background blurred behind glass, emerald and dark-blue
+scheme with antique gold, daytime/twilight/nighttime themes, glass
+cards floating over depth, artwork uncropped, title and enter only
+on entry tiles.
+
+## Correction 2026-12-26
+No organ names on card containers or in presentation. System and
+layer only. Organ correspondence stays internal data, never shown.
