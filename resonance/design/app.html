@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-glass="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resonance Cards</title>
+<style>
+:root{--gold:#c9a45c;--gold2:#f0d79a;--cream:#f7efdb;--muted:#c8d2c2;--ink:#10231f;--glow:0;--panel:rgba(7,32,38,.58);--panel2:rgba(10,44,52,.5);--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+html[data-glass="reduced"]{--panel:rgba(7,32,38,.88);--panel2:rgba(10,44,52,.88)}
+html[data-glass="solid"]{--panel:#0a2a30;--panel2:#0d343c}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--cream);background:#06182e;min-height:100dvh;overflow-x:hidden}
+.bg{position:fixed;inset:-6%;z-index:0;background:url('assets/disclaimer-bg.webp') center/cover no-repeat;filter:blur(14px) brightness(.55) saturate(1.1);animation:drift 46s ease-in-out infinite alternate;transition:filter 1.2s}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,46,.35),rgba(4,36,34,.72) 70%,rgba(3,20,24,.92))}
+html[data-theme="day"] .bg{filter:blur(12px) brightness(1.02) saturate(1.25) hue-rotate(-8deg)}
+html[data-theme="twilight"] .bg{filter:blur(14px) brightness(.78) saturate(1.3) hue-rotate(28deg)}
+@keyframes drift{from{transform:translate3d(-1.2%,0,0) scale(1.04)}to{transform:translate3d(1.2%,-1.6%,0) scale(1.09)}}
+main{position:relative;z-index:1;max-width:430px;margin:0 auto;padding:18px 16px 118px}
+.screen{display:none;animation:fade .7s ease both}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.32em;font-size:.68rem;color:var(--gold2);text-transform:uppercase;text-align:center}
+h1,h2{font-family:var(--serif);font-weight:500;text-align:center;margin:.25em 0}
+h1{font-size:2.6rem;line-height:1.08}h2{font-size:1.9rem}
+.lede{font-family:var(--serif);font-style:italic;text-align:center;color:var(--muted);line-height:1.6}
+.glass{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid rgba(201,164,92,.45);border-radius:22px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(247,239,219,.18)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto;max-width:260px;position:relative}
+.rule::after{content:"◆";position:absolute;left:50%;top:-.62em;transform:translateX(-50%);color:var(--gold2);font-size:.7rem;background:transparent}
+.btn{display:block;width:100%;min-height:54px;border-radius:999px;border:1px solid rgba(201,164,92,.7);background:linear-gradient(180deg,#e8cf96,#c9a45c 55%,#a97f3d);color:#1c1608;font-family:var(--serif);font-size:1.15rem;cursor:pointer;box-shadow:0 10px 28px rgba(201,164,92,.35)}
+.btn.ghost{background:rgba(8,34,40,.55);color:var(--gold2);backdrop-filter:blur(12px)}
+.btn:active{transform:scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(201,164,92,.5);box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover}
+.note{padding:26px 22px;margin-top:14px}
+.note p{line-height:1.65;color:#e9e2cd}
+.presspair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.presspair div{border:1px solid rgba(201,164,92,.4);border-radius:16px;padding:14px;text-align:center;background:rgba(6,28,34,.45)}
+.presspair b{font-family:var(--serif);font-weight:500;font-size:1.1rem;color:var(--gold2)}
+.diamondwrap{position:relative;width:min(82vw,340px);margin:8px auto 4px}
+.diamond{position:relative;display:block;width:100%;aspect-ratio:810/1020;border:0;padding:0;background:none;cursor:pointer;border-radius:26px;overflow:hidden;box-shadow:0 0 calc(18px + var(--glow)*70px) rgba(120,220,205,calc(.25 + var(--glow)*.55)),0 24px 54px rgba(0,0,0,.55);transition:box-shadow .6s}
+.diamond img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(calc(1 + var(--glow)*.05));transition:transform .8s}
+.ring{position:absolute;inset:6% 12%;border:1px solid rgba(240,215,154,.75);border-radius:50%;pointer-events:none;animation:breathe 7s ease-in-out infinite;box-shadow:0 0 calc(10px + var(--glow)*46px) rgba(240,215,154,.55)}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+.menu{display:grid;gap:12px;margin-top:18px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 16px;cursor:pointer;color:var(--cream);font:inherit}
+.row img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:1px solid rgba(201,164,92,.65)}
+.row b{font-family:var(--serif);font-weight:500;font-size:1.2rem;display:block}
+.row span{color:var(--muted);font-size:.86rem}
+.row i{margin-left:auto;color:var(--gold2);font-style:normal;font-size:1.3rem}
+.status{text-align:center;color:var(--gold2);font-size:.85rem;letter-spacing:.06em;min-height:1.3em;margin:10px 0}
+.hexgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.hex{position:relative;aspect-ratio:.88;border:0;cursor:pointer;padding:0;color:var(--cream);font:inherit;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#0a2a30;transition:transform .35s,filter .35s}
+.hex img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;filter:brightness(.72) saturate(1.1)}
+.hex .lab{position:absolute;inset:auto 4px 16% 4px;text-align:center;text-shadow:0 2px 8px #000}
+.hex b{font-family:var(--serif);font-weight:500;font-size:.92rem;display:block;line-height:1.15}
+.hex span{font-size:.72rem;color:var(--gold2)}
+.hex:hover{transform:translateY(-3px)}
+.hex.sel{filter:drop-shadow(0 0 14px rgba(240,215,154,.95))}
+.hex.sel img{filter:brightness(1.02) saturate(1.25)}
+.stepper{display:flex;gap:6px;margin:12px 0}
+.stepper button{flex:1;min-height:48px;border-radius:12px;border:1px solid rgba(201,164,92,.45);background:rgba(8,34,40,.55);color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;backdrop-filter:blur(10px)}
+.stepper button.sel{background:linear-gradient(180deg,#e8cf96,#c9a45c);color:#1c1608;font-weight:600}
+.comp{display:flex;gap:10px;margin:12px 0}.comp button{flex:1}
+.panel{padding:18px;margin-top:14px}
+.cardstage{position:relative;text-align:center}
+.tallcard{width:min(62vw,248px);aspect-ratio:277/1430;max-height:52dvh;object-fit:cover;object-position:center 18%;border-radius:120px 120px 18px 18px;border:1px solid rgba(201,164,92,.65);box-shadow:0 0 calc(14px + var(--glow)*64px) rgba(201,164,92,calc(.3 + var(--glow)*.6)),0 26px 50px rgba(0,0,0,.6);transform:scale(calc(.94 + var(--glow)*.1));transition:transform .8s,box-shadow .8s,opacity .5s}
+.tallcard.wide{aspect-ratio:237/560;border-radius:20px;object-position:center}
+.band{letter-spacing:.26em;font-size:.68rem;color:var(--gold2);text-transform:uppercase}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 24px));z-index:5;padding:14px 16px}
+.dock .btnrow{display:flex;gap:8px;margin-top:10px}
+.dock .btn{min-height:48px;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}
+select,input[type=search],textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid rgba(201,164,92,.5);background:rgba(5,24,30,.72);color:var(--cream);padding:10px 12px;font:inherit}
+textarea{min-height:96px;resize:vertical}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.deck button{border:1px solid rgba(201,164,92,.4);border-radius:16px;overflow:hidden;padding:0;background:rgba(7,32,38,.7);color:var(--cream);cursor:pointer;font:inherit;text-align:left}
+.deck img{width:100%;aspect-ratio:237/400;object-fit:cover;object-position:center 60%;display:block}
+.deck div{padding:8px}.deck b{font-family:var(--serif);font-weight:500;font-size:.86rem;display:block;line-height:1.25}
+.deck span{font-size:.72rem;color:var(--gold2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid rgba(201,164,92,.5);background:rgba(8,34,40,.6);color:var(--muted);cursor:pointer;font:inherit;font-size:.82rem}
+.chips button.sel{background:var(--gold);color:#1c1608;font-weight:600}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(430px,calc(100vw - 24px));z-index:4;display:flex;gap:6px;padding:8px}
+nav button{flex:1;min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--muted);font:inherit;font-size:.82rem;cursor:pointer}
+nav button.sel{background:rgba(201,164,92,.22);color:var(--gold2)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.reduced *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+<section class="screen on" id="scr-note">
+  <div class="hero" style="aspect-ratio:16/10"><img src="assets/mountains.webp" alt="Embroidered Carpathian mountains"></div>
+  <div class="glass note">
+    <p class="eyebrow">Resonance Cards</p>
+    <h1><em>A note<br>before you begin</em></h1>
+    <div class="rule"></div>
+    <p class="lede">Press once to choose.<br>Press again for intensity.<br>The slider gives you the fine touch between.</p>
+    <div class="presspair">
+      <div><b>Press once</b><br><span>to choose a system</span></div>
+      <div><b>Press again</b><br><span>for intensity</span></div>
+    </div>
+    <p>Ten systems. Five layers. One, three or five cards. Rain, sea, wind, low drum — or silence. Stop is always within reach.</p>
+    <p><strong>Please note.</strong> Resonance Cards is a symbolic practice, woven from Ukrainian folk motifs. It offers reflection, not medical care; it does not diagnose, treat, heal or cure, and it makes no claim upon any condition.</p>
+    <p>Intensity changes only what you see and hear. Wearable readings, if you connect them, are yours to observe — they never steer the session. For health concerns, speak with a qualified professional.</p>
+    <button class="btn" id="beginBtn">Begin →</button>
+    <p class="eyebrow" style="margin-top:16px">Symbol ◆ Intuition ◆ Calm</p>
+  </div>
+</section>
+
+<section class="screen" id="scr-portal">
+  <p class="eyebrow">Hidden Laws</p>
+  <div class="diamondwrap">
+    <button class="diamond" id="diamond" aria-label="Portal diamond. Press once to choose a system, press again for intensity">
+      <img id="diamondImg" src="assets/portal-diamond.webp" alt="Glass diamond with embroidered ruzha and kalyna">
+    </button>
+    <div class="ring" aria-hidden="true"></div>
+  </div>
+  <h1>Resonance <span style="color:var(--gold2)">Cards</span></h1>
+  <p class="eyebrow">Press once · Choose system</p>
+  <p class="status" id="portalStatus" aria-live="polite">Intensity 0 · Still</p>
+  <div class="menu">
+    <button class="glass row" data-go="systems"><img src="assets/motif-endocrine.webp" alt=""><span><b>Explore Systems</b><span>Ten systems · 108 cards</span></span><i>›</i></button>
+    <button class="glass row" data-go="deck"><img src="assets/card-circulatory.webp" alt=""><span><b>Resonance Cards</b><span>Full deck · search and filter</span></span><i>›</i></button>
+    <button class="glass row" data-go="settings"><img src="assets/theme-night.webp" alt=""><span><b>Settings</b><span>Theme · glass · sound · about</span></span><i>›</i></button>
+  </div>
+  <p class="eyebrow" style="margin-top:20px">Calm · Clarity · Connection</p>
+</section>
+
+<section class="screen" id="scr-systems">
+  <p class="eyebrow">Step 1 of 3 · Choose a bodily system</p>
+  <h2>Ten Systems</h2>
+  <p class="lede">Hexagonal embroidery tiles. Press your chosen tile again for intensity.</p>
+  <div class="hexgrid" id="hexgrid"></div>
+  <p class="status" id="sysStatus" aria-live="polite"></p>
+  <div class="glass panel">
+    <p class="eyebrow">Step 2 · Layer</p>
+    <div class="stepper" id="layers"></div>
+    <p class="eyebrow">Step 3 · Cards</p>
+    <div class="comp stepper" id="comp"></div>
+    <button class="btn" id="startBtn">Begin session →</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-session">
+  <p class="eyebrow" id="sessEyebrow">Session</p>
+  <h2 id="sessTitle"></h2>
+  <p class="lede" id="sessPhrase"></p>
+  <div class="cardstage">
+    <img class="tallcard" id="sessCard" src="assets/card-circulatory.webp" alt="Tall resonance card artwork">
+    <p class="band" id="sessBand">Still</p>
+    <div class="comp stepper" style="max-width:300px;margin:8px auto">
+      <button id="prevCard">‹ Prev</button><button id="nextCard">Next ›</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scr-end">
+  <div class="hero" style="aspect-ratio:16/10"><img src="assets/end-hero.webp" alt="Ruzha emblem over Carpathian twilight"></div>
+  <div class="glass note">
+    <h2>Session complete</h2>
+    <p class="lede">Thank you for listening inward.</p>
+    <div class="rule"></div>
+    <p id="endSummary" style="text-align:center"></p>
+    <label class="eyebrow" for="journal">Journal note · optional</label>
+    <textarea id="journal" placeholder="How do you feel now? Note a sensation, image or insight…"></textarea>
+    <p class="status" id="journalStatus"></p>
+    <button class="btn" id="returnBtn">Return to portal</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="repeatBtn">↻ Repeat</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-deck">
+  <p class="eyebrow">Full deck · 108 cards</p>
+  <h2>Resonance Cards</h2>
+  <input type="search" id="deckSearch" placeholder="Search title or phrase…" aria-label="Search cards">
+  <div class="chips" id="deckChips"></div>
+  <p class="status" id="deckCount"></p>
+  <div class="deck" id="deckGrid"></div>
+</section>
+
+<section class="screen" id="scr-settings">
+  <p class="eyebrow">Settings</p>
+  <h2>Light &amp; Glass</h2>
+  <div class="hero" style="aspect-ratio:4/3"><img id="themeHero" src="assets/theme-night.webp" alt="Ruzha diamond over the Carpathians"></div>
+  <div class="glass panel">
+    <p class="eyebrow">Daily theme</p>
+    <div class="stepper" id="themeBtns"></div>
+    <p class="eyebrow">Transparency</p>
+    <div class="stepper" id="glassBtns"></div>
+    <p class="eyebrow">Motion &amp; sound</p>
+    <div class="stepper">
+      <button id="motionBtn">Reduced motion: off</button>
+      <button id="soundBtn">Sound: on</button>
+    </div>
+    <p class="eyebrow">Wearable</p>
+    <p class="lede" id="wearText">Demo only — no device connected. Readings would be yours to observe and would never steer the session.</p>
+    <button class="btn ghost" id="wearBtn">Connect wearable (demo)</button>
+    <div class="rule"></div>
+    <p>Symbolic practice woven from Ukrainian folk motifs. Not medical care, diagnosis or treatment; no claim to heal or cure. Intensity changes only what you see and hear.</p>
+    <button class="btn ghost" id="aboutBtn">Read the note again</button>
+  </div>
+</section>
+</main>
+
+<div class="glass dock hidden" id="dock">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <span class="band">Intensity</span><span id="dockVal">0 · Still</span>
+  </div>
+  <input type="range" id="slider" min="0" max="9" step="0.1" value="0" aria-label="Intensity">
+  <select id="soundSel" aria-label="Sound bed">
+    <option value="silence">Silence</option><option value="rain">Rain</option>
+    <option value="sea">Sea</option><option value="wind">Wind</option>
+    <option value="low drum">Low drum</option>
+  </select>
+  <div class="btnrow">
+    <button class="btn ghost" id="pauseBtn">❚❚ Pause</button>
+    <button class="btn ghost" id="tooBtn">Too intense</button>
+    <button class="btn" id="endBtn">End</button>
+  </div>
+</div>
+
+<nav class="glass hidden" id="nav">
+  <button data-go="portal">◆ Portal</button>
+  <button data-go="systems">⬡ Systems</button>
+  <button data-go="deck">▤ Deck</button>
+  <button data-go="settings">✳ Settings</button>
+</nav>
+<script>
+'use strict';
+var CARDS=[{"id": 1, "t": "The Flame Of Purity", "p": "Ancient wisdom flows through the threshold of now", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 2, "t": "Cosmic Harmony", "p": "Balance emerges from the dance of opposites", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 3, "t": "The Spiral of Wisdom", "p": "Consciousness expands through sacred geometry", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 4, "t": "Celestial Awakening", "p": "Divine light blossoms within sacred structure", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 5, "t": "Flame of Glory", "p": "Pure consciousness rises from earthly foundations", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 6, "t": "Boundless Cycle", "p": "Unity reveals itself through infinite expressions", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 7, "t": "The Dormant Spirit", "p": "New universes birth from sacred potential", "s": "Reproductive", "m": "Petrykivka flower", "snd": "sea"}, {"id": 8, "t": "The Radiant Source", "p": "Pure awareness illuminates all existence", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 9, "t": "The Rainbow Feather", "p": "Spectrum consciousness unfolds in divine harmony", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 10, "t": "The Solar Axis", "p": "Love radiates through infinite dimensions", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 11, "t": "The Star Of Justice", "p": "Perfect balance illuminates the sacred intersection", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 12, "t": "The Voice Of Silence", "p": "Universal intelligence flows through neural pathways of light", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 13, "t": "The Crown Of Radiance", "p": "Divine blueprints manifest through inner order", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 14, "t": "The Lotus of Renewal", "p": "Purity emerges from the depths of experience", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 15, "t": "The Pillar of Spirit", "p": "Healing waters flow through channels of renewal", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 16, "t": "The Emerald Order", "p": "Sacred geometry activates multilayer awareness", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 17, "t": "The Bridge Between Worlds", "p": "Divine symmetry flows through the vertical axis of being", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 18, "t": "The Root Of Shadow", "p": "In the marriage of opposing forces, wholeness is born", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 19, "t": "The Tree Of Emanations", "p": "Each possibility contains the seed of all others", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 20, "t": "The Axis of Crystalline Wisdom", "p": "Sacred geometry flows through the channel of your being", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 21, "t": "The Sacred Polarity", "p": "The spectrum of creation lives in your energy centers", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 22, "t": "The Radiant Crown", "p": "Where two circles meet, the eternal mystery is revealed", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 23, "t": "The Veil of Maya", "p": "What melts away reveals what cannot be destroyed", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 24, "t": "The Sphere of Harmony", "p": "Balancing forces, the sphere of harmony aligned with cosmic devotion", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 25, "t": "The Prismatic Stream", "p": "Flowing current embodying divine glory and destiny", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 26, "t": "The Temporal Mirage", "p": "Time as both the binding illusion and eternal essence", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 27, "t": "The Alchemical Hourglass", "p": "Surrender to the sacred constriction that births immortal essence", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 28, "t": "The Radiant Flame", "p": "Central fire bursting outward as divine illumination", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 29, "t": "The Primordial Spark", "p": "The divine spark of wisdom, origin of creation and consciousness", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 30, "t": "The New Order", "p": "Order and renewal through divine truth.", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 31, "t": "The Holy Fire", "p": "The eternal flame as mediator between spirit and matter.", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 32, "t": "The Phoenix Gateway", "p": "Flame rising as the strength of divine sovereignty", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 33, "t": "The Inner Compass", "p": "The inner guidance of humility and attunement.", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 34, "t": "The Cosmic Cycle", "p": "The cycles of time reflecting divine perfection.", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 35, "t": "The Solar Storm", "p": "From stillness, infinite movement; from movement, perfect stillness", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 36, "t": "The Crystalline Silence", "p": "In the geometry of stillness, all questions find their answer", "s": "Skin", "m": "rushnyk border", "snd": "rain"}, {"id": 37, "t": "The Integrity", "p": "Guardian of vows and the embodiment of trust", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 38, "t": "The Illuminating Consciousness", "p": "Radiance awakening the higher vision.", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 39, "t": "The Star Navigator", "p": "Striving upward through trials with noble thought", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 40, "t": "The Cosmic Harbor", "p": "The stillness of waters mirroring cosmic order.", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 41, "t": "The Sacred Flame Rise", "p": "From deep earth, through dark water, into bright stars", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 42, "t": "The Source of Guidance", "p": "The supreme guiding intelligence at the center of all.", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 43, "t": "The Inner Sanctuary", "p": "In the depths of stillness, golden light awakens", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 44, "t": "The Divine Descent", "p": "Heaven's light seeks the prepared vessel", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 45, "t": "The Axis Of Light", "p": "All directions converge at the center of being", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 46, "t": "The Shards Of Revelation", "p": "From unity comes infinite creative expression", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 47, "t": "The Cosmic Weaver", "p": "Mind dissolves into the fabric of space itself", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 48, "t": "The Master of Elements", "p": "Four sacred forms unite in the centre's pure fire", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 49, "t": "The Cosmic Spiral", "p": "In the great turning, stillness is found at the center", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 50, "t": "The Vesica Gateway", "p": "Where two infinities meet, sacred geometry is born", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 51, "t": "The Geometric Dance", "p": "Sacred forms cascade through the cosmic current", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 52, "t": "The Primal Triad", "p": "Triangle ascends, circle embraces, square grounds all being", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 53, "t": "The Elemental Juggling", "p": "What seems solid dissolves into living streams of light", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 54, "t": "The Cosmic Flute", "p": "Seven lights ascend the axis of the cosmos", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 55, "t": "Master Of Self", "p": "Under double light, the soul spreads wings of flame", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 56, "t": "Focus Keeper", "p": "One small flame contains the essence of the cosmic fire", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 57, "t": "The Temple Gateway", "p": "Through sacred architecture, consciousness finds its home", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 58, "t": "The Higher Intention", "p": "Consciousness explodes into infinite spectrum of being", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 59, "t": "The Spinal Serpent", "p": "Through the depths flows the golden thread of eternal wisdom", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 60, "t": "Spatial Dance", "p": "Each point of light is connected to every other", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 61, "t": "The Paisley Garden", "p": "In endless patterns, the one becomes the many", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 62, "t": "Twisted Mind", "p": "All paths interweave in the sacred knot of being", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 63, "t": "The Dragon Current", "p": "Through spiraling winds, the ancient wisdom rises", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 64, "t": "The Loving Exchange", "p": "In giving and receiving, two become one light", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 65, "t": "The Solar Mandala", "p": "From the eternal center, all light radiates outward", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 66, "t": "Deception", "p": "Softness guides the endless journey inward", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 67, "t": "The Fractal Dawn", "p": "Clarity cuts through illusion's veil", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 68, "t": "The Eye Of the Eternal", "p": "From the centre's eye, all perspectives unite", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 69, "t": "The Sacred Convergence", "p": "Where light meets light, transformation begins", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 70, "t": "The Stellar Seed", "p": "Movement and stillness create cosmic rhythm", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 71, "t": "The Spiral of Radiance", "p": "In surrender, chaos becomes sacred order", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 72, "t": "The Golden Vessel", "p": "Receptivity shapes the container of wisdom", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 73, "t": "The Brewing Storm", "p": "All paths lead to the same luminous source", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 74, "t": "Verdant Emanation", "p": "The centre's fire purifies with gentle power", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 75, "t": "Continuity", "p": "Layer upon layer, beauty has no end", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 76, "t": "The Goddess Within", "p": "In joyful play, opposites find harmony", "s": "Reproductive", "m": "Petrykivka flower", "snd": "sea"}, {"id": 77, "t": "The Celestial Expansion", "p": "In flowing rhythm, wave and ocean unite", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 78, "t": "The Ascendant", "p": "Through the flame of transformation, new life emerges", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 79, "t": "The Arrows of Deception", "p": "In chaos, infinite possibility awaits", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 80, "t": "The Flowing Veil", "p": "Strength bends without breaking, flows without losing form", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 81, "t": "The Fractal Infinity", "p": "From center to circumference, love radiates perfectly", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 82, "t": "The Lightning Tree", "p": "Sudden illumination branches through all understanding", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 83, "t": "The Moonlit Lotus", "p": "In darkness, the flower of consciousness blooms eternal", "s": "Reproductive", "m": "Petrykivka flower", "snd": "sea"}, {"id": 84, "t": "The Triumph of Light", "p": "From the abyss, the luminous lotus blooms", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 85, "t": "The Primordial Egg", "p": "In stillness, all worlds are held in potential", "s": "Reproductive", "m": "Petrykivka flower", "snd": "sea"}, {"id": 86, "t": "The Flight of Spirit", "p": "Wings of light lift the soul beyond the abyss", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 87, "t": "The Bridge of Radiance", "p": "Light spans the chasm, and the soul crosses", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 88, "t": "The Solar Fountain", "p": "The golden source overflows into creation", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 89, "t": "The Crown of Absoluteness", "p": "Order and harmony shine in sacred design", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 90, "t": "The Mind Unbound", "p": "Infinite streams weave the path of ascent", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 91, "t": "The Living Book", "p": "Each page reveals the hidden flame", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 92, "t": "The Golden Thread", "p": "The thread of eternity weaves through the void", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 93, "t": "The Radiant Sphere", "p": "Within the radiant sphere, the flower awakens", "s": "Reproductive", "m": "Petrykivka flower", "snd": "sea"}, {"id": 94, "t": "The Hidden Expanse", "p": "The web of stars reveals the hidden order", "s": "Respiratory", "m": "mirrored birds", "snd": "wind"}, {"id": 95, "t": "The Centre of Light", "p": "From the depths of being, love ascends as flame", "s": "Circulatory", "m": "kalyna", "snd": "sea"}, {"id": 96, "t": "The Divine Descent", "p": "What you have learned becomes real in what you care for.", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 97, "t": "The Spiral Ascent", "p": "The golden stair rises through worlds of light", "s": "Nervous", "m": "bezkonechnyk", "snd": "rain"}, {"id": 98, "t": "The Veils of Passage", "p": "Between veils, the path of choice appears", "s": "Skin", "m": "rushnyk border", "snd": "rain"}, {"id": 99, "t": "The Flower of Forms", "p": "The living geometry blossoms from unity", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 100, "t": "The Triune Light", "p": "The One radiates as triangle and cube", "s": "Endocrine", "m": "ruzha", "snd": "wind"}, {"id": 101, "t": "The Twin Suns", "p": "The greater light awakens the lesser flame", "s": "Urinary", "m": "wave", "snd": "sea"}, {"id": 102, "t": "The Black Sun Of Revelation", "p": "In the eclipse, hidden fire is unveiled", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 103, "t": "Pyramid of the Radiant Flower", "p": "From foundation to crown, geometry blossoms", "s": "Musculoskeletal", "m": "oak", "snd": "low drum"}, {"id": 104, "t": "Sacred Fire Rising", "p": "What breaks becomes the seed of design", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 105, "t": "Pillar of Fire at Dawn", "p": "The horizon burns into ascent", "s": "Digestive", "m": "sown field", "snd": "low drum"}, {"id": 106, "t": "The Citadel", "p": "The spire of eternity pierces the heavens", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 107, "t": "Salvation", "p": "The celestial bow bends across the night", "s": "Immune", "m": "protection diamond", "snd": "rain"}, {"id": 108, "t": "The Temple", "p": "Circles within circles weave the eternal hymn", "s": "Skin", "m": "rushnyk border", "snd": "rain"}];
+var SYSTEMS=[
+ {name:'Nervous',count:23,motif:'bezkonechnyk',snd:'rain',card:'assets/card-nervous.webp'},
+ {name:'Digestive',count:19,motif:'sown field',snd:'low drum',card:'assets/card-digestive.webp'},
+ {name:'Endocrine',count:13,motif:'ruzha',snd:'wind',card:'assets/motif-endocrine.webp',wide:1},
+ {name:'Circulatory',count:11,motif:'kalyna',snd:'sea',card:'assets/card-circulatory.webp'},
+ {name:'Musculoskeletal',count:10,motif:'oak leaf',snd:'low drum',card:'assets/motif-musculoskeletal.webp',wide:1},
+ {name:'Immune',count:9,motif:'protection diamond',snd:'rain',card:'assets/card-immune.webp'},
+ {name:'Urinary',count:8,motif:'wave',snd:'sea',card:'assets/card-urinary.webp'},
+ {name:'Respiratory',count:7,motif:'mirrored birds',snd:'wind',card:'assets/card-respiratory.webp'},
+ {name:'Reproductive',count:5,motif:'Petrykivka flower',snd:'sea',card:'assets/card-reproductive.webp'},
+ {name:'Skin',count:3,motif:'rushnyk border',snd:'rain',card:'assets/card-skin.webp'}];
+var LAYERS=['Physical','Etheric','Astral','Mental','I'];
+var state={screen:'note',system:null,layer:'Astral',comp:3,intensity:0,armed:false,paused:false,soundOn:true,drawn:[],idx:0,deckFilter:'All'};
+function $(id){return document.getElementById(id)}
+function band(v){return v<3.5?'Still':(v<6.5?'Present':'Immersive')}
+function slug(s){return s.toLowerCase()}
+function go(name){
+  state.screen=name;
+  ['note','portal','systems','session','end','deck','settings'].forEach(function(s){
+    $('scr-'+s).classList.toggle('on',s===name);
+  });
+  $('dock').classList.toggle('hidden',name!=='session');
+  $('nav').classList.toggle('hidden',name==='note'||name==='session'||name==='end');
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('sel',b.dataset.go===name)});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setIntensity(v){
+  state.intensity=Math.max(0,Math.min(9,v));
+  document.documentElement.style.setProperty('--glow',(state.intensity/9).toFixed(3));
+  $('slider').value=state.intensity;
+  var label=(Math.round(state.intensity*10)/10)+' · '+band(state.intensity);
+  $('dockVal').textContent=label;
+  $('portalStatus').textContent='Intensity '+label;
+  $('sessBand').textContent=band(state.intensity)+' · '+(state.system||'')+' · '+state.layer;
+  updateSysStatus(); setVolume();
+}
+function updateSysStatus(){
+  $('sysStatus').textContent=state.system
+    ? state.system+' chosen · '+state.layer+' layer · '+state.comp+' card'+(state.comp>1?'s':'')+' · intensity '+Math.round(state.intensity)+' ('+band(state.intensity)+')'
+    : 'Choose a system to begin.';
+}
+function buzz(p){if(navigator.vibrate)navigator.vibrate(p)}
+/* hex systems */
+SYSTEMS.forEach(function(s){
+  var b=document.createElement('button');b.className='hex';b.dataset.name=s.name;
+  b.setAttribute('aria-label',s.name+', '+s.motif+', '+s.count+' cards');
+  b.innerHTML='<img src="assets/motif-'+slug(s.name)+'.webp" alt=""><span class="lab"><b>'+s.name+'</b><span>'+s.motif+' · '+s.count+'</span></span>';
+  b.onclick=function(){
+    if(state.system===s.name){setIntensity(state.intensity+1);buzz([30,40,30]);}
+    else{state.system=s.name;buzz(30);}
+    document.querySelectorAll('.hex').forEach(function(h){h.classList.toggle('sel',h.dataset.name===state.system)});
+    updateSysStatus();
+  };
+  $('hexgrid').appendChild(b);
+});
+LAYERS.forEach(function(l){
+  var b=document.createElement('button');b.textContent=l;b.classList.toggle('sel',l===state.layer);
+  b.onclick=function(){state.layer=l;document.querySelectorAll('#layers button').forEach(function(x){x.classList.toggle('sel',x.textContent===l)});updateSysStatus();};
+  $('layers').appendChild(b);
+});
+[1,3,5].forEach(function(n){
+  var b=document.createElement('button');b.textContent=n+(n>1?' cards':' card');b.classList.toggle('sel',n===state.comp);
+  b.onclick=function(){state.comp=n;document.querySelectorAll('#comp button').forEach(function(x){x.classList.toggle('sel',x===b)});updateSysStatus();};
+  $('comp').appendChild(b);
+});
+/* portal press logic */
+$('diamond').onclick=function(){
+  if(!state.armed){state.armed=true;buzz(30);go('systems');}
+  else{setIntensity(state.intensity+1);buzz([30,40,30]);}
+};
+$('beginBtn').onclick=function(){go('portal')};
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+/* session */
+function draw(){
+  var pool=CARDS.filter(function(c){return c.s===state.system});
+  var shuffled=pool.slice();
+  for(var i=shuffled.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=t;}
+  state.drawn=shuffled.slice(0,Math.min(state.comp,shuffled.length));state.idx=0;
+}
+function showCard(){
+  var c=state.drawn[state.idx];if(!c)return;
+  var sys=SYSTEMS.filter(function(s){return s.name===state.system})[0];
+  var img=$('sessCard');img.style.opacity=0;
+  setTimeout(function(){
+    img.src=sys.card;img.className='tallcard'+(sys.wide?' wide':'');
+    img.alt=state.system+' tall card artwork, '+sys.motif;
+    img.style.opacity=1;
+  },180);
+  $('sessEyebrow').textContent='Session · '+state.system+' · '+state.layer+' layer · Card '+(state.idx+1)+' of '+state.drawn.length;
+  $('sessTitle').textContent=c.t;
+  $('sessPhrase').textContent=c.p;
+  setIntensity(state.intensity);
+}
+function startSession(){
+  if(!state.system){state.system='Circulatory';
+    document.querySelectorAll('.hex').forEach(function(h){h.classList.toggle('sel',h.dataset.name===state.system)});}
+  draw();state.paused=false;$('pauseBtn').textContent='❚❚ Pause';
+  var sys=SYSTEMS.filter(function(s){return s.name===state.system})[0];
+  $('soundSel').value=state.soundOn?sys.snd:'silence';
+  go('session');showCard();startSound();
+}
+$('startBtn').onclick=startSession;
+$('prevCard').onclick=function(){state.idx=(state.idx-1+state.drawn.length)%state.drawn.length;showCard()};
+$('nextCard').onclick=function(){state.idx=(state.idx+1)%state.drawn.length;showCard()};
+$('slider').oninput=function(){setIntensity(parseFloat(this.value))};
+$('tooBtn').onclick=function(){setIntensity(state.intensity-3);buzz(20)};
+$('pauseBtn').onclick=function(){
+  state.paused=!state.paused;this.textContent=state.paused?'▶ Resume':'❚❚ Pause';
+  document.body.classList.toggle('reduced',state.paused||reducedMotion);
+  if(state.paused)stopSound();else startSound();
+};
+$('endBtn').onclick=function(){
+  stopSound();
+  $('endSummary').textContent=state.system+' · '+state.layer+' layer · '+state.drawn.length+' card'+(state.drawn.length>1?'s':'')+' · intensity '+Math.round(state.intensity)+' ('+band(state.intensity)+') · sound '+$('soundSel').value;
+  try{$('journal').value=localStorage.getItem('rc-journal')||''}catch(e){}
+  go('end');
+};
+$('journal').oninput=function(){
+  try{localStorage.setItem('rc-journal',this.value);$('journalStatus').textContent='Saved on this device.'}catch(e){$('journalStatus').textContent='Kept for this visit.'}
+};
+$('returnBtn').onclick=function(){state.armed=false;go('portal')};
+$('repeatBtn').onclick=startSession;
+/* sound: gentle generated beds, demo synthesis only */
+var audio=null,gainNode=null;
+function startSound(){
+  stopSound();
+  var kind=$('soundSel').value;
+  if(!state.soundOn||kind==='silence'||state.paused)return;
+  try{
+    audio=new (window.AudioContext||window.webkitAudioContext)();
+    gainNode=audio.createGain();gainNode.gain.value=0.02+state.intensity*0.008;
+    var filter=audio.createBiquadFilter();filter.type='lowpass';
+    filter.frequency.value=kind==='rain'?1400:(kind==='sea'?500:(kind==='wind'?800:120));
+    if(kind==='low drum'){
+      var osc=audio.createOscillator();osc.type='sine';osc.frequency.value=62;
+      var lfo=audio.createOscillator();lfo.frequency.value=0.14;
+      var lg=audio.createGain();lg.gain.value=0.5;
+      lfo.connect(lg);lg.connect(gainNode.gain);osc.connect(filter);lfo.start();osc.start();
+    }else{
+      var len=audio.sampleRate*2,buf=audio.createBuffer(1,len,audio.sampleRate),d=buf.getChannelData(0),last=0;
+      for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=kind==='rain'?w*0.35:last*3;}
+      var src=audio.createBufferSource();src.buffer=buf;src.loop=true;src.connect(filter);src.start();
+      var lfo2=audio.createOscillator();lfo2.frequency.value=kind==='sea'?0.09:0.05;
+      var lg2=audio.createGain();lg2.gain.value=filter.frequency.value*0.45;
+      lfo2.connect(lg2);lg2.connect(filter.frequency);lfo2.start();
+    }
+    filter.connect(gainNode);gainNode.connect(audio.destination);
+  }catch(e){audio=null}
+}
+function stopSound(){if(audio){try{audio.close()}catch(e){}audio=null;gainNode=null}}
+function setVolume(){if(gainNode&&audio)gainNode.gain.setTargetAtTime(0.02+state.intensity*0.008,audio.currentTime,0.4)}
+$('soundSel').onchange=startSound;
+/* deck */
+var chipNames=['All'].concat(SYSTEMS.map(function(s){return s.name}));
+chipNames.forEach(function(n){
+  var b=document.createElement('button');b.textContent=n;b.classList.toggle('sel',n==='All');
+  b.onclick=function(){state.deckFilter=n;document.querySelectorAll('#deckChips button').forEach(function(x){x.classList.toggle('sel',x.textContent===n)});renderDeck();};
+  $('deckChips').appendChild(b);
+});
+function renderDeck(){
+  var q=$('deckSearch').value.toLowerCase();
+  var list=CARDS.filter(function(c){
+    return (state.deckFilter==='All'||c.s===state.deckFilter)&&(!q||(c.t+' '+c.p).toLowerCase().indexOf(q)>-1);
+  });
+  $('deckCount').textContent=list.length+' of 108 cards';
+  $('deckGrid').innerHTML='';
+  list.forEach(function(c){
+    var b=document.createElement('button');
+    b.innerHTML='<img src="assets/motif-'+slug(c.s)+'.webp" alt="" loading="lazy"><div><b>'+c.t+'</b><span>'+c.s+' · '+c.m+'</span></div>';
+    b.onclick=function(){
+      state.system=c.s;
+      document.querySelectorAll('.hex').forEach(function(h){h.classList.toggle('sel',h.dataset.name===state.system)});
+      updateSysStatus();go('systems');
+    };
+    $('deckGrid').appendChild(b);
+  });
+}
+$('deckSearch').oninput=renderDeck;renderDeck();
+/* settings */
+function themeForHour(){var h=new Date().getHours();return h>=7&&h<17?'day':(h>=17&&h<21?'twilight':'night')}
+function setTheme(t){
+  var real=t==='auto'?themeForHour():t;
+  document.documentElement.dataset.theme=real;
+  $('themeHero').src='assets/theme-'+real+'.webp';
+  $('diamondImg').src=real==='night'?'assets/portal-diamond.webp':'assets/theme-'+real+'.webp';
+  document.querySelectorAll('#themeBtns button').forEach(function(x){x.classList.toggle('sel',x.dataset.v===t)});
+}
+[['auto','Auto'],['day','Day'],['twilight','Twilight'],['night','Night']].forEach(function(pair){
+  var b=document.createElement('button');b.textContent=pair[1];b.dataset.v=pair[0];
+  b.onclick=function(){setTheme(pair[0])};$('themeBtns').appendChild(b);
+});
+[['glass','Glass'],['reduced','Reduced'],['solid','Solid']].forEach(function(pair){
+  var b=document.createElement('button');b.textContent=pair[1];b.classList.toggle('sel',pair[0]==='glass');
+  b.onclick=function(){document.documentElement.dataset.glass=pair[0];
+    document.querySelectorAll('#glassBtns button').forEach(function(x){x.classList.toggle('sel',x===b)});};
+  $('glassBtns').appendChild(b);
+});
+var reducedMotion=false;
+$('motionBtn').onclick=function(){reducedMotion=!reducedMotion;document.body.classList.toggle('reduced',reducedMotion||state.paused);this.textContent='Reduced motion: '+(reducedMotion?'on':'off')};
+$('soundBtn').onclick=function(){state.soundOn=!state.soundOn;this.textContent='Sound: '+(state.soundOn?'on':'off');if(state.soundOn)startSound();else stopSound()};
+var wearOn=false;
+$('wearBtn').onclick=function(){
+  wearOn=!wearOn;
+  $('wearText').textContent=wearOn?'Demo connected — sample readings only, shown for your reference. They never steer the session.':'Demo only — no device connected. Readings would be yours to observe and would never steer the session.';
+  this.textContent=wearOn?'Disconnect wearable (demo)':'Connect wearable (demo)';
+};
+$('aboutBtn').onclick=function(){go('note')};
+setTheme('auto');setIntensity(0);updateSysStatus();
+</script>
+</body>
+</html>

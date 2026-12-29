@@ -229,3 +229,9 @@ on entry tiles.
 ## Correction 2026-12-26
 No organ names on card containers or in presentation. System and
 layer only. Organ correspondence stays internal data, never shown.
+
+## Consistency rule (Alexander, 2026-12-28)
+Design images are source of truth. App must use actual artwork
+assets and same embroidered language on every screen — mountains,
+glass, hex tiles, tall cards, motifs, themes. No CSS imitation,
+no plain code screens, no quality drop between design and build.
