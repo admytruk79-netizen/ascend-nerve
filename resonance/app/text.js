@@ -1,0 +1,107 @@
+// Three complete localisations. Each is written on its own; nothing falls back mid-sentence.
+export const LANGS = { en: 'English', uk: 'Українська', ru: 'Русский' };
+export const TEXT = {
+en: {
+  name: 'Resonance Cards', tagline: 'Choose where. Choose how deeply.',
+  nav: { portal: 'Home', systems: 'Systems', deck: 'Cards', journal: 'Journal', settings: 'Settings' },
+  rows: { systems: ['Begin a session', 'Ten systems, fourteen organs'], deck: ['All 108 cards', 'Look, search, work with one'], journal: ['Your journal', 'Past sessions and notes'] },
+  press: 'Press to begin', again: 'Press again to go stronger', resetHint: 'Press and hold to return to zero',
+  intro: [
+    ['A healing practice you can hold', 'Choose a system of the body, or one organ. Choose the layer you want to work on. The cards, the breath, the sound and the guidance are all set for that place.'],
+    ['Press once, then again', 'The first press chooses. Every press after that goes one step stronger, from 0 to 9. The slider gives you the finer steps between. You can ease off or stop at any moment.'],
+    ['Please note', 'This is a personal, symbolic practice. It is not medical care, and it does not diagnose, treat or cure any condition. If something worries you, see a doctor, and keep taking any treatment you have been given.'],
+  ],
+  next: 'Next', skip: 'Skip', start: 'Begin', back: 'Back', close: 'Close', cancel: 'Cancel',
+  step: ['Step 1 of 3 · Where', 'Step 2 of 3 · Which layer', 'Step 3 of 3 · How long'],
+  pick: 'Where do you want to work?', whole: 'Whole system', cards: n => n === 1 ? '1 card' : `${n} cards`, minutes: n => `${n} min`,
+  cont: 'Continue', beginSession: 'Begin session', fewer: n => `There are ${n} cards here`,
+  intensity: 'Intensity', bands: { still: 'Still', present: 'Present', immersive: 'Immersive' },
+  stronger: 'One step stronger', pause: 'Pause', resume: 'Resume', too: 'Too intense', end: 'End', sound: 'Sound',
+  prev: 'Previous card', nextCard: 'Next card', cardOf: (a, b) => `Card ${a} of ${b}`, left: m => `${m} left`,
+  breath: { in: 'Breathe in', hold: 'Hold', out: 'Breathe out' },
+  beds: { rain: 'Rain', sea: 'Sea', wind: 'Wind', drum: 'Low drum', silence: 'Silence' },
+  arrive: 'Sit or lie down. Let your breath find its own pace.', settle: 'Let the picture go. Keep what stays with you.',
+  stay: 'Stay here a little. Nothing needs to be done.',
+  endTitle: 'The session is complete', endEarly: 'You ended the session here', note: 'What stayed with you?', noteHint: 'Optional. It stays on this device.',
+  save: 'Save and close', again2: 'Once more', search: 'Search by name or words', all: 'All', found: n => `${n} of 108`, none: 'No card matches. Try a shorter word.',
+  work: 'Work with this card', journalEmpty: 'Nothing here yet. Your sessions will gather here as you finish them.', exportJ: 'Export journal', del: 'Delete', delAsk: 'Delete this entry?', exported: 'Journal copied.', minutesShort: n => `${n} min`,
+  set: { theme: 'Time of day', themes: { auto: 'Auto', day: 'Day', twilight: 'Twilight', night: 'Night' }, glass: 'Glass', glasses: { glass: 'Glass', reduced: 'Less', solid: 'Solid' }, lang: 'Language', volume: 'Sound volume', follow: 'Sound grows with intensity', motion: 'Less movement', haptic: 'Feel the breath as vibration', wear: 'Wearable', wearNone: 'Not available in this version. When it is, it will only show your readings. It will never steer a session.', wearConnect: 'Connect, read only', wearOff: 'Disconnect', wearRead: 'Refresh', wearMetrics: { heartRate: 'Heart rate', heartRateVariability: 'Heart rate variability', sleep: 'Sleep' }, wearEmpty: 'Connected. No readings yet.', wearDenied: 'Permission was not given.', wearError: 'Could not read the device. Check its permissions.', replay: 'Show the introduction again', credits: 'Sound recordings', on: 'On', off: 'Off' },
+  credits: 'Rain: Freesound 663666 and 865323. Sea: freezound5 575560, Alex_hears_things 352356. Wind: sandy-ogilvie 847257, felixblume 139337. All nature recordings from Freesound, CC0. Low drum: “Shamanic Meditations” by natureseye, Pixabay.',
+  foot: 'A symbolic practice, not medical care.',
+  sys: {
+    nervous: ['Nervous', 'Bezkonechnyk, the endless line'], digestive: ['Digestive', 'The sown field'], endocrine: ['Endocrine', 'Ruzha, the sun flower'], circulatory: ['Circulatory', 'Kalyna berries'], musculoskeletal: ['Muscles and bones', 'The oak'], immune: ['Immune', 'The protection diamond'], urinary: ['Urinary', 'The wave'], respiratory: ['Respiratory', 'Mirrored birds'], reproductive: ['Reproductive', 'The Petrykivka flower'], skin: ['Skin', 'The rushnyk band'] },
+  org: {
+    brain: ['Brain', 'Rest your attention inside the head, behind the eyes.'], spine: ['Spine', 'Follow the spine slowly, from the base up to the neck.'], liver: ['Liver', 'Rest your attention under the ribs on the right.'], digestion: ['Stomach and gut', 'Lay a hand on your belly and rest your attention under it.'], endocrine: ['Glands', 'Rest your attention at the throat, then let it sink down the centre line.'], metabolic: ['Pancreas', 'Rest your attention deep behind the upper belly.'], heart: ['Heart', 'Rest your attention in the chest, a little to the left.'], bones: ['Bones and joints', 'Feel the bones that carry you, from the hips down to the feet.'], muscles: ['Muscles', 'Let your attention pass through the shoulders, back and legs.'], immune: ['Lymph and immunity', 'Rest your attention behind the breastbone, then out to the edges of the body.'], kidneys: ['Kidneys', 'Rest your attention in the lower back, on both sides of the spine.'], lungs: ['Lungs', 'Feel both sides of the chest open and fall.'], reproductive: ['Reproductive organs', 'Rest your attention low in the belly, inside the hips.'], skin: ['Skin', 'Feel the whole surface of the body at once, where you meet the air.'] },
+  lay: { physical: ['Physical', 'Structure', 'Feel its weight, and the room it takes up in you.'], etheric: ['Etheric', 'Life and rhythm', 'Let the breath move through it like a slow tide.'], astral: ['Astral', 'Feeling and movement', 'Notice what feeling lives there. Let it have its colour.'], mental: ['Mental', 'Form and clarity', 'Place the picture from the card there, clear and quiet.'], i: ['I', 'Integration and direction', 'Say inwardly: I am here. Let it answer in its own time.'] },
+},
+uk: {
+  name: 'Карти Резонансу', tagline: 'Обери, де. Обери, наскільки глибоко.',
+  nav: { portal: 'Дім', systems: 'Системи', deck: 'Карти', journal: 'Щоденник', settings: 'Параметри' },
+  rows: { systems: ['Почати сеанс', 'Десять систем, чотирнадцять органів'], deck: ['Усі 108 карт', 'Дивитися, шукати, працювати з однією'], journal: ['Твій щоденник', 'Минулі сеанси й нотатки'] },
+  press: 'Натисни, щоб почати', again: 'Натисни ще раз, щоб підсилити', resetHint: 'Утримуй, щоб повернутися до нуля',
+  intro: [
+    ['Цілюща практика у твоїх руках', 'Обери систему тіла або один орган. Обери шар, з яким хочеш працювати. Карти, дихання, звук і підказки налаштуються саме на це місце.'],
+    ['Натисни раз, потім ще', 'Перше натискання обирає. Кожне наступне підсилює на один крок, від 0 до 9. Повзунок дає тонші кроки між ними. Послабити або зупинити можна будь-якої миті.'],
+    ['Зверни увагу', 'Це особиста символічна практика. Вона не є медичною допомогою, не ставить діагнозів і не лікує хвороб. Якщо тебе щось турбує, звернися до лікаря і не припиняй призначеного лікування.'],
+  ],
+  next: 'Далі', skip: 'Пропустити', start: 'Почати', back: 'Назад', close: 'Закрити', cancel: 'Скасувати',
+  step: ['Крок 1 з 3 · Де', 'Крок 2 з 3 · Який шар', 'Крок 3 з 3 · Як довго'],
+  pick: 'Де ти хочеш працювати?', whole: 'Уся система', cards: n => n === 1 ? '1 карта' : n < 5 ? `${n} карти` : pl(n, 'карта', 'карти', 'карт'), minutes: n => `${n} хв`,
+  cont: 'Далі', beginSession: 'Почати сеанс', fewer: n => `Тут ${pl(n, 'карта', 'карти', 'карт')}`,
+  intensity: 'Інтенсивність', bands: { still: 'Тиша', present: 'Присутність', immersive: 'Занурення' },
+  stronger: 'На крок сильніше', pause: 'Пауза', resume: 'Продовжити', too: 'Забагато', end: 'Стоп', sound: 'Звук',
+  prev: 'Попередня карта', nextCard: 'Наступна карта', cardOf: (a, b) => `Карта ${a} з ${b}`, left: m => `ще ${m}`,
+  breath: { in: 'Вдих', hold: 'Затримай', out: 'Видих' },
+  beds: { rain: 'Дощ', sea: 'Море', wind: 'Вітер', drum: 'Низький бубон', silence: 'Тиша' },
+  arrive: 'Сядь або ляж. Хай дихання знайде свій ритм.', settle: 'Відпусти образ. Залиш собі те, що залишилося.',
+  stay: 'Побудь тут ще трохи. Нічого не треба робити.',
+  endTitle: 'Сеанс завершено', endEarly: 'Сеанс завершено на цьому місці', note: 'Що залишилося з тобою?', noteHint: 'За бажанням. Запис лишається на цьому пристрої.',
+  save: 'Зберегти й закрити', again2: 'Ще раз', search: 'Пошук за назвою чи словами', all: 'Усі', found: n => `${n} зі 108`, none: 'Нічого не знайдено. Спробуй коротше слово.',
+  work: 'Працювати з цією картою', journalEmpty: 'Тут поки порожньо. Завершені сеанси збиратимуться тут.', exportJ: 'Експортувати щоденник', del: 'Видалити', delAsk: 'Видалити цей запис?', exported: 'Щоденник скопійовано.', minutesShort: n => `${n} хв`,
+  set: { theme: 'Час доби', themes: { auto: 'Авто', day: 'День', twilight: 'Сутінки', night: 'Ніч' }, glass: 'Скло', glasses: { glass: 'Скло', reduced: 'Менше', solid: 'Без скла' }, lang: 'Мова', volume: 'Гучність', follow: 'Звук зростає з інтенсивністю', motion: 'Менше руху', haptic: 'Відчувати дихання вібрацією', wear: 'Годинник або браслет', wearNone: 'У цій версії недоступно. Згодом тут будуть лише твої показники. Вони ніколи не керуватимуть сеансом.', wearConnect: 'Підключити, лише читання', wearOff: 'Відключити', wearRead: 'Оновити', wearMetrics: { heartRate: 'Пульс', heartRateVariability: 'Варіабельність пульсу', sleep: 'Сон' }, wearEmpty: 'Підключено. Показників поки немає.', wearDenied: 'Дозвіл не надано.', wearError: 'Не вдалося прочитати дані. Перевір дозволи.', replay: 'Показати вступ ще раз', credits: 'Записи звуків', on: 'Увімкнено', off: 'Вимкнено' },
+  credits: 'Дощ: Freesound 663666 і 865323. Море: freezound5 575560, Alex_hears_things 352356. Вітер: sandy-ogilvie 847257, felixblume 139337. Усе з Freesound, CC0. Низький бубон: “Shamanic Meditations”, natureseye, Pixabay.',
+  foot: 'Символічна практика, не медична допомога.',
+  sys: {
+    nervous: ['Нервова', 'Безконечник, лінія без кінця'], digestive: ['Травна', 'Засіяне поле'], endocrine: ['Ендокринна', 'Ружа, квітка сонця'], circulatory: ['Кровоносна', 'Ягоди калини'], musculoskeletal: ['М’язи й кістки', 'Дуб'], immune: ['Імунна', 'Ромб-оберіг'], urinary: ['Сечовидільна', 'Хвиля'], respiratory: ['Дихальна', 'Парні птахи'], reproductive: ['Репродуктивна', 'Петриківська квітка'], skin: ['Шкіра', 'Смуга рушника'] },
+  org: {
+    brain: ['Мозок', 'Спрямуй увагу всередину голови, за очі.'], spine: ['Хребет', 'Повільно пройди увагою вздовж хребта, від основи до шиї.'], liver: ['Печінка', 'Спрямуй увагу під ребра праворуч.'], digestion: ['Шлунок і кишківник', 'Поклади долоню на живіт і спрямуй увагу під неї.'], endocrine: ['Залози', 'Спрямуй увагу до горла, потім хай вона спуститься вздовж середини тіла.'], metabolic: ['Підшлункова залоза', 'Спрямуй увагу вглиб, за верхню частину живота.'], heart: ['Серце', 'Спрямуй увагу в груди, трохи ліворуч.'], bones: ['Кістки й суглоби', 'Відчуй кістки, що тебе тримають, від стегон до стоп.'], muscles: ['М’язи', 'Хай увага пройде крізь плечі, спину й ноги.'], immune: ['Лімфа та імунітет', 'Спрямуй увагу за грудину, а тоді до самих меж тіла.'], kidneys: ['Нирки', 'Спрямуй увагу в поперек, обабіч хребта.'], lungs: ['Легені', 'Відчуй, як обидва боки грудей розкриваються й опускаються.'], reproductive: ['Репродуктивні органи', 'Спрямуй увагу в низ живота, всередину таза.'], skin: ['Шкіра', 'Відчуй усю поверхню тіла одразу, там, де ти торкаєшся повітря.'] },
+  lay: { physical: ['Фізичний', 'Будова', 'Відчуй його вагу й місце, яке він займає в тобі.'], etheric: ['Ефірний', 'Життя і ритм', 'Хай дихання рухається крізь це місце, як повільний приплив.'], astral: ['Астральний', 'Почуття і рух', 'Поміть, яке почуття там живе. Дай йому його колір.'], mental: ['Ментальний', 'Форма і ясність', 'Помісти туди образ із карти, ясний і тихий.'], i: ['Я', 'Єдність і напрям', 'Скажи подумки: я тут. Хай відповідь прийде у свій час.'] },
+},
+ru: {
+  name: 'Карты Резонанса', tagline: 'Выбери, где. Выбери, насколько глубоко.',
+  nav: { portal: 'Дом', systems: 'Системы', deck: 'Карты', journal: 'Дневник', settings: 'Настройки' },
+  rows: { systems: ['Начать сеанс', 'Десять систем, четырнадцать органов'], deck: ['Все 108 карт', 'Смотреть, искать, работать с одной'], journal: ['Твой дневник', 'Прошлые сеансы и заметки'] },
+  press: 'Нажми, чтобы начать', again: 'Нажми ещё раз, чтобы усилить', resetHint: 'Удерживай, чтобы вернуться к нулю',
+  intro: [
+    ['Целительная практика в твоих руках', 'Выбери систему тела или один орган. Выбери слой, с которым хочешь работать. Карты, дыхание, звук и подсказки настроятся именно на это место.'],
+    ['Нажми раз, потом ещё', 'Первое нажатие выбирает. Каждое следующее усиливает на один шаг, от 0 до 9. Ползунок даёт более тонкие шаги между ними. Ослабить или остановить можно в любой момент.'],
+    ['Обрати внимание', 'Это личная символическая практика. Она не является медицинской помощью, не ставит диагнозов и не лечит болезни. Если тебя что-то беспокоит, обратись к врачу и не прекращай назначенного лечения.'],
+  ],
+  next: 'Дальше', skip: 'Пропустить', start: 'Начать', back: 'Назад', close: 'Закрыть', cancel: 'Отмена',
+  step: ['Шаг 1 из 3 · Где', 'Шаг 2 из 3 · Какой слой', 'Шаг 3 из 3 · Как долго'],
+  pick: 'Где ты хочешь работать?', whole: 'Вся система', cards: n => pl(n, 'карта', 'карты', 'карт'), minutes: n => `${n} мин`,
+  cont: 'Дальше', beginSession: 'Начать сеанс', fewer: n => `Здесь ${pl(n, 'карта', 'карты', 'карт')}`,
+  intensity: 'Интенсивность', bands: { still: 'Тишина', present: 'Присутствие', immersive: 'Погружение' },
+  stronger: 'На шаг сильнее', pause: 'Пауза', resume: 'Продолжить', too: 'Слишком сильно', end: 'Стоп', sound: 'Звук',
+  prev: 'Предыдущая карта', nextCard: 'Следующая карта', cardOf: (a, b) => `Карта ${a} из ${b}`, left: m => `ещё ${m}`,
+  breath: { in: 'Вдох', hold: 'Задержи', out: 'Выдох' },
+  beds: { rain: 'Дождь', sea: 'Море', wind: 'Ветер', drum: 'Низкий бубен', silence: 'Тишина' },
+  arrive: 'Сядь или ляг. Пусть дыхание найдёт свой ритм.', settle: 'Отпусти образ. Оставь себе то, что осталось.',
+  stay: 'Побудь здесь ещё немного. Ничего не нужно делать.',
+  endTitle: 'Сеанс завершён', endEarly: 'Сеанс завершён на этом месте', note: 'Что осталось с тобой?', noteHint: 'По желанию. Запись остаётся на этом устройстве.',
+  save: 'Сохранить и закрыть', again2: 'Ещё раз', search: 'Поиск по названию или словам', all: 'Все', found: n => `${n} из 108`, none: 'Ничего не найдено. Попробуй слово короче.',
+  work: 'Работать с этой картой', journalEmpty: 'Здесь пока пусто. Завершённые сеансы будут собираться здесь.', exportJ: 'Экспортировать дневник', del: 'Удалить', delAsk: 'Удалить эту запись?', exported: 'Дневник скопирован.', minutesShort: n => `${n} мин`,
+  set: { theme: 'Время суток', themes: { auto: 'Авто', day: 'День', twilight: 'Сумерки', night: 'Ночь' }, glass: 'Стекло', glasses: { glass: 'Стекло', reduced: 'Меньше', solid: 'Без стекла' }, lang: 'Язык', volume: 'Громкость', follow: 'Звук растёт с интенсивностью', motion: 'Меньше движения', haptic: 'Чувствовать дыхание вибрацией', wear: 'Часы или браслет', wearNone: 'В этой версии недоступно. Позже здесь будут только твои показатели. Они никогда не будут управлять сеансом.', wearConnect: 'Подключить, только чтение', wearOff: 'Отключить', wearRead: 'Обновить', wearMetrics: { heartRate: 'Пульс', heartRateVariability: 'Вариабельность пульса', sleep: 'Сон' }, wearEmpty: 'Подключено. Показателей пока нет.', wearDenied: 'Разрешение не дано.', wearError: 'Не удалось прочитать данные. Проверь разрешения.', replay: 'Показать вступление ещё раз', credits: 'Записи звуков', on: 'Включено', off: 'Выключено' },
+  credits: 'Дождь: Freesound 663666 и 865323. Море: freezound5 575560, Alex_hears_things 352356. Ветер: sandy-ogilvie 847257, felixblume 139337. Всё с Freesound, CC0. Низкий бубен: “Shamanic Meditations”, natureseye, Pixabay.',
+  foot: 'Символическая практика, не медицинская помощь.',
+  sys: {
+    nervous: ['Нервная', 'Бесконечник, линия без конца'], digestive: ['Пищеварительная', 'Засеянное поле'], endocrine: ['Эндокринная', 'Ружа, цветок солнца'], circulatory: ['Кровеносная', 'Ягоды калины'], musculoskeletal: ['Мышцы и кости', 'Дуб'], immune: ['Иммунная', 'Ромб-оберег'], urinary: ['Мочевыделительная', 'Волна'], respiratory: ['Дыхательная', 'Парные птицы'], reproductive: ['Репродуктивная', 'Петриковский цветок'], skin: ['Кожа', 'Полоса рушника'] },
+  org: {
+    brain: ['Мозг', 'Направь внимание внутрь головы, за глаза.'], spine: ['Позвоночник', 'Медленно пройди вниманием вдоль позвоночника, от основания до шеи.'], liver: ['Печень', 'Направь внимание под рёбра справа.'], digestion: ['Желудок и кишечник', 'Положи ладонь на живот и направь внимание под неё.'], endocrine: ['Железы', 'Направь внимание к горлу, затем пусть оно опустится вдоль середины тела.'], metabolic: ['Поджелудочная железа', 'Направь внимание вглубь, за верхнюю часть живота.'], heart: ['Сердце', 'Направь внимание в грудь, немного влево.'], bones: ['Кости и суставы', 'Почувствуй кости, которые тебя держат, от бёдер до стоп.'], muscles: ['Мышцы', 'Пусть внимание пройдёт через плечи, спину и ноги.'], immune: ['Лимфа и иммунитет', 'Направь внимание за грудину, а затем к самым границам тела.'], kidneys: ['Почки', 'Направь внимание в поясницу, по обе стороны позвоночника.'], lungs: ['Лёгкие', 'Почувствуй, как обе стороны груди раскрываются и опускаются.'], reproductive: ['Репродуктивные органы', 'Направь внимание в низ живота, внутрь таза.'], skin: ['Кожа', 'Почувствуй всю поверхность тела сразу, там, где ты касаешься воздуха.'] },
+  lay: { physical: ['Физический', 'Строение', 'Почувствуй его вес и место, которое он занимает в тебе.'], etheric: ['Эфирный', 'Жизнь и ритм', 'Пусть дыхание движется через это место, как медленный прилив.'], astral: ['Астральный', 'Чувство и движение', 'Заметь, какое чувство там живёт. Дай ему его цвет.'], mental: ['Ментальный', 'Форма и ясность', 'Помести туда образ с карты, ясный и тихий.'], i: ['Я', 'Единство и направление', 'Скажи про себя: я здесь. Пусть ответ придёт в своё время.'] },
+},
+};
+export function pl(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  return `${n} ${a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many}`;
+}

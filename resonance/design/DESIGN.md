@@ -235,3 +235,10 @@ Design images are source of truth. App must use actual artwork
 assets and same embroidered language on every screen — mountains,
 glass, hex tiles, tall cards, motifs, themes. No CSS imitation,
 no plain code screens, no quality drop between design and build.
+
+## Organs are selectable (Alexander, 2027-01-01)
+Replaces the 2026-12-26 correction. The user chooses where to work (a
+whole system or one organ), which Steiner layer, and how strongly. The
+session then works on that place. Organ names are shown. Still no
+anatomical images and no promise to diagnose, treat or cure.
+Card artwork: the 108 painterly cards supplied on 2027-01-01.
