@@ -30,6 +30,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
           M=android/app/src/main
+          cp MainActivity.java TouchPulse.java $M/java/com/hiddenlaws/resonancecards/
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' $M/AndroidManifest.xml
           sudo apt-get install -y -qq imagemagick >/dev/null
           for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do

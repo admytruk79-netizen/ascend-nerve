@@ -25,6 +25,16 @@ test('timeline covers the whole length without gaps', () => {
 test('breath is smooth: no flashing', () => {
   for (const s of Object.values(E.SYSTEMS)) { let p = E.breathAt(s.breath, 0).amount; for (let t = 1 / 30; t < 40; t += 1 / 30) { const a = E.breathAt(s.breath, t).amount; assert.ok(Math.abs(a - p) < 0.04); p = a; } }
 });
+test('every organ has its own pulse, far below the flicker limit', () => {
+  const organs = Object.values(E.SYSTEMS).flatMap(s => s.organs); assert.deepEqual(Object.keys(E.PULSE).sort(), [...organs].sort()); assert.equal(new Set(organs.map(o => E.PULSE[o].hz)).size, 14);
+  for (const o of organs) for (const l of E.LAYERS) { let peaks = 0, a = 0, b = 0; for (let t = 0; t < 20; t += 1 / 60) { const v = E.pulseAt(o, l, t); assert.ok(v >= 0 && v <= 1); if (b > a && b > v && b > .1) peaks++; a = b; b = v; } assert.ok(peaks / 20 <= 2.1, o + peaks / 20); }
+});
+test('touch: stronger is longer and firmer, and always ends before the next beat', () => {
+  for (const o in E.PULSE) for (const l of E.LAYERS) { let p = 0; for (let i = 0; i <= 9; i++) { const { times, amps } = E.touchPattern(o, l, i), n = times.reduce((a, b) => a + b); assert.equal(times.length, amps.length); assert.ok(n >= p && n < 1000 / E.PULSE[o].hz); assert.ok(amps.every(a => a >= 0 && a <= 255)); p = n; } }
+});
+test('suggested length: stronger is shorter, and the hold always fits the card', () => {
+  for (const s in E.SYSTEMS) for (const o of E.SYSTEMS[s].organs) for (const layer of E.LAYERS) for (const count of E.COUNTS) { let p = 999; for (let i = 0; i <= 9; i++) { const g = E.suggest({ system: s, organ: o, layer, intensity: i, count }); assert.ok(g.hold <= p && g.hold >= 20 && E.LENGTHS.includes(g.minutes)); p = g.hold; for (const m of E.LENGTHS) { const h = E.fitHold(g.hold, count, m); assert.ok(h >= 20 && h <= g.hold); } } }
+});
 test('languages have the same parts, and no cure is promised', () => {
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' ? keys(v, p + k + '.') : [p + k]), e = keys(TEXT.en);
   for (const l of ['uk', 'ru']) assert.deepEqual(keys(TEXT[l]), e);

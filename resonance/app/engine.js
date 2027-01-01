@@ -70,3 +70,33 @@ export function breathAt([inn, hold, out], t) {
   if (x < inn + hold) return { phase: 'hold', amount: 1 };
   return { phase: 'out', amount: 1 - ease((x - inn - hold) / out) };
 }
+
+// Each organ has its own pulse for light and touch. These are design choices, not measured body frequencies.
+// Kept far below three light changes a second, the limit for photosensitive viewers.
+export const PULSE = {
+  brain: { hz: .8, rgb: '168,182,255' }, spine: { hz: .7, rgb: '150,210,255' }, liver: { hz: .4, rgb: '170,214,120' }, digestion: { hz: .35, rgb: '244,190,84' },
+  endocrine: { hz: .5, rgb: '255,168,120' }, metabolic: { hz: .45, rgb: '250,208,110' }, heart: { hz: 1, beat: 2, rgb: '255,112,98' }, bones: { hz: .3, rgb: '240,226,190' },
+  muscles: { hz: .6, rgb: '232,132,92' }, immune: { hz: .55, rgb: '130,220,170' }, kidneys: { hz: .65, rgb: '96,190,214' }, lungs: { hz: .25, rgb: '176,222,244' },
+  reproductive: { hz: .42, rgb: '246,150,176' }, skin: { hz: .9, rgb: '255,206,164' },
+};
+// The layer shapes the pulse: Physical is firm, Etheric flows, Astral ripples, Mental is clear and short, I is broad and steady.
+const SHAPE = { physical: 1.8, etheric: 1, astral: 1.2, mental: 2, i: .7 };
+export function pulseAt(organ, layer, t) {
+  const { hz, beat = 1 } = PULSE[organ], x = ((t * hz) % 1 + 1) % 1;
+  let v = .5 - Math.cos(2 * Math.PI * x) / 2;
+  if (beat === 2) v = x < .8 ? (.5 - Math.cos(2 * Math.PI * x / .4) / 2) * (x < .4 ? 1 : .7) : 0;
+  return v ** SHAPE[layer];
+}
+// On, off, on ... in milliseconds, and how strong (1 to 255) where the phone can do that.
+export function touchPattern(organ, layer, intensity) {
+  const k = intensity / 9, ms = Math.round((28 + 90 * k) * { physical: 1, etheric: 1.5, astral: .7, mental: .6, i: 1.9 }[layer]);
+  const amp = Math.round((45 + 205 * k) * { physical: 1, etheric: .7, astral: .85, mental: .9, i: .8 }[layer]), two = PULSE[organ].beat === 2 || layer === 'astral';
+  return { times: two ? [ms, 110, Math.round(ms * .7)] : [ms], amps: two ? [amp, 0, Math.round(amp * .7)] : [amp] };
+}
+// Stronger means shorter; deeper layers and slower organs get longer. The person can always choose otherwise.
+export function suggest({ system, organ = null, layer, intensity, count }) {
+  const hz = PULSE[organ || SYSTEMS[system].organs[0]].hz;
+  const hold = Math.round((60 - 4 * intensity + 6 * LAYERS.indexOf(layer) + 16 * (1 - hz)) / 5) * 5, need = (count * hold * 2 + 80) / 60;
+  return { hold, minutes: LENGTHS.reduce((a, b) => Math.abs(b - need) < Math.abs(a - need) ? b : a) };
+}
+export const fitHold = (hold, cardCount, minutes) => { const c = makeTimeline(cardCount, minutes).cues[1]; return Math.min(hold, Math.floor((c.end - c.start) * .85 / 5) * 5); };

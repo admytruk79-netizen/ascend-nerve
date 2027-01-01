@@ -242,3 +242,21 @@ whole system or one organ), which Steiner layer, and how strongly. The
 session then works on that place. Organ names are shown. Still no
 anatomical images and no promise to diagnose, treat or cure.
 Card artwork: the 108 painterly cards supplied on 2027-01-01.
+
+## Press and hold (Alexander, 2027-01-01)
+Replaces "long-press resets". The principle taken from the watch: a press
+chooses, more presses strengthen, and a press that is kept does the work.
+- Keep holding a system: the session begins with the finger already at work.
+- In a session, press and hold the card. The border lights stitch by stitch
+  until the suggested hold is complete. Lifting the finger keeps the place.
+- Hands free does the same without the finger, for a phone laid on the body.
+- Light and vibration beat together at the organ's own rate (`PULSE` in
+  engine.js, 0.25 to 1 a second). These rates are our design choice. No
+  published frequencies for the watch were found. Never near 3 flashes a
+  second (photosensitive epilepsy limit).
+- The layer shapes the beat and how far the light reaches. Intensity sets
+  brightness, and the length and strength of the vibration.
+- Suggested time: stronger is shorter; deeper layers and slower organs longer.
+- Intensity goes down with the minus key, the slider or Too intense.
+Look: the glass diamonds, clear scenes, drifting shards, gold running line
+and passing light follow ASCEND Keys.
