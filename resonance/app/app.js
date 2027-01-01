@@ -204,7 +204,7 @@ async function exportJournal() {
   const txt = store.get('journal', []).map(e => `${new Date(e.at).toLocaleString(set.lang)}\n${place(e.system, e.organ)} · ${T.lay[e.layer][0]} · ${T.minutesShort(e.minutes)} · ${T.intensity} ${level(e.intensity)}\n${e.cards.map(i => card(i).t[set.lang]).join(', ')}${e.note ? '\n' + e.note : ''}`).join('\n\n');
   const f = new File([txt], 'resonance-journal.txt', { type: 'text/plain' });
   try { if (navigator.canShare?.({ files: [f] })) return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; }
-  if (globalThis.Capacitor) { await navigator.clipboard.writeText(txt); return openSheet(`<div class="card"><p>${T.exported}</p><p style="margin-top:16px"><button class="btn" data-a="close">${T.close}</button></p></div>`); }
+  if (globalThis.Capacitor || self !== top) { await navigator.clipboard.writeText(txt); return openSheet(`<div class="card"><p>${T.exported}</p><p style="margin-top:16px"><button class="btn" data-a="close">${T.close}</button></p></div>`); }
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const saveEntry = () => { draft.note = $('#note').value.trim(); store.set('journal', [draft, ...store.get('journal', [])]); };
