@@ -301,3 +301,11 @@ The app calls itself a well-being modality. The word healing is not used for it,
 language. Ukrainian and Russian say "метод для доброго самопочуття" and "метод для хорошего
 самочувствия", because "модальність" and
 "модальность" belong to logic and music and would not be understood.
+
+## Free and membership (Alexander, 2027-01-02)
+Free is small: three systems, one card, five minutes. The five bodies are not
+free, except in the first session, which is a gift with all five. After it,
+Physical and Etheric stay free (our choice of two: vibration and breath).
+Membership is offered once, after the first finished session, never straight
+after the agreement. Safety and accessibility are never behind it, and the
+offer never says that paying makes the practice stronger.

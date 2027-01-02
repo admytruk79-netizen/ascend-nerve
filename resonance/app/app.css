@@ -222,3 +222,10 @@ textarea{min-height:130px;resize:vertical;display:block;margin:6px 0 6px}.hint{f
 @media(max-width:350px){.hex .mark{width:29%;top:26%}.tray .arrow,.keys .arrow{display:none}.tray b{font-size:1.05rem}}
 /* the large dial: everything down to the button fits a phone screen */
 dialog .layers{gap:5px}dialog .layer{min-height:50px;padding:4px 12px}dialog .layer small{font-size:.8rem;letter-spacing:-.005em}dialog .layer em{min-width:1.2em}
+
+.lock{display:inline-block;width:8px;height:8px;margin:0 2px 1px 9px;rotate:45deg;background:linear-gradient(135deg,#f2d594,#cf9c46);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--solid) 70%,transparent),0 0 0 3.5px var(--gold);flex:none}
+.hex.locked .pane{opacity:.5}.hex.locked .mark{opacity:.55}.hex.locked>span,.hex.locked .n{opacity:.82}.hex .lock{position:absolute;left:50%;bottom:10%;margin:0 0 0 -4px;width:7px;height:7px}
+.layer.locked em{display:flex;justify-content:flex-end;align-items:center}.layer.locked .mini{opacity:.5}.layer.locked:disabled{cursor:default}.ring.shut{opacity:.32}.ring.shut .knob{display:none}
+.dc.locked img{opacity:.5}.chip.locked:disabled{opacity:.6}
+.member .lead{margin:10px 0 16px;font:italic 400 1.2rem/1.35 var(--serif);color:var(--soft)}.member h2{font-size:1.3rem;margin-bottom:8px}.member ul{padding-left:1.1em;display:grid;gap:5px}.plans{display:grid;gap:12px;margin-bottom:14px}.plans>div{border:1px solid var(--edge);border-radius:14px;padding:14px 16px;background:var(--panel2)}.plans .full{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.member .btn{width:100%;margin-top:14px}.member h1{margin-top:6px}
+@media(min-width:620px){.plans{grid-template-columns:1fr 1fr}}

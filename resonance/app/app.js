@@ -7,16 +7,19 @@ import { mark, star, line, halo, HOW } from './marks.js';
 import { createAir } from './air.js';
 import { createSound } from './sound.js';
 import { drawBorder, depth } from './stitch.js';
+import { TESTING, FREE, allows, bodyOpen, usesTaste, fitFree } from './plan.js';
 import { createWearableCore, wearableMetrics } from './wearable.js';
 
 const $ = s => document.querySelector(s), main = $('#main'), root = document.documentElement, sheet = $('#sheet');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rc-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rc-' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const guess = { uk: 'uk', ru: 'ru' }[(navigator.language || '').slice(0, 2)] || 'en';
-const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, music: 'bach', agreed: null, ...store.get('settings', {}) };
+const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, music: 'bach', member: false, agreed: null, ...store.get('settings', {}) };
 if (!TEXT[set.lang]) set.lang = 'en';
 const pick = { system: null, organ: null, layer: 'physical', levels: noLevels(), count: 3, minutes: null, get intensity() { return overall(this.levels); }, sub: 'where', first: null };
 let screen = '', T = TEXT[set.lang], ses = null, deckQ = '', deckS = null, wear = null, draft = null;
 const sound = createSound(), music = createMusic(), wearable = createWearableCore({ provider: globalThis.ResonanceWearableProvider || null });
+// Real purchases are not connected yet, so only the test switch can open membership.
+const member = () => TESTING && set.member === true, taste = () => store.get('taste', false), body = l => bodyOpen(member(), taste(), l), may = (kind, v) => allows(member(), kind, v);
 const calm = () => set.motion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const art = (id, d = 'cards') => `art/${d}/${String(id).padStart(3, '0')}.webp`;
@@ -69,27 +72,28 @@ function go(name, push = true) {
   render(); if (!calm()) { main.classList.remove('arrive'); void main.offsetWidth; main.classList.add('arrive'); } scrollTo(0, 0); main.focus({ preventScroll: true });
 }
 addEventListener('popstate', e => { const s = e.state?.s || 'portal'; pick.sub = e.state?.sub || 'where'; go(['session', 'end', 'intro'].includes(s) ? 'portal' : s, false); });
-const render = () => { look(); nav(); main.innerHTML = VIEW[screen](); AFTER[screen]?.(); setK(); };
+const render = () => { if (screen === 'systems') fitFree(pick, member(), taste()); look(); nav(); main.innerHTML = VIEW[screen](); AFTER[screen]?.(); setK(); };
 const setK = () => { const o = cur() || pick; root.style.setProperty('--k', overall(o.levels) / 9); LAYERS.forEach((l, i) => root.style.setProperty('--l' + (i + 1), (o.levels[l] / 9).toFixed(3))); };
 
 /* The dial: time in the middle, one circle for each body, filled as far as its intensity. Physical is innermost, I is outermost. */
 function dial(big, mid) {
   const o = cur(), c = 2 * Math.PI;
-  return `<svg class="dial ${big ? 'big' : ''}" viewBox="-100 -100 200 200" role="img" aria-label="${bodies(o)}"><circle class="face" r="37"/>${LAYERS.map((l, i) => { const r = RINGS[i] * 100; return `<g class="ring r${i + 1} ${l === o.layer ? 'sel' : ''}" data-ring="${l}"><circle class="track" r="${r}"/><circle class="arc" r="${r}" pathLength="100" transform="rotate(-90)"/><circle class="knob" r="6.4"/></g>`; }).join('')}<text class="tm" y="${big ? 2 : 6}">${mid}</text>${big ? '<text class="tm2" y="17"></text>' : ''}</svg>`;
+  return `<svg class="dial ${big ? 'big' : ''}" viewBox="-100 -100 200 200" role="img" aria-label="${bodies(o)}"><circle class="face" r="37"/>${LAYERS.map((l, i) => { const r = RINGS[i] * 100; return `<g class="ring r${i + 1} ${l === o.layer ? 'sel' : ''} ${body(l) ? '' : 'shut'}" data-ring="${l}"><circle class="track" r="${r}"/><circle class="arc" r="${r}" pathLength="100" transform="rotate(-90)"/><circle class="knob" r="6.4"/></g>`; }).join('')}<text class="tm" y="${big ? 2 : 6}">${mid}</text>${big ? '<text class="tm2" y="17"></text>' : ''}</svg>`;
 }
 // Brings every dial, row and number on screen in line with the levels.
 function paint() {
   const o = cur(), v = o.levels[o.layer];
   document.querySelectorAll('[data-ring]').forEach(g => { const l = g.dataset.ring, x = o.levels[l], a = x / 9 * 2 * Math.PI, r = RINGS[LAYERS.indexOf(l)] * 100, k = g.querySelector('.knob'); g.classList.toggle('sel', l === o.layer); g.classList.toggle('zero', !x); g.querySelector('.arc').style.strokeDasharray = `${x / .09} 100`; k.setAttribute('cx', Math.sin(a) * r); k.setAttribute('cy', -Math.cos(a) * r); });
   document.querySelectorAll('.dial').forEach(d => d.setAttribute('aria-label', bodies(o)));
-  document.querySelectorAll('.layer').forEach(b => { const l = b.dataset.a.slice(4); b.setAttribute('aria-pressed', l === o.layer); b.querySelector('em').textContent = num(o.levels[l]); });
+  document.querySelectorAll('.layer').forEach(b => { const l = b.dataset.l; b.setAttribute('aria-pressed', l === o.layer); if (!b.matches('.locked')) b.querySelector('em').textContent = num(o.levels[l]); });
   document.querySelectorAll('.lname').forEach(n => n.textContent = T.lay[o.layer][0]); document.querySelectorAll('.lvl').forEach(n => n.textContent = n.matches('.short') ? num(v) : level(v));
   const s = $('#slider'); if (s) { s.value = v; s.style.setProperty('--v', v / .09); s.setAttribute('aria-valuetext', `${T.lay[o.layer][0]}, ${level(v)}`); }
   setK();
 }
 const intensityRow = () => { const v = cur().levels[cur().layer]; return `<div class="int"><div class="lab"><span class="lname">${T.lay[cur().layer][0]}</span><b id="lvl" class="lvl">${level(v)}</b></div><div class="slide"><button class="plus" data-a="minus" aria-label="${T.weaker}">−</button><input id="slider" type="range" min="0" max="9" step="0.1" value="${v}" style="--v:${v / .09}" aria-label="${T.intensity}" aria-valuetext="${level(v)}"><button class="plus" data-a="plus" aria-label="${T.stronger}">+</button></div></div>`; };
-const rows = () => `<div class="layers">${LAYERS.map((l, i) => `<button class="layer r${i + 1}" data-a="lay:${l}" aria-pressed="${cur().layer === l}"><svg class="mini" viewBox="-22 -22 44 44" aria-hidden="true">${[1, 2, 3, 4, 5].map(n => `<circle r="${3.9 * n}" class="${n === i + 1 ? 'on' : ''}"/>`).join('')}</svg><span><b>${T.lay[l][0]}</b><small>${T.lay[l][1]} · ${T.moves[l]}</small></span><em>${num(cur().levels[l])}</em></button>`).join('')}</div>`;
-const chip = (on, act, label, extra = '') => `<button class="chip" data-a="${act}" aria-pressed="${on}" ${extra}>${label}</button>`;
+const rows = () => `<div class="layers">${LAYERS.map((l, i) => `<button class="layer r${i + 1} ${body(l) ? '' : 'locked'}" data-l="${l}" data-a="${body(l) ? 'lay:' + l : 'member'}" ${!body(l) && screen === 'session' ? 'disabled' : ''} aria-pressed="${cur().layer === l}"><svg class="mini" viewBox="-22 -22 44 44" aria-hidden="true">${[1, 2, 3, 4, 5].map(n => `<circle r="${3.9 * n}" class="${n === i + 1 ? 'on' : ''}"/>`).join('')}</svg><span><b>${T.lay[l][0]}</b><small>${T.lay[l][1]} · ${T.moves[l]}</small></span><em>${body(l) ? num(cur().levels[l]) : gem()}</em></button>`).join('')}</div>`;
+const gem = () => `<i class="lock"></i><span class="sr">${T.member.locked}</span>`;
+const chip = (on, act, label, extra = '', open = true) => `<button class="chip ${open ? '' : 'locked'}" data-a="${open ? act : 'member'}" aria-pressed="${on}" ${open ? extra : screen === 'session' ? 'disabled' : ''}>${label}${open ? '' : gem()}</button>`;
 
 const trace = (d, box) => `<svg class="trace" viewBox="${box}" aria-hidden="true"><path d="${d}"/><path class="run" pathLength="100" d="${d}"/></svg>`;
 const ARROW = '<svg class="arrow" viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6H28M23 1.500L28 6L23 10.500"/></svg>';
@@ -108,13 +112,13 @@ const VIEW = {
     return `<section class="portal"><i class="sprig l"></i><i class="sprig r"></i><p class="brand">${star()}<span>Hidden Laws</span></p>
     <button class="orb" data-go="systems" id="gem" aria-label="${T.rows.systems[0]}">${halo}<i class="pane"></i></button>
     <div class="tt"><h1>${T.name}</h1><p class="tag">${T.tagline}</p>${line}</div>
-    <div class="enter"><button class="btn go" data-go="systems"><span>${T.rows.systems[0]}</span>${ARROW}</button>${last && SYSTEMS[last.system] ? `<button class="text" data-a="last">${T.last}: ${place(last.system, last.organ)} ${ARROW}</button>` : `<p class="sub">${T.rows.systems[1]}</p>`}</div>
+    <div class="enter"><button class="btn go" data-go="systems"><span>${T.rows.systems[0]}</span>${ARROW}</button>${last && SYSTEMS[last.system] && may('systems', last.system) ? `<button class="text" data-a="last">${T.last}: ${place(last.system, last.organ)} ${ARROW}</button>` : `<p class="sub">${T.rows.systems[1]}</p>`}</div>
     <p class="foot">${T.foot}</p></section>`;
   },
   systems() {
     const keys = Object.keys(SYSTEMS), pos = [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1], [0, 2], [1, 2], [2, 2], [.5, 3], [1.5, 3]], s = pick.system;
     return `<section class="work ${s ? 'has' : ''}" data-sub="${s ? pick.sub : 'where'}"><div class="where"><header class="head"><div><p class="step">${T.step[0]}</p><h1>${T.pick}</h1>${line}</div></header>
-    <div class="hive ${s ? 'has' : ''}">${[1, 3].map(y => `<i class="weave l" style="--y:${y}"></i><i class="weave r" style="--y:${y}"></i>`).join('')}${keys.map((k, i) => `<button class="hex" data-hex="${k}" style="--x:${pos[i][0]};--y:${pos[i][1]}" aria-pressed="${s === k}" aria-label="${i + 1}. ${T.sys[k][0]}. ${T.sys[k][1]}. ${T.cards(poolFor(CARDS, k).length)}${s === k ? '. ' + T.intensity + ' ' + level(pick.intensity) : ''}"><i class="pane"><img src="art/systems/${k}.webp" alt=""></i>${HEX}${mark(k)}<b class="n" aria-hidden="true">${i + 1}</b><span>${T.sys[k][0]}</span><em>${num(pick.intensity)}</em></button>`).join('')}</div>
+    <div class="hive ${s ? 'has' : ''}">${[1, 3].map(y => `<i class="weave l" style="--y:${y}"></i><i class="weave r" style="--y:${y}"></i>`).join('')}${keys.map((k, i) => `<button class="hex ${may('systems', k) ? '' : 'locked'}" data-hex="${k}" style="--x:${pos[i][0]};--y:${pos[i][1]}" aria-pressed="${s === k}" aria-label="${i + 1}. ${T.sys[k][0]}. ${T.sys[k][1]}. ${T.cards(poolFor(CARDS, k).length)}${s === k ? '. ' + T.intensity + ' ' + level(pick.intensity) : ''}${may('systems', k) ? '' : '. ' + T.member.locked}"><i class="pane"><img src="art/systems/${k}.webp" alt=""></i>${HEX}${mark(k)}<b class="n" aria-hidden="true">${i + 1}</b><span>${T.sys[k][0]}</span><em>${num(pick.intensity)}</em>${may('systems', k) ? '' : '<i class="lock"></i>'}</button>`).join('')}</div>
     <div class="zero"><button data-a="zero" aria-label="0. ${T.zero}">0</button><p>${T.keys[0]}<br>${T.keys[1]}</p></div></div>
     ${s ? `<div class="tray glass plate"><div><b>${numOf(s)} · ${T.sys[s][0]}</b><span>${T.lay[pick.layer][0]} ${level(pick.levels[pick.layer])}</span></div><button class="btn" data-a="cont">${T.cont}${ARROW}</button></div>` : ''}
     <div class="compose">${s ? compose() : ''}</div></section>`;
@@ -136,13 +140,13 @@ const VIEW = {
   },
   journal() {
     const j = store.get('journal', []);
-    return `<section class="narrow"><header class="head"><h1>${T.rows.journal[0]}</h1></header>${j.length ? j.map((e, i) => `<article class="card glass entry"><img src="${art(e.cards[0], 'thumbs')}" alt=""><div><b>${place(e.system, e.organ)}</b><div class="hint">${new Date(e.at).toLocaleDateString(set.lang, { day: 'numeric', month: 'long', year: 'numeric' })}<br>${T.minutesShort(e.minutes)} · ${bodies(e)}${e.held >= 5 ? ' · ' + T.heldFor(clock(e.held)) : ''}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div>${icon('del', 'del:' + i, T.del)}</article>`).join('') + `<p style="margin-top:20px"><button class="btn quiet" data-a="export">${T.exportJ}</button></p>` : `<div class="card glass"><p>${T.journalEmpty}</p><p style="margin-top:16px"><button class="btn" data-go="systems">${T.beginSession}</button></p></div>`}</section>`;
+    return `<section class="narrow"><header class="head"><h1>${T.rows.journal[0]}</h1></header>${j.length ? j.map((e, i) => `<article class="card glass entry"><img src="${art(e.cards[0], 'thumbs')}" alt=""><div><b>${place(e.system, e.organ)}</b><div class="hint">${new Date(e.at).toLocaleDateString(set.lang, { day: 'numeric', month: 'long', year: 'numeric' })}<br>${T.minutesShort(e.minutes)} · ${bodies(e)}${e.held >= 5 ? ' · ' + T.heldFor(clock(e.held)) : ''}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}</div>${icon('del', 'del:' + i, T.del)}</article>`).join('') + `<p style="margin-top:20px"><button class="btn quiet" data-a="${member() ? 'export' : 'member'}">${T.exportJ}${member() ? '' : gem()}</button></p>` : `<div class="card glass"><p>${T.journalEmpty}</p><p style="margin-top:16px"><button class="btn" data-go="systems">${T.beginSession}</button></p></div>`}</section>`;
   },
   settings() {
-    const S = T.set, group = (title, key, opts) => `<div class="card glass opt"><h2>${title}</h2><div class="chips">${Object.entries(opts).map(([v, l]) => chip(set[key] === v, `set:${key}:${v}`, l)).join('')}</div></div>`;
+    const S = T.set, group = (title, key, opts, open = () => true) => `<div class="card glass opt"><h2>${title}</h2><div class="chips">${Object.entries(opts).map(([v, l]) => chip(set[key] === v, `set:${key}:${v}`, l, '', open(v))).join('')}</div></div>`;
     const tog = (key, l) => `<button class="toggle" role="switch" aria-checked="${set[key]}" data-a="tog:${key}"><span>${l}</span><i aria-hidden="true"></i></button>`;
     const w = wear || wearable.snapshot();
-    return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}${group(T.music, 'music', T.tunes)}
+    return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header><div class="card glass opt"><h2>${T.member.title}</h2><p class="hint">${member() ? T.member.on : T.member.off}</p><div class="chips">${chip(false, 'member', T.member.see)}</div>${TESTING ? tog('member', T.member.test) : ''}</div>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}${group(T.music, 'music', T.tunes, v => may('tunes', v))}
     <div class="card glass" style="padding:14px 0 8px"><div style="padding:0 20px"><label for="vol">${S.volume}</label><input id="vol" type="range" min="0" max="1" step="0.05" value="${set.volume}" style="width:100%;--v:${set.volume * 100}"></div>${tog('follow', S.follow)}${tog('touch', S.touch)}${canTouch() ? '' : `<p class="hint" style="padding:0 20px 10px">${S.noTouch}</p>`}${tog('pulse', S.pulse)}${tog('motion', S.motion)}</div>
     <div class="card glass opt"><h2>${S.wear}</h2>${!w.available ? `<p class="hint">${S.wearNone}</p>` : w.state === 'connected' ? `${w.records.length ? w.records.map(r => `<p>${S.wearMetrics[r.metric]}: <b>${num(r.value)} ${r.unit}</b> <span class="hint">${new Date(r.timestamp).toLocaleString(set.lang)}</span></p>`).join('') : `<p>${w.issue ? S.wearError : S.wearEmpty}</p>`}<div class="chips">${chip(false, 'wear:read', S.wearRead)}${chip(false, 'wear:off', S.wearOff)}</div>` : `${w.state === 'denied' ? `<p>${S.wearDenied}</p>` : w.state === 'error' ? `<p>${S.wearError}</p>` : ''}<div class="chips">${chip(false, 'wear:on', S.wearConnect)}</div>`}</div>
     <div class="card glass opt"><p>${T.intro[2][1]}</p><p class="hint">${T.readme.when(new Date(set.agreed.at).toLocaleDateString(set.lang))}</p><div class="chips">${chip(false, 'readme', S.replay)}</div><h2>${T.watch[0]}</h2><p class="hint">${T.watch[1]}</p><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
@@ -152,22 +156,22 @@ const card = id => CARDS[id - 1];
 // What the app suggests for this choice. It follows the choices until the person sets a length.
 function sugLine() {
   const count = Math.min(pick.count, poolFor(CARDS, pick.system, pick.organ).length), g = sugg(pick, count), m = pick.minutes || g.minutes, h = clock(fitHold(g.hold, count, m)), o = pick.organ || SYSTEMS[pick.system].organs[0];
-  return `${pick.minutes && pick.minutes !== g.minutes ? `${T.chosen(h)}. <button class="link" data-a="min:">${T.useSug}: ${T.minutes(g.minutes)}</button>` : T.suggested(m, h)}<br><span>${T.pulse(num(PULSE[o].hz))}</span>`;
+  return `${member() && pick.minutes && pick.minutes !== g.minutes ? `${T.chosen(h)}. <button class="link" data-a="min:">${T.useSug}: ${T.minutes(g.minutes)}</button>` : member() ? T.suggested(m, h) : T.chosen(h)}<br><span>${T.pulse(num(PULSE[o].hz))}</span>`;
 }
 function compose() {
   const s = pick.system, orgs = SYSTEMS[s].organs, pool = poolFor(CARDS, s, pick.organ).length, count = Math.min(pick.count, pool), sug = sugg(pick, count), mins = pick.minutes || sug.minutes;
   const grp = (t, inner) => `<fieldset><legend>${t}</legend>${inner}</fieldset>`;
   return `<div class="backrow head" style="margin:0">${icon('back', 'where', T.back)}<h1>${numOf(s)} · ${T.sys[s][0]}</h1></div>
-  ${grp(T.step[0], `<div class="chips">${orgs.length > 1 ? chip(!pick.organ, 'org:', T.whole) : ''}${orgs.map(o => chip(pick.organ === o || orgs.length === 1, 'org:' + o, T.org[o][0])).join('')}</div>`)}
-  ${grp(T.step[1], `<div class="bodies"><div class="dialwrap"><img src="art/systems/${s}.webp" alt="">${dial(true, '')}</div>${rows()}</div><p class="hint">${T.dialHint}</p>`)}
+  ${grp(T.step[0], `<div class="chips">${orgs.length > 1 ? chip(!pick.organ, 'org:', T.whole) : ''}${orgs.map(o => chip(pick.organ === o || orgs.length === 1, 'org:' + o, T.org[o][0], '', member() || orgs.length === 1)).join('')}</div>`)}
+  ${grp(T.step[1], `<div class="bodies"><div class="dialwrap"><img src="art/systems/${s}.webp" alt="">${dial(true, '')}</div>${rows()}</div><p class="hint">${T.dialHint}${member() ? '' : ' <b>' + (taste() ? T.member.two : T.member.first) + '</b>'}</p>`)}
   <div class="card glass">${intensityRow()}</div>
-  ${grp(T.step[2], `<div class="pair"><div class="chips">${COUNTS.map(n => chip(count === n || (count < n && n === pick.count), 'cnt:' + n, T.cards(n), n > pool && n !== COUNTS.find(c => c >= pool) ? 'disabled' : '')).join('')}</div><div class="chips">${LENGTHS.map(n => chip(mins === n, 'min:' + n, T.minutes(n))).join('')}</div></div>${pick.count > pool ? `<p class="hint" style="margin-top:8px">${T.fewer(pool)}</p>` : ''}`)}
+  ${grp(T.step[2], `<div class="pair"><div class="chips">${COUNTS.map(n => chip(count === n || (count < n && n === pick.count), 'cnt:' + n, T.cards(n), n > pool && n !== COUNTS.find(c => c >= pool) ? 'disabled' : '', may('counts', n))).join('')}</div><div class="chips">${LENGTHS.map(n => chip(mins === n, 'min:' + n, T.minutes(n), '', may('lengths', n))).join('')}</div></div>${pick.count > pool ? `<p class="hint" style="margin-top:8px">${T.fewer(pool)}</p>` : ''}`)}
   <p class="hint sug" id="sug">${sugLine()}</p><button class="btn" data-a="begin">${T.beginSession}${ARROW}</button>`;
 }
 function grid() {
   const q = deckQ.trim().toLocaleLowerCase(), l = CARDS.filter(c => (!deckS || c.s === deckS) && (!q || (c.t[set.lang] + ' ' + c.p[set.lang] + ' ' + T.org[c.o][0] + ' ' + T.sys[c.s][0]).toLocaleLowerCase().includes(q)));
   $('#count').textContent = T.found(l.length);
-  $('#grid').innerHTML = l.map(c => `<button class="dc" data-card="${c.id}"><img src="${art(c.id, 'thumbs')}" alt="" loading="lazy" width="320" height="480"><b>${c.t[set.lang]}</b><small>${T.org[c.o][0]}</small></button>`).join('') || `<p style="grid-column:1/-1">${T.none}</p>`;
+  $('#grid').innerHTML = l.map(c => `<button class="dc ${may('systems', c.s) ? '' : 'locked'}" ${may('systems', c.s) ? `data-card="${c.id}"` : 'data-a="member"'}><img src="${art(c.id, 'thumbs')}" alt="" loading="lazy" width="320" height="480"><b>${c.t[set.lang]}</b><small>${T.org[c.o][0]}${may('systems', c.s) ? '' : gem()}</small></button>`).join('') || `<p style="grid-column:1/-1">${T.none}</p>`;
 }
 const AFTER = {
   deck: grid,
@@ -182,8 +186,9 @@ function hold(el, tap, long) {
   el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('click', () => { if (fired) fired = false; else tap(); });
 }
-function hexKeep(k) { if (pick.system !== k) Object.assign(pick, { system: k, organ: null, first: null }); holding = true; begin(); }
+function hexKeep(k) { if (!may('systems', k)) return DO.member(); if (pick.system !== k) Object.assign(pick, { system: k, organ: null, first: null }); holding = true; begin(); }
 function hexPress(k) {
+  if (!may('systems', k)) return DO.member();
   if (pick.system === k) { pick.levels = { ...pick.levels, [pick.layer]: pressAgain(pick.levels[pick.layer]) }; buzz([20, 40, 20]); }
   else { Object.assign(pick, { system: k, organ: null, first: null }); buzz(30); }
   render(); main.querySelector(`[data-hex=${k}]`)?.focus({ preventScroll: true }); say(`${T.sys[k][0]}. ${T.lay[pick.layer][0]} ${level(pick.levels[pick.layer])}`);
@@ -197,7 +202,7 @@ function plan() {
 }
 function setLevels(levels) {
   const o = cur(), n = outermost(); o.levels = levels;
-  if (screen === 'session') { ses.want = fitHold(sugg(ses, ses.cards.length).hold, ses.cards.length, ses.tl.total / 60); $('#sess').className = 'sess ' + band(overall(levels)) + (calm() ? ' still' : '') + (ses.on ? ' on' : ''); volume(); if (n !== outermost()) fit(); }
+  if (screen === 'session') { ses.tasted ||= LAYERS.some(l => levels[l] > 0 && !FREE.bodies.includes(l)); ses.want = fitHold(sugg(ses, ses.cards.length).hold, ses.cards.length, ses.tl.total / 60); $('#sess').className = 'sess ' + band(overall(levels)) + (calm() ? ' still' : '') + (ses.on ? ' on' : ''); volume(); if (n !== outermost()) fit(); }
   const em = main.querySelector('.hex[aria-pressed=true] em'); if (em) em.textContent = num(overall(levels));
   paint(); plan();
 }
@@ -205,7 +210,7 @@ const setIntensity = v => { const o = cur(); setLevels({ ...o.levels, [o.layer]:
 const outermost = () => { const o = cur(), a = activeOf(o.levels, o.layer); return LAYERS.indexOf(a.at(-1)) + 1; };
 // Draw round a circle with a finger to set that body.
 let ring = null;
-document.addEventListener('pointerdown', e => { const d = e.target.closest?.('.dial.big'); if (!d) return; const h = spot(d, e); if (!h) return; ring = { d, layer: h.layer }; d.setPointerCapture(e.pointerId); cur().layer = h.layer; paint(); ring.from = [e.clientX, e.clientY]; });
+document.addEventListener('pointerdown', e => { const d = e.target.closest?.('.dial.big'); if (!d) return; const h = spot(d, e); if (!h || !body(h.layer)) return; ring = { d, layer: h.layer }; d.setPointerCapture(e.pointerId); cur().layer = h.layer; paint(); ring.from = [e.clientX, e.clientY]; });
 document.addEventListener('pointermove', e => { if (!ring) return; if (ring.from && Math.hypot(e.clientX - ring.from[0], e.clientY - ring.from[1]) < 6) return; ring.from = null; turn(e); });
 document.addEventListener('pointerup', e => { if (ring?.from) turn(e); ring = null; }); document.addEventListener('pointercancel', () => ring = null);
 function spot(d, e) { const b = d.getBoundingClientRect(); return dialAt((e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1); }
@@ -222,9 +227,10 @@ const tune = () => music.level(touching() ? +(set.volume * (.5 + .5 * Math.min(1
 let raf = 0, lock = null, holding = false;
 const touching = () => !!ses && !ses.paused && (holding || ses.free);
 function begin() {
+  fitFree(pick, member(), taste()); if (!pick.system) return;
   const cards = drawSpread(CARDS, pick), sug = sugg(pick, cards.length), minutes = pick.minutes || sug.minutes;
-  ses = { system: pick.system, organ: pick.organ, layer: pick.layer, levels: { ...pick.levels }, cards, tl: makeTimeline(cards.length, minutes), want: fitHold(sug.hold, cards.length, minutes), held: cards.map(() => 0), free: false, h: 0, pt: 0, on: false, t: 0, spent: 0, last: performance.now(), paused: false, bed: store.get('bed-' + pick.system, SYSTEMS[pick.system].bed), at: -1, key: '', phase: '' };
-  go('session'); volume(); sound.play(ses.bed); music.load(set.music);
+  ses = { system: pick.system, organ: pick.organ, layer: pick.layer, levels: { ...pick.levels }, cards, tl: makeTimeline(cards.length, minutes), want: fitHold(sug.hold, cards.length, minutes), held: cards.map(() => 0), free: false, h: 0, pt: 0, on: false, t: 0, spent: 0, last: performance.now(), paused: false, bed: [store.get('bed-' + pick.system, '')].find(b => b && (member() || b === 'silence')) || SYSTEMS[pick.system].bed, at: -1, key: '', phase: '' };
+  go('session'); volume(); sound.play(ses.bed); music.load(may('tunes', set.music) ? set.music : FREE.tunes[0]);
   navigator.wakeLock?.request('screen').then(l => { if (ses) lock = l; else l.release(); }).catch(() => {});
 }
 function mountSession() {
@@ -288,6 +294,7 @@ function pause(on = !ses.paused) { ses.paused = on; on ? sound.pause() : sound.r
 function closeSession() { cancelAnimationFrame(raf); holding = false; touchOff(); music.level(0); sound.stop(); lock?.release().catch(() => {}); lock = null; ses = null; }
 function finish(done) {
   draft = { at: Date.now(), system: ses.system, organ: ses.organ, layer: ses.layer, levels: ses.levels, minutes: Math.max(1, Math.round(ses.spent / 60)), held: Math.round(ses.held.reduce((a, b) => a + b)), cards: ses.cards.map(c => c.id), done };
+  if (usesTaste({ member: member(), tasted: ses.tasted, done, spent: ses.spent })) store.set('taste', true);
   closeSession(); pick.levels = noLevels(); buzz(50); go('end');
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); if (!document.hidden && screen === 'session') navigator.wakeLock?.request('screen').then(l => lock = l).catch(() => {}); });
@@ -308,26 +315,31 @@ async function exportJournal() {
 }
 const saveEntry = () => { draft.note = $('#note').value.trim(); store.set('journal', [draft, ...store.get('journal', [])]); };
 const DO = {
+  member() {
+    const M = T.member, list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    openSheet(`<div class="card member"><p class="eyebrow">${M.title}</p><h1>${M.head}</h1>${line}<p class="lead">${M.lead}</p><div class="plans"><div><h2>${M.free}</h2>${list(M.frees)}</div><div class="full"><h2>${M.full}</h2>${list(M.fulls)}</div></div><p class="hint">${M.same}</p><p><b>${M.soon}</b></p><button class="btn" data-a="close">${member() ? T.close : M.later}</button></div>`);
+  },
   agree() { if (!$('#read').checked) { $('#need').textContent = T.readme.need; return $('#read').focus(); } set.agreed = { v: TERMS, at: Date.now() }; keep(); go('portal'); },
   decline() { $('#read').checked = false; $('#need').textContent = T.readme.declined; },
   zero() { Object.assign(pick, { system: null, organ: null, first: null, levels: noLevels(), sub: 'where' }); buzz(50); render(); say(T.zeroDone); main.querySelector('[data-a=zero]')?.focus({ preventScroll: true }); },
   readme() { openSheet(`<div class="readme"><h1>${T.readme.title}</h1>${readme()}<button class="btn" data-a="close">${T.close}</button></div>`); }, cont() { pick.sub = 'compose'; go('systems'); }, where() { pick.sub = 'where'; go('systems'); },
   org(v) { pick.organ = SYSTEMS[pick.system].organs.length > 1 ? v || null : null; pick.first = null; redo('org:' + v); }, lay(v) { const o = cur(); if (o.layer === v) { setIntensity(pressAgain(o.levels[v])); buzz([20, 40, 20]); } else { o.layer = v; paint(); plan(); buzz(20); } },
-  nextBody() { ses.layer = LAYERS[(LAYERS.indexOf(ses.layer) + 1) % 5]; paint(); buzz(20); say(`${T.lay[ses.layer][0]} ${level(ses.levels[ses.layer])}`); },
+  nextBody() { const on = LAYERS.filter(body); ses.layer = on[(on.indexOf(ses.layer) + 1) % on.length]; paint(); buzz(20); say(`${T.lay[ses.layer][0]} ${level(ses.levels[ses.layer])}`); },
   dial() { openSheet(`<div class="card dialsheet"><div class="dialwrap">${dial(true, ses.lt)}</div>${rows()}${intensityRow()}<button class="btn" data-a="close">${T.close}</button></div>`); paint(); }, cnt(v) { pick.count = +v; redo('cnt:' + v); }, min(v) { pick.minutes = +v || null; redo('min:' + (v || sugg(pick, pick.count).minutes)); },
   begin, plus() { setIntensity(pressAgain(cur().levels[cur().layer])); buzz([20, 40, 20]); },
   minus() { const o = cur(); setIntensity(Math.ceil(o.levels[o.layer]) - 1); buzz(20); }, free() { ses.free = !ses.free; main.querySelector('[data-a=free]').setAttribute('aria-pressed', ses.free); },
   too() { setLevels(easeAll(ses.levels)); buzz(20); }, end() { finish(false); }, pause() { pause(); }, prev() { jump(-1); }, next() { jump(1); },
-  sound() { openSheet(`<div class="card"><h2 style="margin-bottom:14px;font-size:1.6rem">${T.sound}</h2><div class="chips">${[...BEDS, 'silence'].map(b => chip(ses.bed === b, 'bed:' + b, T.beds[b])).join('')}</div><h2 style="margin:22px 0 14px;font-size:1.6rem">${T.music}</h2><div class="chips">${Object.entries(T.tunes).map(([k, l]) => chip(set.music === k, 'tune:' + k, l)).join('')}</div></div>`); },
+  sound() { openSheet(`<div class="card"><h2 style="margin-bottom:14px;font-size:1.6rem">${T.sound}</h2><div class="chips">${[...BEDS, 'silence'].map(b => chip(ses.bed === b, 'bed:' + b, T.beds[b], '', member() || b === 'silence' || b === SYSTEMS[ses.system].bed)).join('')}</div><h2 style="margin:22px 0 14px;font-size:1.6rem">${T.music}</h2><div class="chips">${Object.entries(T.tunes).map(([k, l]) => chip((may('tunes', set.music) ? set.music : FREE.tunes[0]) === k, 'tune:' + k, l, '', may('tunes', k))).join('')}</div></div>`); },
   tune(v) { set.music = v; keep(); music.load(v); sheet.close(); },
   bed(v) { ses.bed = v; store.set('bed-' + ses.system, v); if (!ses.paused) sound.play(v); else { sound.play(v).then(() => ses?.paused && sound.pause()); } main.querySelector('[data-a=sound]').innerHTML = svg(v === 'silence' ? 'mute' : 'sound'); sheet.close(); },
   last() { const e = store.get('journal', [])[0]; Object.assign(pick, { system: e.system, organ: e.organ || null, first: null, layer: e.layer || 'physical', levels: { ...noLevels(), ...(e.levels || { [e.layer]: e.intensity }) }, sub: 'compose' }); go('systems'); },
-  save() { saveEntry(); go('journal'); }, repeat() { saveEntry(); Object.assign(pick, { system: draft.system, organ: draft.organ, layer: draft.layer, levels: { ...draft.levels }, sub: 'compose' }); go('systems'); },
+  // Membership shows itself once, after the first finished session. Never before, and never during one.
+  save() { const first = draft.done && !member() && !store.get('offered', false); saveEntry(); go('journal'); if (first) { store.set('offered', true); DO.member(); } }, repeat() { saveEntry(); Object.assign(pick, { system: draft.system, organ: draft.organ, layer: draft.layer, levels: { ...draft.levels }, sub: 'compose' }); go('systems'); },
   sys(v) { deckS = v || null; main.querySelectorAll('.find .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.a === 'sys:' + v)); grid(); }, close() { sheet.close(); },
   work(id) { const c = card(+id); Object.assign(pick, { system: c.s, organ: SYSTEMS[c.s].organs.length > 1 ? c.o : null, first: c.id, count: 1, sub: 'compose' }); go('systems'); },
   del(i) { openSheet(`<div class="card"><p>${T.delAsk}</p><div class="acts" style="margin-top:16px"><button class="btn" data-a="delYes:${i}">${T.del}</button><button class="btn quiet" data-a="close">${T.cancel}</button></div></div>`); },
   delYes(i) { const j = store.get('journal', []); j.splice(+i, 1); store.set('journal', j); sheet.close(); render(); }, export: exportJournal,
-  set(k, v) { set[k] = v; T = TEXT[set.lang]; keep(); redo(`set:${k}:${v}`); }, tog(k) { set[k] = !set[k]; keep(); redo('tog:' + k); },
+  set(k, v) { set[k] = v; T = TEXT[set.lang]; keep(); redo(`set:${k}:${v}`); }, tog(k) { set[k] = !set[k]; if (k === 'member') { if (set.member) Object.assign(pick, { count: 3, minutes: null }); else { store.set('taste', false); store.set('offered', false); } } keep(); redo('tog:' + k); },
   async wear(v) { wear = v === 'on' ? await wearable.connect([...wearableMetrics]) : v === 'off' ? wearable.disconnect() : await wearable.readLatest(); if (v === 'on' && wear.state === 'connected') wear = await wearable.readLatest(); if (screen === 'settings') render(); },
 };
 function redo(a) { const y = scrollY; render(); scrollTo(0, y); main.querySelector(`[data-a="${a}"]`)?.focus({ preventScroll: true }); }

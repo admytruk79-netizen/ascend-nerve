@@ -151,7 +151,7 @@ If you work with a **whole system**, the cards visit every organ in it before an
 
 ## Time
 
-Choose 1, 3 or 5 cards, and 5, 10 or 20 minutes. The app suggests a length and a hold for each card. You can always choose your own.
+Choose 1, 3 or 5 cards, and 5, 10 or 20 minutes. The app suggests a length and a hold for each card. Members can always choose their own.
 
 **The rule:** stronger is shorter. Outer bodies and slower organs take longer.
 
@@ -170,6 +170,23 @@ Suggested hold for one card, with the heart:
 2. **Each card:** first where to rest your attention, then the bodies that are on, then quiet.
 3. **Settle**, up to 40 seconds.
 4. A place to write what stayed with you, if you want to.
+
+## Free and membership
+
+| | Free | Membership |
+|---|---|---|
+| Systems | Nervous, Circulatory, Respiratory | All ten, and single organs |
+| Bodies | The first session has all five. After it, Physical and Etheric | All five, every time |
+| Session | 1 card, 5 minutes | 1, 3 or 5 cards, up to 20 minutes |
+| Cards | The 41 cards of those three systems | All 108 |
+| Sound | The system's own sound, and one piano piece | All sounds and music |
+| Journal | Write, read and delete | Also export |
+
+A small gold diamond marks what belongs to membership. The membership page appears by itself once, after the first finished session is saved. It never appears before or during a session.
+
+Always free: the disclaimer, **Too intense**, **0**, **Hands free**, and everything that makes the app usable for disabled people.
+
+**Nothing can be bought yet.** Payment is not connected and there is no price.
 
 ## Everything else in the app
 
@@ -251,6 +268,7 @@ node --test resonance/app/engine.test.mjs
 | A card's name, phrase or organ | `app/cards.js` | the card's number |
 | A card's picture | `app/art/cards` and `app/art/thumbs` | `001.webp` to `108.webp` |
 | The border patterns | `app/stitch.js` | `PAL`, `cell` |
+| What is free | `app/plan.js` | `FREE` |
 
 Three rules the tests protect:
 
@@ -258,7 +276,7 @@ Three rules the tests protect:
 2. All three languages must have the same parts.
 3. No text may promise a cure.
 
-After changing files for a website, raise the number in `resonance-7` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
+After changing files for a website, raise the number after `resonance-` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
 
 ## How it is made
 
@@ -273,6 +291,8 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 | `sound.js` | Recordings that fade into themselves, two takes of each |
 | `music.js` | The piano that rises while you hold |
 | `haptics.js` | One pulse of the phone |
+| `plan.js` | What is free and what belongs to membership |
+| `marks.js` | The ten line icons, the star and the gold lines |
 | `stitch.js` | Draws the embroidered border |
 | `air.js` | The drifting points of light |
 | `sw.js` | Makes it work offline |
@@ -288,6 +308,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 - The Ukrainian and Russian guidance needs a careful read by a native speaker.
 - Watch readings are not connected. If they ever are, they will only be shown. They will never steer a session.
 - **Before Google Play:** a lawyer's look at the disclaimer, a signing key, a privacy policy page, a store listing, and a check of every sentence against Google's rules on health claims.
+- **Membership cannot be paid for.** It needs a price, a Google Play developer account and Google's payment system. Settings has a switch that opens membership for testing. Set `TESTING` to `false` in `app/plan.js` before the app goes to a store.
 - There is no iPhone app.
 
 ## Credits

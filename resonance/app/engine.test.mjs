@@ -52,3 +52,14 @@ test('languages have the same parts, and no cure is promised', () => {
   for (const l in TEXT) { const { intro, ...rest } = TEXT[l]; assert.doesNotMatch(JSON.stringify(rest), /\b(cures?|heals?|treats?)\b|вилік|исцел|вылеч/i); assert.doesNotMatch(JSON.stringify(TEXT[l]), /healing|цілющ|зцілен|целительн/i); assert.match(intro[2][1], /not medical care|не є медичною|не является медицинской/); assert.match(intro[3][1], /pacemaker|кардіостимулятор|кардиостимулятор/); }
 });
 test('wearable contract matches the tested one', () => assert.equal(fs.readFileSync(new URL('wearable.js', here), 'utf8'), fs.readFileSync(new URL('../wearable.mjs', here), 'utf8')));
+
+test('free version: limits hold, the first session is a gift, members are left alone', async () => {
+  const { FREE, fitFree, bodyOpen, usesTaste } = await import('./plan.js');
+  const p = () => ({ system: 'digestive', organ: 'liver', layer: 'i', levels: { physical: 2, etheric: 3, astral: 4, mental: 5, i: 9 }, count: 5, minutes: 20, first: 1, sub: 'compose' });
+  assert.deepEqual(fitFree(p(), true, true), p());
+  const f = fitFree(p(), false, true); assert.equal(f.system, null); assert.equal(f.organ, null); assert.equal(f.count, 1); assert.equal(f.minutes, 5); assert.equal(f.layer, 'physical'); assert.deepEqual(f.levels, { physical: 2, etheric: 3, astral: 0, mental: 0, i: 0 });
+  assert.equal(fitFree({ ...p(), system: 'circulatory' }, false, false).levels.i, 9);
+  assert.ok(bodyOpen(false, false, 'i') && !bodyOpen(false, true, 'i') && bodyOpen(true, true, 'i'));
+  const u = o => usesTaste({ member: false, tasted: true, done: false, spent: 10, ...o }); assert.ok(!u({}) && u({ done: true }) && u({ spent: 60 }) && !u({ done: true, tasted: false }) && !u({ done: true, member: true }));
+  for (const s of FREE.systems) assert.ok(E.SYSTEMS[s]);
+});
