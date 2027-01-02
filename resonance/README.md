@@ -335,4 +335,4 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 - **Nature recordings,** from Freesound, CC0. Rain: 663666 and 865323. Sea: 575560 by freezound5, 352356 by Alex_hears_things. Wind: 847257 by sandy-ogilvie, 139337 by felixblume.
 - **Low drum:** "Shamanic Meditations" by natureseye, Pixabay licence.
 - **Piano:** J. S. Bach, Goldberg Variations, Aria, played by Kimiko Ishizaka, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_01_-_Aria.ogg). F. Schubert, Impromptu in G-flat major, D. 899 No. 3, played by Chiara Bertoglio, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://commons.wikimedia.org/wiki/File:Schubert%27s_Impromptu_no._3_in_G-flat_major,_D.899_-_Chiara_Bertoglio.ogg). Both shortened, level-adjusted, looped and converted to MP3. The performers do not endorse this app.
-- **Typefaces:** EB Garamond and Inter, SIL Open Font License. The licence files are in `app/fonts`.
+- **Typefaces:** Commissioner for titles and Inter for reading, SIL Open Font License. The licence files are in `app/fonts`.

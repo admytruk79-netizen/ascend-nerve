@@ -316,3 +316,19 @@ in Play Console and nowhere in the code. The page states the price, that it
 renews, and how to cancel, and "Not now" stays as easy to find as buying.
 An offline phone keeps its membership; only a clear answer from Google Play
 ends it, and never in the middle of a session.
+
+## Sans serif and depth of field (Alexander, 2027-01-02)
+Titles are in Commissioner, a sans serif whose Ukrainian letters are easy to tell
+apart: Jost was tried first and "Кола" read as "Копа". This replaces the editorial serif named earlier in this file. Inter
+stays for reading.
+
+Three distances, as through a lens: the landscape far away, embroidery and glass
+in the middle, the page in focus. At home the view is sharp. On other screens it
+softens, most of all in a session. An open window puts the page behind it out of
+focus. The softness is baked into small pictures rather than calculated on the phone.
+A few large soft points of light float close to the eye. Text, icons, the
+card and anything to press are never blurred.
+
+Buttons are smooth capsules and plates have plain rounded corners. The notched
+corners and the diamond-shaped plus and minus are gone: Alexander did not like
+them. "Hold 1:00" became "1:00 each card", because nobody could tell what to hold.

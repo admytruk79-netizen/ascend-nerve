@@ -63,13 +63,15 @@ jobs:
           grep -qE 'versionCode (= )?${{ github.run_number }}$' app/build.gradle
           ./gradlew bundleRelease --no-daemon -q
           B=app/build/outputs/bundle/release/app-release.aab
-          unzip -p $B base/assets/public/plan.js | grep -q 'TESTING = false'
-          unzip -p $B base/manifest/AndroidManifest.xml | grep -aq 'com.android.vending.BILLING'
+          unzip -p $B base/assets/public/plan.js > "$RUNNER_TEMP/plan.js"
+          unzip -p $B base/manifest/AndroidManifest.xml > "$RUNNER_TEMP/manifest"
+          grep -q 'TESTING = false' "$RUNNER_TEMP/plan.js" || { echo "::error::The test switch is still in the store version."; exit 1; }
+          grep -aq 'com.android.vending.BILLING' "$RUNNER_TEMP/manifest" || { echo "::error::The billing permission is missing."; exit 1; }
           if [ -z "$STORE_B64" ]; then echo "::notice::The Play bundle builds. It is not signed, because the signing secrets are not saved in this repository."; exit 0; fi
           printf '%s' "$STORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 $B "$KEY_ALIAS" >/dev/null
           rm "$RUNNER_TEMP/upload.jks"
-          jarsigner -verify $B | grep -q 'jar verified'
+          jarsigner -verify $B > "$RUNNER_TEMP/verify"; grep -q 'jar verified' "$RUNNER_TEMP/verify"
           mkdir -p play && cp $B play/resonance-cards-${{ github.run_number }}.aab
       - uses: actions/upload-artifact@v4
         with:

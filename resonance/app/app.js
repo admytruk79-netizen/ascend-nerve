@@ -43,7 +43,7 @@ const icon = (n, act, label, cls = '') => `<button class="icon ${cls}" data-a="$
 function look() {
   const h = new Date().getHours(), th = set.theme === 'auto' ? (h >= 7 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'twilight' : 'night') : set.theme;
   root.dataset.theme = th; root.dataset.glass = set.glass; root.lang = set.lang; root.classList.toggle('calm', calm());
-  $('#scene').style.backgroundImage = `url(art/view-${th}.webp)`; root.style.setProperty('--pan', { intro: .5, portal: .5, systems: .28, deck: .72, journal: .9, settings: .1, session: .36, end: .6 }[screen] ?? .5); document.title = T.name;
+  const sc = $('#scene').style; sc.backgroundImage = `url(art/view-${th}.webp)`; sc.setProperty('--soft-view', `url(art/view-${th}-soft.webp)`); root.style.setProperty('--pan', { intro: .5, portal: .5, systems: .28, deck: .72, journal: .9, settings: .1, session: .36, end: .6 }[screen] ?? .5); document.title = T.name;
   $('meta[name=theme-color]').content = { day: '#efe3c8', twilight: '#16130f', night: '#0a1822' }[th];
 }
 const keep = () => store.set('settings', set);
