@@ -286,3 +286,12 @@ Every system carries a number, as on the calculator watch in Levashov's The
 Mirror of My Soul, vol. 1, ch. 17: a digit chooses, the same digit again
 strengthens, zero switches everything off. This must be stated in the app:
 on the read-me page, beside the numbers, and in Settings with the source.
+
+## The house style (Alexander's boards, 2027-01-02)
+One landscape stands behind every screen, and moving between screens moves
+along it. Emerald and navy glass, antique gold hairlines, notched plates,
+serif names, small gold capitals for steps, a line with one small diamond.
+The embroidery is Alexander's own: star or sun in the middle of the home
+screen, flowers from the corners, half medallions in the gaps of the
+honeycomb. It never sits behind text. No anatomy drawings. The heading of
+step one is "З чим ти хочеш працювати?".

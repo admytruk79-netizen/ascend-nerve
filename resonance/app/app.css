@@ -220,3 +220,5 @@ textarea{min-height:130px;resize:vertical;display:block;margin:6px 0 6px}.hint{f
 @media(min-width:600px){.portal .sprig{left:calc(50% - 50vw - 48px)!important;top:-28px!important}.portal .sprig.r{right:calc(50% - 50vw + 48px)}}
 [data-theme=day] body[data-screen=session] .glass{background:linear-gradient(160deg,rgba(255,255,255,.1),transparent 34%),rgba(11,43,44,.6)}[data-theme=day] body[data-screen=session]{--solid:#0b2b2c;--gold:#dfb872;--edge:rgba(229,191,114,.38);--panel2:rgba(255,255,255,.07)}
 @media(max-width:350px){.hex .mark{width:29%;top:26%}.tray .arrow,.keys .arrow{display:none}.tray b{font-size:1.05rem}}
+/* the large dial: everything down to the button fits a phone screen */
+dialog .layers{gap:5px}dialog .layer{min-height:50px;padding:4px 12px}dialog .layer small{font-size:.8rem;letter-spacing:-.005em}dialog .layer em{min-width:1.2em}

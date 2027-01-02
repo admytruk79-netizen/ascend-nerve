@@ -16,7 +16,7 @@ Resonance Cards is a healing practice you hold in your hand. It joins 108 embroi
 
 ## Your first session
 
-1. Open the app, read **Read me first**, tick the box and press **Yes, I agree**. You do this once. Then press the large diamond, **Begin a session**.
+1. Open the app, read **Read me first**, tick the box and press **Yes, I agree**. You do this once. Then press **Begin a session**.
 2. Press a number, for example **4, Circulatory**. Press it again to go one step stronger. **0** switches everything off. Then press **Continue**.
 3. Look at the dial. Each circle is one body. Leave it as it is, or draw round a circle with your finger.
 4. Press **Begin session**.
@@ -63,7 +63,9 @@ They work like the buttons on that watch.
 
 On a computer, the number keys 1 to 9 and 0 do the same.
 
-**What is ours, not his.** Which number belongs to which system, the five circles, the cards, the music, and the size of each step. In the book, as quoted in search results, each extra press multiplied the strength by ten. Here it is one step out of nine. This app is not his device and is not connected with him or his organisation. We have read parts of that chapter in search results, not the whole chapter.
+**What is ours, not his.** Which number belongs to which system, the five circles, the cards, the music, and the size of each step. In the book each extra press multiplied the strength by ten. Here it is one step out of nine, which is gentler. This app is not his device and is not connected with him or his organisation. [The chapter, in Russian](https://www.levashov-text.ru/nikolaj-levashov-zerkalo-moej-dushi-tom-1-glava-17/).
+
+**One more thing from the chapter.** People who pressed a number as many times as the display allowed could not sleep. His advice was to press 0, then only as many times as is comfortable. So start low.
 
 ## The dial
 
@@ -291,6 +293,8 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 ## Credits
 
 - **Idea and direction:** Alexander Dmytruk, Hidden Laws. The 108 card artworks were supplied for this app.
+- **Embroidery** on the home screen, the corners and the honeycomb: cut from pictures supplied by Alexander.
+- **Mountains:** photographs from Pexels, [Pexels licence](https://www.pexels.com/license/), recoloured to fit. Day: [Nataliia Durda](https://www.pexels.com/photo/a-view-of-a-forest-and-mountains-with-fog-17844889/). [Twilight](https://www.pexels.com/photo/silhouette-of-mountains-during-dawn-1809644/). [Night](https://www.pexels.com/photo/rolling-mountain-landscape-20728620/), with the darkness and the stars added by us.
 - **Nature recordings,** from Freesound, CC0. Rain: 663666 and 865323. Sea: 575560 by freezound5, 352356 by Alex_hears_things. Wind: 847257 by sandy-ogilvie, 139337 by felixblume.
 - **Low drum:** "Shamanic Meditations" by natureseye, Pixabay licence.
 - **Piano:** J. S. Bach, Goldberg Variations, Aria, played by Kimiko Ishizaka, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_01_-_Aria.ogg). F. Schubert, Impromptu in G-flat major, D. 899 No. 3, played by Chiara Bertoglio, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://commons.wikimedia.org/wiki/File:Schubert%27s_Impromptu_no._3_in_G-flat_major,_D.899_-_Chiara_Bertoglio.ogg). Both shortened, level-adjusted, looped and converted to MP3. The performers do not endorse this app.
