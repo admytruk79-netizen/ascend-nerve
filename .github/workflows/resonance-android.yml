@@ -67,7 +67,12 @@ jobs:
           unzip -p $B base/manifest/AndroidManifest.xml > "$RUNNER_TEMP/manifest"
           grep -q 'TESTING = false' "$RUNNER_TEMP/plan.js" || { echo "::error::The test switch is still in the store version."; exit 1; }
           grep -aq 'com.android.vending.BILLING' "$RUNNER_TEMP/manifest" || { echo "::error::The billing permission is missing."; exit 1; }
-          if [ -z "$STORE_B64" ]; then echo "::notice::The Play bundle builds. It is not signed, because the signing secrets are not saved in this repository."; exit 0; fi
+          MISSING=""
+          [ -n "$STORE_B64" ] || MISSING="$MISSING ANDROID_KEYSTORE_BASE64"
+          [ -n "$STORE_PASSWORD" ] || MISSING="$MISSING ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || MISSING="$MISSING ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASSWORD" ] || MISSING="$MISSING ANDROID_KEY_PASSWORD"
+          if [ -n "$MISSING" ]; then echo "::notice::The Play bundle builds but is not signed. Missing secrets:$MISSING"; exit 0; fi
           printf '%s' "$STORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 $B "$KEY_ALIAS" >/dev/null
           rm "$RUNNER_TEMP/upload.jks"
