@@ -4,7 +4,7 @@
 
 Resonance Cards is a healing practice you hold in your hand. It joins 108 embroidered cards, the organs and systems of the body, Rudolf Steiner's view of the human being as several bodies, and one simple gesture: a press that works for as long as you keep it.
 
-It is a personal, symbolic practice. It is not medical care. Please read [Safety](#safety) before you use it.
+> **Read this first.** This is a personal, symbolic practice. It is not medical care. The app opens only after you have read its first page, ticked that you understand it, and pressed **Yes, I agree**. The full text is under [Safety](#safety).
 
 ![Home and the ten systems](docs/home.jpg)
 
@@ -16,7 +16,7 @@ It is a personal, symbolic practice. It is not medical care. Please read [Safety
 
 ## Your first session
 
-1. Open the app and press the large diamond, **Begin a session**.
+1. Open the app, read **Read me first**, tick the box and press **Yes, I agree**. You do this once. Then press the large diamond, **Begin a session**.
 2. Press a system, for example **Circulatory**. Press it again to go one step stronger. Then press **Continue**.
 3. Look at the dial. Each circle is one body. Leave it as it is, or draw round a circle with your finger.
 4. Press **Begin session**.
@@ -164,11 +164,14 @@ Suggested hold for one card, with the heart:
 
 ## Safety
 
+Everyone agrees to these points before the app opens. You can read them again in Settings.
+
 - This is a symbolic practice. It does not diagnose, treat or cure any condition. If something worries you, see a doctor, and keep taking any treatment you have been given.
 - **Pacemaker or other implant:** keep the phone away from it. Do not use Hands free there.
 - **Sensitive to flickering light:** turn off **Pulsing light** before you begin. The light is always slow, at most two soft swells a second, but sensitivity differs from person to person.
 - Do not use it while driving, or when you need to stay alert.
 - If it feels unpleasant, press **Too intense** or **End**.
+- Nobody promises you a result. You decide whether to use the app, and you are responsible for how you use it.
 
 ## Questions
 
@@ -220,6 +223,7 @@ node --test resonance/app/engine.test.mjs
 | A system's breath, sound or organs | `app/engine.js` | `SYSTEMS` |
 | How a body shapes the pulse or vibration | `app/engine.js` | `SHAPE`, `touchPattern` |
 | The suggested time | `app/engine.js` | `suggest` |
+| The first page and the disclaimer | `app/text.js` | `intro`, `readme`. Then raise `TERMS` in `app/app.js`, so everyone is asked to agree again |
 | The colours of the five circles | `app/app.css` | `--r1` to `--r5` |
 | What each body moves on screen | `app/app.css` | `--l1` to `--l5` |
 | A card's name, phrase or organ | `app/cards.js` | the card's number |
@@ -232,7 +236,7 @@ Three rules the tests protect:
 2. All three languages must have the same parts.
 3. No text may promise a cure.
 
-After changing files for a website, raise the number in `resonance-5` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
+After changing files for a website, raise the number in `resonance-6` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
 
 ## How it is made
 
@@ -261,7 +265,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 - It has been tested in a browser at phone, tablet and computer sizes. It has **not** yet been tried on a real phone, so the vibration still has to be felt and adjusted.
 - The Ukrainian and Russian guidance needs a careful read by a native speaker.
 - Watch readings are not connected. If they ever are, they will only be shown. They will never steer a session.
-- **Before Google Play:** a signing key, a privacy policy page, a store listing, and a check of every sentence against Google's rules on health claims.
+- **Before Google Play:** a lawyer's look at the disclaimer, a signing key, a privacy policy page, a store listing, and a check of every sentence against Google's rules on health claims.
 - There is no iPhone app.
 
 ## Credits

@@ -11,10 +11,10 @@ import { createWearableCore, wearableMetrics } from './wearable.js';
 const $ = s => document.querySelector(s), main = $('#main'), root = document.documentElement, sheet = $('#sheet');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rc-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rc-' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const guess = { uk: 'uk', ru: 'ru' }[(navigator.language || '').slice(0, 2)] || 'en';
-const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, music: 'bach', seen: false, ...store.get('settings', {}) };
+const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, music: 'bach', agreed: null, ...store.get('settings', {}) };
 if (!TEXT[set.lang]) set.lang = 'en';
 const pick = { system: null, organ: null, layer: 'physical', levels: noLevels(), count: 3, minutes: null, get intensity() { return overall(this.levels); }, sub: 'where', first: null };
-let screen = '', T = TEXT[set.lang], ses = null, deckQ = '', deckS = null, introAt = 0, wear = null, draft = null;
+let screen = '', T = TEXT[set.lang], ses = null, deckQ = '', deckS = null, wear = null, draft = null;
 const sound = createSound(), music = createMusic(), wearable = createWearableCore({ provider: globalThis.ResonanceWearableProvider || null });
 const calm = () => set.motion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -43,7 +43,11 @@ function nav() {
   $('#nav').className = 'glass';
   $('#nav').innerHTML = ['portal', 'systems', 'deck', 'journal', 'settings'].map(n => `<button data-go="${n}" ${screen === n ? 'aria-current="page"' : ''}>${svg(n)}<span>${T.nav[n]}</span></button>`).join('');
 }
+// Raise TERMS when the read-me or the disclaimer changes in meaning. Everyone is then asked to agree again.
+const TERMS = 1, agreed = () => set.agreed?.v === TERMS;
+const readme = () => T.intro.map(([h, p], i) => `<h2>${h}</h2>${i > 1 && i < 4 ? `<ul>${p.split('. ').map(x => `<li>${x.replace(/\.$/, '')}.</li>`).join('')}</ul>` : `<p>${p}</p>`}`).join('');
 function go(name, push = true) {
+  if (!agreed()) { name = 'intro'; push = false; }
   if (screen === 'session' && name !== 'session' && name !== 'end') closeSession();
   screen = name; document.body.dataset.screen = name; if (sheet.open) sheet.close();
   if (push) history.pushState({ s: name, sub: pick.sub }, '', '');
@@ -77,9 +81,11 @@ const HEX = trace('M50 1.2L99 29.4V86L50 114.3 1 86V29.4z', '0 0 100 115.47');
 
 const VIEW = {
   intro() {
-    const [h, p] = T.intro[introAt], last = introAt === 2;
-    return `<section class="intro"><div class="glass"><h1>${h}</h1><p>${p}</p><div class="dots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === introAt ? 'on' : ''}"></i>`).join('')}</div>
-    <div class="acts">${last ? '<span></span>' : `<button class="btn quiet" data-a="skip">${T.skip}</button>`}<button class="btn" data-a="introNext">${last ? T.start : T.next}</button></div></div></section>`;
+    const R = T.readme;
+    return `<section class="intro"><div class="chips" role="group" aria-label="${T.set.lang}">${Object.entries(LANGS).map(([k, l]) => chip(set.lang === k, 'set:lang:' + k, l)).join('')}</div>
+    <div class="glass readme"><h1>${R.title}</h1><p class="lead">${R.lead}</p>${readme()}
+    <label class="tick"><input type="checkbox" id="read"><span>${R.tick}</span></label><p class="hint" id="need" role="alert"></p>
+    <div class="acts"><button class="btn" data-a="agree">${R.yes}</button><button class="btn quiet" data-a="decline">${R.no}</button></div></div></section>`;
   },
   portal() {
     const dia = (n, img, cls, id = '') => `<button class="dia ${cls}" data-go="${n}" ${id}><i class="pane"><img src="${art(img, cls === 'big' ? 'cards' : 'thumbs')}" alt=""></i><span><b>${T.rows[n][0]}</b><small>${T.rows[n][1]}</small></span>${trace('M50 2.5L97.5 50 50 97.5 2.5 50z', '0 0 100 100')}</button>`;
@@ -119,7 +125,7 @@ const VIEW = {
     return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}${group(T.music, 'music', T.tunes)}
     <div class="card glass" style="padding:14px 0 8px"><div style="padding:0 20px"><label for="vol">${S.volume}</label><input id="vol" type="range" min="0" max="1" step="0.05" value="${set.volume}" style="width:100%;--v:${set.volume * 100}"></div>${tog('follow', S.follow)}${tog('touch', S.touch)}${canTouch() ? '' : `<p class="hint" style="padding:0 20px 10px">${S.noTouch}</p>`}${tog('pulse', S.pulse)}${tog('motion', S.motion)}</div>
     <div class="card glass opt"><h2>${S.wear}</h2>${!w.available ? `<p class="hint">${S.wearNone}</p>` : w.state === 'connected' ? `${w.records.length ? w.records.map(r => `<p>${S.wearMetrics[r.metric]}: <b>${num(r.value)} ${r.unit}</b> <span class="hint">${new Date(r.timestamp).toLocaleString(set.lang)}</span></p>`).join('') : `<p>${w.issue ? S.wearError : S.wearEmpty}</p>`}<div class="chips">${chip(false, 'wear:read', S.wearRead)}${chip(false, 'wear:off', S.wearOff)}</div>` : `${w.state === 'denied' ? `<p>${S.wearDenied}</p>` : w.state === 'error' ? `<p>${S.wearError}</p>` : ''}<div class="chips">${chip(false, 'wear:on', S.wearConnect)}</div>`}</div>
-    <div class="card glass opt"><p>${T.intro[2][1]}</p><div class="chips">${chip(false, 'replay', S.replay)}</div><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
+    <div class="card glass opt"><p>${T.intro[2][1]}</p><p class="hint">${T.readme.when(new Date(set.agreed.at).toLocaleDateString(set.lang))}</p><div class="chips">${chip(false, 'readme', S.replay)}</div><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
   },
 };
 const card = id => CARDS[id - 1];
@@ -282,8 +288,9 @@ async function exportJournal() {
 }
 const saveEntry = () => { draft.note = $('#note').value.trim(); store.set('journal', [draft, ...store.get('journal', [])]); };
 const DO = {
-  skip() { if (introAt < 2) { introAt = 2; render(); return main.focus(); } set.seen = true; keep(); go('portal'); }, introNext() { if (introAt < 2) { introAt++; render(); main.focus(); } else DO.skip(); },
-  replay() { introAt = 0; go('intro'); }, cont() { pick.sub = 'compose'; go('systems'); }, where() { pick.sub = 'where'; go('systems'); },
+  agree() { if (!$('#read').checked) { $('#need').textContent = T.readme.need; return $('#read').focus(); } set.agreed = { v: TERMS, at: Date.now() }; keep(); go('portal'); },
+  decline() { $('#read').checked = false; $('#need').textContent = T.readme.declined; },
+  readme() { openSheet(`<div class="readme"><h1>${T.readme.title}</h1>${readme()}<button class="btn" data-a="close">${T.close}</button></div>`); }, cont() { pick.sub = 'compose'; go('systems'); }, where() { pick.sub = 'where'; go('systems'); },
   org(v) { pick.organ = SYSTEMS[pick.system].organs.length > 1 ? v || null : null; pick.first = null; redo('org:' + v); }, lay(v) { const o = cur(); if (o.layer === v) { setIntensity(pressAgain(o.levels[v])); buzz([20, 40, 20]); } else { o.layer = v; paint(); plan(); buzz(20); } },
   nextBody() { ses.layer = LAYERS[(LAYERS.indexOf(ses.layer) + 1) % 5]; paint(); buzz(20); say(`${T.lay[ses.layer][0]} ${level(ses.levels[ses.layer])}`); },
   dial() { openSheet(`<div class="card dialsheet"><div class="dialwrap">${dial(true, ses.lt)}</div>${rows()}${intensityRow()}<button class="btn" data-a="close">${T.close}</button></div>`); paint(); }, cnt(v) { pick.count = +v; redo('cnt:' + v); }, min(v) { pick.minutes = +v || null; redo('min:' + (v || sugg(pick, pick.count).minutes)); },
@@ -309,11 +316,12 @@ document.addEventListener('click', e => {
   const [n, ...a] = b.dataset.a.split(':'); DO[n](...a);
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'read') $('#need').textContent = '';
   if (e.target.id === 'slider') setIntensity(e.target.value);
   if (e.target.id === 'q') { deckQ = e.target.value; grid(); }
   if (e.target.id === 'vol') { set.volume = +e.target.value; e.target.style.setProperty('--v', set.volume * 100); keep(); }
 });
 addEventListener('keydown', e => { if (screen === 'session' && !sheet.open && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') { if (e.key === ' ') { e.preventDefault(); pause(); } if (e.key === 'ArrowRight') jump(1); if (e.key === 'ArrowLeft') jump(-1); } });
 createAir($('#air'), () => ({ theme: screen === 'session' ? 'night' : root.dataset.theme, calm: calm(), lift: ses ? ses.h : 0 }));
-history.replaceState({ s: 'portal' }, ''); go(set.seen ? 'portal' : 'intro', false);
+history.replaceState({ s: 'portal' }, ''); go('portal', false);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !globalThis.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});

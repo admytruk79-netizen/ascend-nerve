@@ -275,3 +275,8 @@ Light and music do not do the work; they answer the hand. Piano rises while
 the card is held and waits where it stopped. Warm light drifts slowly and
 gathers as the border fills; a completed hold ends in one slow golden
 swell. Never a flash. Less movement or Pulsing light off keeps it steady.
+
+## Read me first is a gate (Alexander, 2027-01-02)
+No screen opens until the person has ticked that they read it and pressed
+Yes, I agree. It replaces the skippable introduction. Language comes first,
+so nobody agrees to a text they cannot read. The date stays on the device.
