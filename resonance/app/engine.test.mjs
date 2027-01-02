@@ -35,6 +35,16 @@ test('touch: stronger is longer and firmer, and always ends before the next beat
 test('suggested length: stronger is shorter, and the hold always fits the card', () => {
   for (const s in E.SYSTEMS) for (const o of E.SYSTEMS[s].organs) for (const layer of E.LAYERS) for (const count of E.COUNTS) { let p = 999; for (let i = 0; i <= 9; i++) { const g = E.suggest({ system: s, organ: o, layer, intensity: i, count }); assert.ok(g.hold <= p && g.hold >= 20 && E.LENGTHS.includes(g.minutes)); p = g.hold; for (const m of E.LENGTHS) { const h = E.fitHold(g.hold, count, m); assert.ok(h >= 20 && h <= g.hold); } } }
 });
+test('five bodies: strongest leads, easing lowers all, guidance visits each one that is on', () => {
+  const v = { physical: 2, etheric: 0, astral: 7, mental: 0, i: 3 };
+  assert.equal(E.overall(v), 7); assert.equal(E.leadOf(v, 'physical'), 'astral'); assert.equal(E.leadOf(E.noLevels(), 'mental'), 'mental'); assert.deepEqual(E.activeOf(v, 'mental'), ['physical', 'astral', 'i']);
+  assert.deepEqual(E.easeAll(v), { physical: 0, etheric: 0, astral: 5, mental: 0, i: 1 }); assert.equal(E.touchLevel(v), 3.5);
+  const c = { start: 0, end: 100 }, seen = []; for (let t = 34; t < 72; t++) { const b = E.bodyAt(c, t, E.activeOf(v, 'i')); if (seen.at(-1) !== b) seen.push(b); } assert.deepEqual(seen, ['physical', 'astral', 'i']);
+});
+test('dial: a finger finds the right circle and amount', () => {
+  E.LAYERS.forEach((l, i) => { const r = E.RINGS[i]; assert.deepEqual(E.dialAt(r, 0), { layer: l, value: 2.3 }); assert.deepEqual(E.dialAt(0, r), { layer: l, value: 4.5 }); });
+  assert.equal(E.dialAt(0, 0), null); assert.equal(E.dialAt(1, 1), null);
+});
 test('languages have the same parts, and no cure is promised', () => {
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' ? keys(v, p + k + '.') : [p + k]), e = keys(TEXT.en);
   for (const l of ['uk', 'ru']) assert.deepEqual(keys(TEXT[l]), e);

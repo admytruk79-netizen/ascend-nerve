@@ -88,6 +88,8 @@ export function pulseAt(organ, layer, t) {
   return v ** SHAPE[layer];
 }
 // On, off, on ... in milliseconds, and how strong (1 to 255) where the phone can do that.
+// The Physical body leads the vibration; the others still give it half their strength.
+export const touchLevel = levels => Math.max(levels.physical || 0, overall(levels) / 2);
 export function touchPattern(organ, layer, intensity) {
   const k = intensity / 9, ms = Math.round((28 + 90 * k) * { physical: 1, etheric: 1.5, astral: .7, mental: .6, i: 1.9 }[layer]);
   const amp = Math.round((45 + 205 * k) * { physical: 1, etheric: .7, astral: .85, mental: .9, i: .8 }[layer]), two = PULSE[organ].beat === 2 || layer === 'astral';
@@ -100,3 +102,15 @@ export function suggest({ system, organ = null, layer, intensity, count }) {
   return { hold, minutes: LENGTHS.reduce((a, b) => Math.abs(b - need) < Math.abs(a - need) ? b : a) };
 }
 export const fitHold = (hold, cardCount, minutes) => { const c = makeTimeline(cardCount, minutes).cues[1]; return Math.min(hold, Math.floor((c.end - c.start) * .85 / 5) * 5); };
+
+// Five bodies, each with its own intensity. The strongest one leads: it shapes the pulse and the suggested time.
+export const overall = levels => Math.max(...LAYERS.map(l => levels[l] || 0));
+export const leadOf = (levels, chosen) => { const top = overall(levels); return !top || levels[chosen] === top ? chosen : LAYERS.find(l => levels[l] === top); };
+export const activeOf = (levels, chosen) => { const a = LAYERS.filter(l => levels[l] > 0); return a.length ? a : [chosen]; };
+export const easeAll = levels => Object.fromEntries(LAYERS.map(l => [l, tooIntense(levels[l] || 0)]));
+export const noLevels = () => Object.fromEntries(LAYERS.map(l => [l, 0]));
+// In the middle stretch of a card the guidance visits every body that is switched on, from Physical outwards.
+export function bodyAt(cue, t, bodies) { const p = ((t - cue.start) / (cue.end - cue.start) - .34) / .38; return bodies[Math.min(bodies.length - 1, Math.max(0, Math.floor(p * bodies.length)))]; }
+// Where a finger on the dial points: which circle, and how far round it. r is 0 at the centre and 1 at the rim.
+export const RINGS = [.44, .56, .68, .8, .92];
+export function dialAt(x, y) { const r = Math.hypot(x, y); if (r < .37 || r > 1.02) return null; const i = RINGS.reduce((a, v, k) => Math.abs(v - r) < Math.abs(RINGS[a] - r) ? k : a, 0); return { layer: LAYERS[i], value: clampIntensity(((Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1) * 9) }; }

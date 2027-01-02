@@ -260,3 +260,12 @@ chooses, more presses strengthen, and a press that is kept does the work.
 - Intensity goes down with the minus key, the slider or Too intense.
 Look: the glass diamonds, clear scenes, drifting shards, gold running line
 and passing light follow ASCEND Keys.
+
+## The dial of five bodies (Alexander, 2027-01-02)
+Time sits in the middle. Five circles round it, Physical innermost, I
+outermost, each filled to its own intensity. This replaces choosing one
+layer with one intensity. Each body moves one thing in the session:
+Physical vibration, Etheric breath, Astral colour, Mental brightness, I
+the reach of the light. The strongest body shapes the pulse and the
+suggested time; guidance visits every body that is on. Too intense eases
+all five. Ring colours are embroidery thread colours, always with names.
