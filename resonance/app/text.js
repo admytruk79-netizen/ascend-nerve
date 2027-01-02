@@ -7,7 +7,7 @@ en: {
   rows: { systems: ['Begin a session', 'Ten systems, fourteen organs'], deck: ['All 108 cards', 'Look, search, work with one'], journal: ['Your journal', 'Past sessions and notes'] },
   press: 'Press to begin', again: 'Press again to go stronger', resetHint: 'Keep holding to begin',
   intro: [
-    ['A healing practice you can hold', 'Choose a system of the body, or one organ. Choose the layer you want to work on. The cards, the breath, the sound and the guidance are all set for that place.'],
+    ['A healing practice you can hold', 'Choose a system of the body, or one organ. Then look at the dial: each circle is one of your five bodies, and the more it is filled, the stronger that body is. The time is in the middle.'],
     ['Press, then hold', 'The first press chooses. Each press after that goes one step stronger, from 0 to 9. Then press and hold the card. The light and the phone answer with a pulse that belongs to that organ, for as long as you hold.'],
     ['Please note', 'This is a personal, symbolic practice. It is not medical care, and it does not diagnose, treat or cure any condition. If something worries you, see a doctor, and keep taking any treatment you have been given. If you have a pacemaker or another implant, keep the phone away from it. If flickering light affects you, turn off the pulsing light in Settings.'],
   ],
@@ -44,7 +44,7 @@ uk: {
   rows: { systems: ['Почати сеанс', 'Десять систем, чотирнадцять органів'], deck: ['Усі 108 карт', 'Дивитися, шукати, працювати з однією'], journal: ['Твій щоденник', 'Минулі сеанси й нотатки'] },
   press: 'Натисни, щоб почати', again: 'Натисни ще раз, щоб підсилити', resetHint: 'Утримуй, щоб почати',
   intro: [
-    ['Цілюща практика у твоїх руках', 'Обери систему тіла або один орган. Обери шар, з яким хочеш працювати. Карти, дихання, звук і підказки налаштуються саме на це місце.'],
+    ['Цілюща практика у твоїх руках', 'Обери систему тіла або один орган. Потім подивися на коло: кожне кільце є одним із твоїх п’яти тіл. Що більше воно заповнене, то сильніше це тіло. Посередині час.'],
     ['Натисни й тримай', 'Перше натискання обирає. Кожне наступне підсилює на один крок, від 0 до 9. Потім натисни на карту й тримай. Світло й телефон відповідають пульсом саме цього органа, доки ти тримаєш.'],
     ['Зверни увагу', 'Це особиста символічна практика. Вона не є медичною допомогою, не ставить діагнозів і не лікує хвороб. Якщо тебе щось турбує, звернися до лікаря і не припиняй призначеного лікування. Якщо маєш кардіостимулятор або інший імплант, тримай телефон подалі від нього. Якщо мерехтіння світла тобі шкодить, вимкни пульс світла в параметрах.'],
   ],
@@ -81,7 +81,7 @@ ru: {
   rows: { systems: ['Начать сеанс', 'Десять систем, четырнадцать органов'], deck: ['Все 108 карт', 'Смотреть, искать, работать с одной'], journal: ['Твой дневник', 'Прошлые сеансы и заметки'] },
   press: 'Нажми, чтобы начать', again: 'Нажми ещё раз, чтобы усилить', resetHint: 'Удерживай, чтобы начать',
   intro: [
-    ['Целительная практика в твоих руках', 'Выбери систему тела или один орган. Выбери слой, с которым хочешь работать. Карты, дыхание, звук и подсказки настроятся именно на это место.'],
+    ['Целительная практика в твоих руках', 'Выбери систему тела или один орган. Затем посмотри на круг: каждое кольцо обозначает одно из твоих пяти тел. Чем больше оно заполнено, тем сильнее это тело. В середине время.'],
     ['Нажми и держи', 'Первое нажатие выбирает. Каждое следующее усиливает на один шаг, от 0 до 9. Затем нажми на карту и держи. Свет и телефон отвечают пульсом именно этого органа, пока ты держишь.'],
     ['Обрати внимание', 'Это личная символическая практика. Она не является медицинской помощью, не ставит диагнозов и не лечит болезни. Если тебя что-то беспокоит, обратись к врачу и не прекращай назначенного лечения. Если у тебя кардиостимулятор или другой имплант, держи телефон подальше от него. Если мерцающий свет тебе вредит, выключи пульс света в настройках.'],
   ],
