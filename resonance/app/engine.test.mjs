@@ -41,6 +41,7 @@ test('five bodies: strongest leads, easing lowers all, guidance visits each one 
   assert.deepEqual(E.easeAll(v), { physical: 0, etheric: 0, astral: 5, mental: 0, i: 1 }); assert.equal(E.touchLevel(v), 3.5);
   const c = { start: 0, end: 100 }, seen = []; for (let t = 34; t < 72; t++) { const b = E.bodyAt(c, t, E.activeOf(v, 'i')); if (seen.at(-1) !== b) seen.push(b); } assert.deepEqual(seen, ['physical', 'astral', 'i']);
 });
+test('living light stays in range and is slow', () => { let p = E.drift(0), turns = 0, d = 0; for (let t = .05; t < 120; t += .05) { const v = E.drift(t); assert.ok(v >= 0 && v <= 1 && Math.abs(v - p) < .03); if (Math.sign(v - p) !== d) turns++; d = Math.sign(v - p); p = v; } assert.ok(turns / 2 / 120 < .5); });
 test('dial: a finger finds the right circle and amount', () => {
   E.LAYERS.forEach((l, i) => { const r = E.RINGS[i]; assert.deepEqual(E.dialAt(r, 0), { layer: l, value: 2.3 }); assert.deepEqual(E.dialAt(0, r), { layer: l, value: 4.5 }); });
   assert.equal(E.dialAt(0, 0), null); assert.equal(E.dialAt(1, 1), null);

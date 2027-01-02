@@ -269,3 +269,9 @@ Physical vibration, Etheric breath, Astral colour, Mental brightness, I
 the reach of the light. The strongest body shapes the pulse and the
 suggested time; guidance visits every body that is on. Too intense eases
 all five. Ring colours are embroidery thread colours, always with names.
+
+## Something tangible: music and living light (Alexander, 2027-01-02)
+Light and music do not do the work; they answer the hand. Piano rises while
+the card is held and waits where it stopped. Warm light drifts slowly and
+gathers as the border fills; a completed hold ends in one slow golden
+swell. Never a flash. Less movement or Pulsing light off keeps it steady.

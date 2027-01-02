@@ -1,7 +1,8 @@
 import { CARDS } from './cards.js';
 import { TEXT, LANGS } from './text.js';
-import { SYSTEMS, LAYERS, COUNTS, LENGTHS, BEDS, clampIntensity, band, pressAgain, poolFor, drawSpread, makeTimeline, cueAt, guideAt, breathAt, PULSE, pulseAt, touchPattern, suggest, fitHold, overall, leadOf, activeOf, easeAll, noLevels, bodyAt, dialAt, RINGS, touchLevel } from './engine.js';
+import { SYSTEMS, LAYERS, COUNTS, LENGTHS, BEDS, clampIntensity, band, pressAgain, poolFor, drawSpread, makeTimeline, cueAt, guideAt, breathAt, PULSE, pulseAt, drift, touchPattern, suggest, fitHold, overall, leadOf, activeOf, easeAll, noLevels, bodyAt, dialAt, RINGS, touchLevel } from './engine.js';
 import { canTouch, touch, touchOff } from './haptics.js';
+import { createMusic } from './music.js';
 import { createAir } from './air.js';
 import { createSound } from './sound.js';
 import { drawBorder, depth } from './stitch.js';
@@ -10,11 +11,11 @@ import { createWearableCore, wearableMetrics } from './wearable.js';
 const $ = s => document.querySelector(s), main = $('#main'), root = document.documentElement, sheet = $('#sheet');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('rc-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('rc-' + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const guess = { uk: 'uk', ru: 'ru' }[(navigator.language || '').slice(0, 2)] || 'en';
-const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, seen: false, ...store.get('settings', {}) };
+const set = { lang: guess, theme: 'auto', glass: 'glass', volume: 0.5, follow: false, motion: false, touch: true, pulse: true, music: 'bach', seen: false, ...store.get('settings', {}) };
 if (!TEXT[set.lang]) set.lang = 'en';
 const pick = { system: null, organ: null, layer: 'physical', levels: noLevels(), count: 3, minutes: null, get intensity() { return overall(this.levels); }, sub: 'where', first: null };
 let screen = '', T = TEXT[set.lang], ses = null, deckQ = '', deckS = null, introAt = 0, wear = null, draft = null;
-const sound = createSound(), wearable = createWearableCore({ provider: globalThis.ResonanceWearableProvider || null });
+const sound = createSound(), music = createMusic(), wearable = createWearableCore({ provider: globalThis.ResonanceWearableProvider || null });
 const calm = () => set.motion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const art = (id, d = 'cards') => `art/${d}/${String(id).padStart(3, '0')}.webp`;
@@ -93,7 +94,7 @@ const VIEW = {
     <div class="compose">${s ? compose() : ''}</div></section>`;
   },
   session() {
-    return `<section class="sess" id="sess"><div class="wash" id="wash"></div><div class="aura"></div><header class="top"><b id="where"></b><span></span>${icon(ses.bed === 'silence' ? 'mute' : 'sound', 'sound', T.sound)}</header>
+    return `<section class="sess" id="sess"><div class="wash" id="wash"></div><div class="aura"></div><div class="warm"></div><header class="top"><b id="where"></b><span></span>${icon(ses.bed === 'silence' ? 'mute' : 'sound', 'sound', T.sound)}</header>
     <div class="stage" id="stage"><div class="body" id="hold" role="button" tabindex="0" aria-label="${T.holdCard}"><canvas id="dim"></canvas><canvas id="lit"></canvas><div class="art" id="art"></div></div>${ses.cards.length > 1 ? icon('back', 'prev', T.prev, 'turn l') + icon('fwd', 'next', T.nextCard, 'turn r') : ''}</div>
     <div class="words"><h1 id="ttl"></h1><p class="ph" id="phr"></p><p class="guide" id="guide"></p><p class="cue" id="cue" aria-hidden="true"></p></div>
     <div class="dock glass"><div class="ctl"><button class="dialbtn" data-a="dial" aria-label="${T.openDial}">${dial(false, '')}</button><div><button class="body-pick" data-a="nextBody"><span class="lname"></span>${svg('fwd')}</button><div class="step3"><button class="plus" data-a="minus" aria-label="${T.weaker}">−</button><b class="lvl short"></b><button class="plus" data-a="plus" aria-label="${T.stronger}">+</button></div></div></div><div class="keys">${icon(ses.paused ? 'play' : 'pause', 'pause', T.pause)}<button class="btn quiet" data-a="free" aria-pressed="${ses.free}">${T.free}</button><button class="btn quiet" data-a="too">${T.too}</button><button class="btn" data-a="end">${T.end}</button></div></div></section>`;
@@ -115,7 +116,7 @@ const VIEW = {
     const S = T.set, group = (title, key, opts) => `<div class="card glass opt"><h2>${title}</h2><div class="chips">${Object.entries(opts).map(([v, l]) => chip(set[key] === v, `set:${key}:${v}`, l)).join('')}</div></div>`;
     const tog = (key, l) => `<button class="toggle" role="switch" aria-checked="${set[key]}" data-a="tog:${key}"><span>${l}</span><i aria-hidden="true"></i></button>`;
     const w = wear || wearable.snapshot();
-    return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}
+    return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}${group(T.music, 'music', T.tunes)}
     <div class="card glass" style="padding:14px 0 8px"><div style="padding:0 20px"><label for="vol">${S.volume}</label><input id="vol" type="range" min="0" max="1" step="0.05" value="${set.volume}" style="width:100%;--v:${set.volume * 100}"></div>${tog('follow', S.follow)}${tog('touch', S.touch)}${canTouch() ? '' : `<p class="hint" style="padding:0 20px 10px">${S.noTouch}</p>`}${tog('pulse', S.pulse)}${tog('motion', S.motion)}</div>
     <div class="card glass opt"><h2>${S.wear}</h2>${!w.available ? `<p class="hint">${S.wearNone}</p>` : w.state === 'connected' ? `${w.records.length ? w.records.map(r => `<p>${S.wearMetrics[r.metric]}: <b>${num(r.value)} ${r.unit}</b> <span class="hint">${new Date(r.timestamp).toLocaleString(set.lang)}</span></p>`).join('') : `<p>${w.issue ? S.wearError : S.wearEmpty}</p>`}<div class="chips">${chip(false, 'wear:read', S.wearRead)}${chip(false, 'wear:off', S.wearOff)}</div>` : `${w.state === 'denied' ? `<p>${S.wearDenied}</p>` : w.state === 'error' ? `<p>${S.wearError}</p>` : ''}<div class="chips">${chip(false, 'wear:on', S.wearConnect)}</div>`}</div>
     <div class="card glass opt"><p>${T.intro[2][1]}</p><div class="chips">${chip(false, 'replay', S.replay)}</div><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
@@ -188,6 +189,8 @@ function turn(e) {
   v = clampIntensity(v); if (Math.floor(v) !== Math.floor(old)) buzz(12); setIntensity(v);
 }
 const volume = () => sound.volume(set.volume * (set.follow ? 0.3 + 0.7 * overall(ses.levels) / 9 : 1) * (touching() ? 1 : .7));
+// The music grows a little as the border fills.
+const tune = () => music.level(touching() ? +(set.volume * (.5 + .5 * Math.min(1, ses.held[Math.max(0, ses.at)] / ses.want))).toFixed(2) : 0);
 
 /* session */
 let raf = 0, lock = null, holding = false;
@@ -195,7 +198,7 @@ const touching = () => !!ses && !ses.paused && (holding || ses.free);
 function begin() {
   const cards = drawSpread(CARDS, pick), sug = sugg(pick, cards.length), minutes = pick.minutes || sug.minutes;
   ses = { system: pick.system, organ: pick.organ, layer: pick.layer, levels: { ...pick.levels }, cards, tl: makeTimeline(cards.length, minutes), want: fitHold(sug.hold, cards.length, minutes), held: cards.map(() => 0), free: false, h: 0, pt: 0, on: false, t: 0, spent: 0, last: performance.now(), paused: false, bed: store.get('bed-' + pick.system, SYSTEMS[pick.system].bed), at: -1, key: '', phase: '' };
-  go('session'); volume(); sound.play(ses.bed);
+  go('session'); volume(); sound.play(ses.bed); music.load(set.music);
   navigator.wakeLock?.request('screen').then(l => { if (ses) lock = l; else l.release(); }).catch(() => {});
 }
 function mountSession() {
@@ -221,19 +224,19 @@ function frame(now) {
   if (screen !== 'session' || !ses) return;
   const dt = Math.min(1.5, Math.max(0, (now - ses.last) / 1000)); ses.last = now;
   const on = touching(), i0 = Math.max(0, ses.at), was = ses.held[i0], here = cueAt(ses.tl, ses.t);
-  if (on !== ses.on) { ses.on = on; $('#sess').classList.toggle('on', on); if (on) ses.pt = 0; else touchOff(); volume(); }
+  if (on !== ses.on) { ses.on = on; $('#sess').classList.toggle('on', on); if (on) ses.pt = 0; else touchOff(); volume(); tune(); }
   if (!ses.paused) { ses.spent += dt; if (!(holding && was < ses.want && here?.kind === 'work' && ses.t + dt >= here.end)) ses.t += dt; }
   const cue = cueAt(ses.tl, ses.t); if (!cue) return finish(true);
   showCard(cue.card);
   const g = guideAt(cue, ses.t), body = g === 'layer' ? bodyAt(cue, ses.t, activeOf(ses.levels, ses.layer)) : '', key = g + cue.card + body; if (key !== ses.key) { ses.key = key; const o = ses.organ || ses.cards[cue.card].o; $('#guide').textContent = g === 'place' ? T.org[o][1] : g === 'layer' ? T.lay[body][2] : T[g]; }
   const o = ses.organ || ses.cards[cue.card].o, i = cue.card, b = breathAt(SYSTEMS[ses.system].breath, ses.t), st = $('#sess').style;
-  if (on) { ses.held[i] += dt; if (ses.held[i] >= ses.want && ses.held[i] - dt < ses.want) { buzz([30, 70, 30, 70, 60]); say(T.holdDone); } }
+  if (on) { ses.held[i] += dt; if (ses.held[i] >= ses.want && ses.held[i] - dt < ses.want) { buzz([30, 70, 30, 70, 60]); say(T.holdDone); bloom(); } if (Math.floor(ses.held[i] / 4) !== Math.floor((ses.held[i] - dt) / 4)) tune(); }
   if (!ses.paused) { const n = Math.floor(ses.pt * PULSE[o].hz); ses.pt += dt; if (on && (ses.pt === dt || Math.floor(ses.pt * PULSE[o].hz) > n)) beat(o); }
   const full = ses.held[i] >= ses.want, cueText = full && on ? T.holdDone : on ? `${T.breath[b.phase]} · ${clock(Math.ceil(ses.want - ses.held[i]))}` : full ? T.breath[b.phase] : T.holdCue(clock(Math.ceil(ses.want - ses.held[i])));
   if (cueText !== ses.phase) $('#cue').textContent = ses.phase = cueText;
   ses.h += ((on ? 1 : 0) - ses.h) * Math.min(1, dt * 3.2);
   st.setProperty('--b', calm() ? .5 : b.amount.toFixed(3)); st.setProperty('--sew', Math.min(1, ses.held[i] / ses.want).toFixed(4));
-  st.setProperty('--h', ses.h.toFixed(3)); st.setProperty('--p', calm() || !set.pulse ? .6 : pulseAt(o, leadOf(ses.levels, ses.layer), ses.pt).toFixed(3));
+  st.setProperty('--h', ses.h.toFixed(3)); st.setProperty('--w', calm() || !set.pulse ? .5 : drift(now / 1000).toFixed(3)); st.setProperty('--p', calm() || !set.pulse ? .6 : pulseAt(o, leadOf(ses.levels, ses.layer), ses.pt).toFixed(3));
   const lt = clock(Math.max(0, Math.ceil(ses.tl.total - ses.t))); if (lt !== ses.lt) { ses.lt = lt; document.querySelectorAll('.tm').forEach(x => x.textContent = lt); }
   raf = requestAnimationFrame(frame);
 }
@@ -243,6 +246,8 @@ function beat(o) {
   if (calm() || !set.pulse) return;
   const r = document.createElement('i'); r.className = 'ripple'; r.onanimationend = () => r.remove(); $('#stage').prepend(r);
 }
+// When a hold is complete, one slow golden swell. About six seconds, never a flash.
+function bloom() { if (calm() || !set.pulse) return; const b = document.createElement('i'); b.className = 'bloom'; b.onanimationend = () => b.remove(); $('#sess').prepend(b); }
 function grip() {
   const st = $('#stage'), hd = $('#hold');
   st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.turn')) return; holding = true; });
@@ -254,7 +259,7 @@ const letGo = () => { holding = false; };
 ['pointerup', 'pointercancel', 'blur'].forEach(n => addEventListener(n, letGo));
 function jump(d) { const n = ses.cards.length, i = (ses.at + d + n) % n; ses.t = ses.tl.cues.find(c => c.kind === 'work' && c.card === i).start; }
 function pause(on = !ses.paused) { ses.paused = on; on ? sound.pause() : sound.resume(); const b = main.querySelector('[data-a=pause]'); b.innerHTML = svg(on ? 'play' : 'pause'); b.setAttribute('aria-label', on ? T.resume : T.pause); }
-function closeSession() { cancelAnimationFrame(raf); holding = false; touchOff(); sound.stop(); lock?.release().catch(() => {}); lock = null; ses = null; }
+function closeSession() { cancelAnimationFrame(raf); holding = false; touchOff(); music.level(0); sound.stop(); lock?.release().catch(() => {}); lock = null; ses = null; }
 function finish(done) {
   draft = { at: Date.now(), system: ses.system, organ: ses.organ, layer: ses.layer, levels: ses.levels, minutes: Math.max(1, Math.round(ses.spent / 60)), held: Math.round(ses.held.reduce((a, b) => a + b)), cards: ses.cards.map(c => c.id), done };
   closeSession(); pick.levels = noLevels(); buzz(50); go('end');
@@ -285,7 +290,8 @@ const DO = {
   begin, plus() { setIntensity(pressAgain(cur().levels[cur().layer])); buzz([20, 40, 20]); },
   minus() { const o = cur(); setIntensity(Math.ceil(o.levels[o.layer]) - 1); buzz(20); }, free() { ses.free = !ses.free; main.querySelector('[data-a=free]').setAttribute('aria-pressed', ses.free); },
   too() { setLevels(easeAll(ses.levels)); buzz(20); }, end() { finish(false); }, pause() { pause(); }, prev() { jump(-1); }, next() { jump(1); },
-  sound() { openSheet(`<div class="card"><h2 style="margin-bottom:14px;font-size:1.6rem">${T.sound}</h2><div class="chips">${[...BEDS, 'silence'].map(b => chip(ses.bed === b, 'bed:' + b, T.beds[b])).join('')}</div></div>`); },
+  sound() { openSheet(`<div class="card"><h2 style="margin-bottom:14px;font-size:1.6rem">${T.sound}</h2><div class="chips">${[...BEDS, 'silence'].map(b => chip(ses.bed === b, 'bed:' + b, T.beds[b])).join('')}</div><h2 style="margin:22px 0 14px;font-size:1.6rem">${T.music}</h2><div class="chips">${Object.entries(T.tunes).map(([k, l]) => chip(set.music === k, 'tune:' + k, l)).join('')}</div></div>`); },
+  tune(v) { set.music = v; keep(); music.load(v); sheet.close(); },
   bed(v) { ses.bed = v; store.set('bed-' + ses.system, v); if (!ses.paused) sound.play(v); else { sound.play(v).then(() => ses?.paused && sound.pause()); } main.querySelector('[data-a=sound]').innerHTML = svg(v === 'silence' ? 'mute' : 'sound'); sheet.close(); },
   save() { saveEntry(); go('journal'); }, repeat() { saveEntry(); Object.assign(pick, { system: draft.system, organ: draft.organ, layer: draft.layer, levels: { ...draft.levels }, sub: 'compose' }); go('systems'); },
   sys(v) { deckS = v || null; main.querySelectorAll('.find .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.a === 'sys:' + v)); grid(); }, close() { sheet.close(); },

@@ -114,3 +114,6 @@ export function bodyAt(cue, t, bodies) { const p = ((t - cue.start) / (cue.end -
 // Where a finger on the dial points: which circle, and how far round it. r is 0 at the centre and 1 at the rim.
 export const RINGS = [.44, .56, .68, .8, .92];
 export function dialAt(x, y) { const r = Math.hypot(x, y); if (r < .37 || r > 1.02) return null; const i = RINGS.reduce((a, v, k) => Math.abs(v - r) < Math.abs(RINGS[a] - r) ? k : a, 0); return { layer: LAYERS[i], value: clampIntensity(((Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1) * 9) }; }
+
+// Living light: three slow waves that never line up, like sun through leaves. All far slower than one a second.
+export const drift = t => .5 + .22 * Math.sin(t * .41) + .17 * Math.sin(t * .97 + 1.3) + .11 * Math.sin(t * 1.73 + 2.1);

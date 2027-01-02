@@ -95,6 +95,11 @@ The card works while you hold it.
 - **Hands free:** the same without your finger. Lay the phone on that part of the body.
 - **Complete:** two quick pulses and one longer one tell you that the suggested hold is done.
 
+**Something to feel.** The light and music do not do the work. They are there so your hand gets an answer.
+
+- **Music** rises while you hold, grows a little as the border fills, fades when you let go, and continues from the same place. Choose Bach, Schubert or none.
+- **Light** drifts softly, like sun through leaves, and turns warmer as the border fills. A completed hold ends with one slow golden swell.
+
 The card will not change while you are in the middle of a hold.
 
 ## Systems and organs
@@ -149,6 +154,7 @@ Suggested hold for one card, with the heart:
 - **All 108 cards:** look through them, search by name or words, and start a session from any one.
 - **Journal:** past sessions, the level of each body, and your notes. You can export it or delete entries.
 - **Sound:** rain, sea, wind, low drum or silence. The app remembers your choice for each system.
+- **Music:** piano while you hold, or none. Change it in Settings or from the sound button in a session.
 - **Time of day:** day, twilight, night, or automatic.
 - **Glass:** full glass, less, or solid, if you find transparency hard to read.
 - **Less movement:** keeps the light steady and stops the animations. It also follows your phone's own setting.
@@ -197,7 +203,7 @@ cd resonance/app && python3 -m http.server 8080
 
 Then open `http://localhost:8080`.
 
-**On a website.** Upload the contents of `resonance/app` to any host with HTTPS. It is about 35 MB, mostly artwork.
+**On a website.** Upload the contents of `resonance/app` to any host with HTTPS. It is about 41 MB, mostly artwork.
 
 **Tests** (Node 22):
 
@@ -226,7 +232,7 @@ Three rules the tests protect:
 2. All three languages must have the same parts.
 3. No text may promise a cure.
 
-After changing files for a website, raise the number in `resonance-4` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
+After changing files for a website, raise the number in `resonance-5` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
 
 ## How it is made
 
@@ -239,6 +245,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 | `app.css` | The whole look, including day, twilight and night |
 | `cards.js`, `text.js` | The 108 cards and all the words |
 | `sound.js` | Recordings that fade into themselves, two takes of each |
+| `music.js` | The piano that rises while you hold |
 | `haptics.js` | One pulse of the phone |
 | `stitch.js` | Draws the embroidered border |
 | `air.js` | The drifting points of light |
@@ -262,4 +269,5 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 - **Idea and direction:** Alexander Dmytruk, Hidden Laws. The 108 card artworks were supplied for this app.
 - **Nature recordings,** from Freesound, CC0. Rain: 663666 and 865323. Sea: 575560 by freezound5, 352356 by Alex_hears_things. Wind: 847257 by sandy-ogilvie, 139337 by felixblume.
 - **Low drum:** "Shamanic Meditations" by natureseye, Pixabay licence.
+- **Piano:** J. S. Bach, Goldberg Variations, Aria, played by Kimiko Ishizaka, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_01_-_Aria.ogg). F. Schubert, Impromptu in G-flat major, D. 899 No. 3, played by Chiara Bertoglio, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [source](https://commons.wikimedia.org/wiki/File:Schubert%27s_Impromptu_no._3_in_G-flat_major,_D.899_-_Chiara_Bertoglio.ogg). Both shortened, level-adjusted, looped and converted to MP3. The performers do not endorse this app.
 - **Typefaces:** EB Garamond and Inter, SIL Open Font License. The licence files are in `app/fonts`.
