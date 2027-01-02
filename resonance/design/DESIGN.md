@@ -280,3 +280,9 @@ swell. Never a flash. Less movement or Pulsing light off keeps it steady.
 No screen opens until the person has ticked that they read it and pressed
 Yes, I agree. It replaces the skippable introduction. Language comes first,
 so nobody agrees to a text they cannot read. The date stays on the device.
+
+## The ten numbers (Alexander, 2027-01-02)
+Every system carries a number, as on the calculator watch in Levashov's The
+Mirror of My Soul, vol. 1, ch. 17: a digit chooses, the same digit again
+strengthens, zero switches everything off. This must be stated in the app:
+on the read-me page, beside the numbers, and in Settings with the source.

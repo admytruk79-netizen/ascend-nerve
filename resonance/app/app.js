@@ -3,6 +3,7 @@ import { TEXT, LANGS } from './text.js';
 import { SYSTEMS, LAYERS, COUNTS, LENGTHS, BEDS, clampIntensity, band, pressAgain, poolFor, drawSpread, makeTimeline, cueAt, guideAt, breathAt, PULSE, pulseAt, drift, touchPattern, suggest, fitHold, overall, leadOf, activeOf, easeAll, noLevels, bodyAt, dialAt, RINGS, touchLevel } from './engine.js';
 import { canTouch, touch, touchOff } from './haptics.js';
 import { createMusic } from './music.js';
+import { mark, star, line, halo, HOW } from './marks.js';
 import { createAir } from './air.js';
 import { createSound } from './sound.js';
 import { drawBorder, depth } from './stitch.js';
@@ -27,6 +28,8 @@ const level = v => `${num(v)} · ${T.bands[band(v)]}`;
 const cur = () => screen === 'session' ? ses : pick;
 const sugg = (o, count) => suggest({ system: o.system, organ: o.organ, layer: leadOf(o.levels, o.layer), intensity: overall(o.levels), count });
 const bodies = o => { const v = o.levels || { [o.layer]: o.intensity }, on = LAYERS.filter(l => v[l] > 0); return on.length ? on.map(l => `${T.lay[l][0]} ${num(v[l])}`).join(', ') : T.lay[o.layer][0] + ' 0'; };
+// Ten systems, ten numbers, like the digits on the watch. Zero belongs to none of them: it switches everything off.
+const numOf = s => Object.keys(SYSTEMS).indexOf(s) + 1;
 const place = (s, o) => o ? T.org[o][0] : T.sys[s][0];
 const I = { pause: 'M9 5v14M15 5v14', play: 'M8 5l11 7-11 7z', back: 'M15 5l-7 7 7 7', fwd: 'M9 5l7 7-7 7', portal: 'M12 3l8 9-8 9-8-9z', systems: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z', deck: 'M8 4h11v14H8zM5 7v14h11', journal: 'M6 4h12v16H6zM9 9h6M9 13h6', settings: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4', sound: 'M5 10v4h3l4 4V6L8 10zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11', mute: 'M5 10v4h3l4 4V6L8 10zM16 10l5 5M21 10l-5 5', del: 'M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13' };
 const svg = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
@@ -35,20 +38,32 @@ const icon = (n, act, label, cls = '') => `<button class="icon ${cls}" data-a="$
 function look() {
   const h = new Date().getHours(), th = set.theme === 'auto' ? (h >= 7 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'twilight' : 'night') : set.theme;
   root.dataset.theme = th; root.dataset.glass = set.glass; root.lang = set.lang; root.classList.toggle('calm', calm());
-  $('#scene').style.backgroundImage = `url(art/scene-${th}.webp)`; document.title = T.name;
+  $('#scene').style.backgroundImage = `url(art/view-${th}.webp)`; root.style.setProperty('--pan', { intro: .5, portal: .5, systems: .28, deck: .72, journal: .9, settings: .1, session: .36, end: .6 }[screen] ?? .5); document.title = T.name;
   $('meta[name=theme-color]').content = { day: '#efe3c8', twilight: '#16130f', night: '#0a1822' }[th];
 }
 const keep = () => store.set('settings', set);
+// The bar stays and one drop of glass flows between its buttons.
 function nav() {
-  $('#nav').className = 'glass';
-  $('#nav').innerHTML = ['portal', 'systems', 'deck', 'journal', 'settings'].map(n => `<button data-go="${n}" ${screen === n ? 'aria-current="page"' : ''}>${svg(n)}<span>${T.nav[n]}</span></button>`).join('');
+  const n = $('#nav'); n.className = 'glass';
+  if (n.dataset.lang !== set.lang) { n.dataset.lang = set.lang; n.innerHTML = '<i class="drop"></i>' + ['portal', 'systems', 'deck', 'journal', 'settings'].map(k => `<button data-go="${k}">${svg(k)}<span>${T.nav[k]}</span></button>`).join(''); }
+  n.querySelectorAll('button').forEach(b => b.dataset.go === screen ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); flow();
 }
+function flow() { const b = $('#nav [aria-current]'), d = $('.drop'); if (b && d && b.offsetWidth) Object.assign(d.style, { left: b.offsetLeft + 'px', top: b.offsetTop + 'px', width: b.offsetWidth + 'px', height: b.offsetHeight + 'px' }); }
+addEventListener('resize', flow); document.fonts?.ready.then(flow);
+// Light on the glass: finger, tilt and scroll move it. Nothing runs while all three are still.
+let gx = 28, gy = 12, lit = 0;
+function shine(x, y) { if (calm() || set.glass === 'solid' || Math.abs(x - gx) + Math.abs(y - gy) < 3) return; gx = x; gy = y; if (!lit) lit = requestAnimationFrame(() => { lit = 0; root.style.setProperty('--gx', gx.toFixed(0) + '%'); root.style.setProperty('--gy', gy.toFixed(0) + '%'); }); }
+addEventListener('pointermove', e => shine(e.clientX / innerWidth * 100, e.clientY / innerHeight * 100), { passive: true });
+addEventListener('scroll', () => shine(28 + 44 * ((scrollY / 700) % 1), gy), { passive: true });
+addEventListener('deviceorientation', e => { if (e.gamma != null) shine(Math.max(0, Math.min(100, 50 + e.gamma * 1.4)), Math.max(0, Math.min(100, (e.beta - 10) * 1.1))); });
+addEventListener('pointerdown', e => { if (calm() || screen === 'session' || !e.target.closest?.('button,label')) return; const w = document.createElement('i'); w.className = 'wave'; w.style.left = e.clientX + 'px'; w.style.top = e.clientY + 'px'; w.onanimationend = () => w.remove(); (sheet.open ? sheet : document.body).append(w); }, { passive: true });
 // Raise TERMS when the read-me or the disclaimer changes in meaning. Everyone is then asked to agree again.
-const TERMS = 1, agreed = () => set.agreed?.v === TERMS;
+const TERMS = 2, agreed = () => set.agreed?.v === TERMS;
 const readme = () => T.intro.map(([h, p], i) => `<h2>${h}</h2>${i > 1 && i < 4 ? `<ul>${p.split('. ').map(x => `<li>${x.replace(/\.$/, '')}.</li>`).join('')}</ul>` : `<p>${p}</p>`}`).join('');
 function go(name, push = true) {
   if (!agreed()) { name = 'intro'; push = false; }
   if (screen === 'session' && name !== 'session' && name !== 'end') closeSession();
+  const way = ['portal', 'systems', 'deck', 'journal', 'settings'], a = way.indexOf(screen), b = way.indexOf(name); main.style.setProperty('--from', a < 0 || b < 0 || a === b ? '0px' : b > a ? '34px' : '-34px');
   screen = name; document.body.dataset.screen = name; if (sheet.open) sheet.close();
   if (push) history.pushState({ s: name, sub: pick.sub }, '', '');
   render(); if (!calm()) { main.classList.remove('arrive'); void main.offsetWidth; main.classList.add('arrive'); } scrollTo(0, 0); main.focus({ preventScroll: true });
@@ -77,33 +92,38 @@ const rows = () => `<div class="layers">${LAYERS.map((l, i) => `<button class="l
 const chip = (on, act, label, extra = '') => `<button class="chip" data-a="${act}" aria-pressed="${on}" ${extra}>${label}</button>`;
 
 const trace = (d, box) => `<svg class="trace" viewBox="${box}" aria-hidden="true"><path d="${d}"/><path class="run" pathLength="100" d="${d}"/></svg>`;
+const ARROW = '<svg class="arrow" viewBox="0 0 30 12" aria-hidden="true"><path d="M1 6H28M23 1.500L28 6L23 10.500"/></svg>';
 const HEX = trace('M50 1.2L99 29.4V86L50 114.3 1 86V29.4z', '0 0 100 115.47');
 
 const VIEW = {
   intro() {
     const R = T.readme;
     return `<section class="intro"><div class="chips" role="group" aria-label="${T.set.lang}">${Object.entries(LANGS).map(([k, l]) => chip(set.lang === k, 'set:lang:' + k, l)).join('')}</div>
-    <div class="glass readme"><h1>${R.title}</h1><p class="lead">${R.lead}</p>${readme()}
+    <div class="glass plate readme"><i class="sprig r"></i><p class="eyebrow">${R.title}</p><h1>${R.note}</h1>${line}<p class="lead">${R.lead}</p><div class="how">${T.how.map(([a, b], k) => `<div>${HOW[k]}<b>${a}</b><i>${b}</i></div>`).join('')}</div>${readme()}
     <label class="tick"><input type="checkbox" id="read"><span>${R.tick}</span></label><p class="hint" id="need" role="alert"></p>
-    <div class="acts"><button class="btn" data-a="agree">${R.yes}</button><button class="btn quiet" data-a="decline">${R.no}</button></div></div></section>`;
+    <div class="acts"><button class="btn" data-a="agree">${R.yes}${ARROW}</button><button class="btn quiet" data-a="decline">${R.no}</button></div></div></section>`;
   },
   portal() {
-    const dia = (n, img, cls, id = '') => `<button class="dia ${cls}" data-go="${n}" ${id}><i class="pane"><img src="${art(img, cls === 'big' ? 'cards' : 'thumbs')}" alt=""></i><span><b>${T.rows[n][0]}</b><small>${T.rows[n][1]}</small></span>${trace('M50 2.5L97.5 50 50 97.5 2.5 50z', '0 0 100 100')}</button>`;
-    return `<section class="portal"><div class="tt"><h1>${T.name}</h1><p class="tag">${T.tagline}</p></div><div class="lattice">${dia('systems', 14, 'big', 'id="gem"')}${dia('deck', 35, 'l')}${dia('journal', 83, 'r')}</div><p class="foot">${T.foot}</p></section>`;
+    const last = store.get('journal', [])[0];
+    return `<section class="portal"><i class="sprig l"></i><i class="sprig r"></i><p class="brand">${star()}<span>Hidden Laws</span></p>
+    <button class="orb" data-go="systems" id="gem" aria-label="${T.rows.systems[0]}">${halo}<i class="pane"></i></button>
+    <div class="tt"><h1>${T.name}</h1><p class="tag">${T.tagline}</p>${line}</div>
+    <div class="enter"><button class="btn go" data-go="systems"><span>${T.rows.systems[0]}</span>${ARROW}</button>${last && SYSTEMS[last.system] ? `<button class="text" data-a="last">${T.last}: ${place(last.system, last.organ)} ${ARROW}</button>` : `<p class="sub">${T.rows.systems[1]}</p>`}</div>
+    <p class="foot">${T.foot}</p></section>`;
   },
   systems() {
     const keys = Object.keys(SYSTEMS), pos = [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1], [0, 2], [1, 2], [2, 2], [.5, 3], [1.5, 3]], s = pick.system;
-    return `<section class="work ${s ? 'has' : ''}" data-sub="${s ? pick.sub : 'where'}"><div class="where"><header class="head"><div><p class="step">${T.step[0]}</p><h1>${T.pick}</h1></div></header>
-    <div class="hive ${s ? 'has' : ''}">${keys.map((k, i) => `<button class="hex" data-hex="${k}" style="--x:${pos[i][0]};--y:${pos[i][1]}" aria-pressed="${s === k}" aria-label="${T.sys[k][0]}. ${T.sys[k][1]}. ${T.cards(poolFor(CARDS, k).length)}${s === k ? '. ' + T.intensity + ' ' + level(pick.intensity) : ''}"><i class="pane"><img src="art/systems/${k}.webp" alt=""></i>${HEX}<span>${T.sys[k][0]}</span><em>${num(pick.intensity)}</em></button>`).join('')}</div>
-    <p class="foot">${s ? T.again + '. ' + T.resetHint + '.' : T.foot}</p></div>
-    ${s ? `<div class="tray glass"><div><b>${T.sys[s][0]}</b><span>${T.lay[pick.layer][0]} ${level(pick.levels[pick.layer])}</span></div><button class="btn" data-a="cont">${T.cont}</button></div>` : ''}
+    return `<section class="work ${s ? 'has' : ''}" data-sub="${s ? pick.sub : 'where'}"><div class="where"><header class="head"><div><p class="step">${T.step[0]}</p><h1>${T.pick}</h1>${line}</div></header>
+    <div class="hive ${s ? 'has' : ''}">${[1, 3].map(y => `<i class="weave l" style="--y:${y}"></i><i class="weave r" style="--y:${y}"></i>`).join('')}${keys.map((k, i) => `<button class="hex" data-hex="${k}" style="--x:${pos[i][0]};--y:${pos[i][1]}" aria-pressed="${s === k}" aria-label="${i + 1}. ${T.sys[k][0]}. ${T.sys[k][1]}. ${T.cards(poolFor(CARDS, k).length)}${s === k ? '. ' + T.intensity + ' ' + level(pick.intensity) : ''}"><i class="pane"><img src="art/systems/${k}.webp" alt=""></i>${HEX}${mark(k)}<b class="n" aria-hidden="true">${i + 1}</b><span>${T.sys[k][0]}</span><em>${num(pick.intensity)}</em></button>`).join('')}</div>
+    <div class="zero"><button data-a="zero" aria-label="0. ${T.zero}">0</button><p>${T.keys[0]}<br>${T.keys[1]}</p></div></div>
+    ${s ? `<div class="tray glass plate"><div><b>${numOf(s)} · ${T.sys[s][0]}</b><span>${T.lay[pick.layer][0]} ${level(pick.levels[pick.layer])}</span></div><button class="btn" data-a="cont">${T.cont}${ARROW}</button></div>` : ''}
     <div class="compose">${s ? compose() : ''}</div></section>`;
   },
   session() {
     return `<section class="sess" id="sess"><div class="wash" id="wash"></div><div class="aura"></div><div class="warm"></div><header class="top"><b id="where"></b><span></span>${icon(ses.bed === 'silence' ? 'mute' : 'sound', 'sound', T.sound)}</header>
     <div class="stage" id="stage"><div class="body" id="hold" role="button" tabindex="0" aria-label="${T.holdCard}"><canvas id="dim"></canvas><canvas id="lit"></canvas><div class="art" id="art"></div></div>${ses.cards.length > 1 ? icon('back', 'prev', T.prev, 'turn l') + icon('fwd', 'next', T.nextCard, 'turn r') : ''}</div>
     <div class="words"><h1 id="ttl"></h1><p class="ph" id="phr"></p><p class="guide" id="guide"></p><p class="cue" id="cue" aria-hidden="true"></p></div>
-    <div class="dock glass"><div class="ctl"><button class="dialbtn" data-a="dial" aria-label="${T.openDial}">${dial(false, '')}</button><div><button class="body-pick" data-a="nextBody"><span class="lname"></span>${svg('fwd')}</button><div class="step3"><button class="plus" data-a="minus" aria-label="${T.weaker}">−</button><b class="lvl short"></b><button class="plus" data-a="plus" aria-label="${T.stronger}">+</button></div></div></div><div class="keys">${icon(ses.paused ? 'play' : 'pause', 'pause', T.pause)}<button class="btn quiet" data-a="free" aria-pressed="${ses.free}">${T.free}</button><button class="btn quiet" data-a="too">${T.too}</button><button class="btn" data-a="end">${T.end}</button></div></div></section>`;
+    <div class="dock glass plate"><div class="ctl"><button class="dialbtn" data-a="dial" aria-label="${T.openDial}">${dial(false, '')}</button><div><button class="body-pick" data-a="nextBody"><span class="lname"></span>${svg('fwd')}</button><div class="step3"><button class="plus" data-a="minus" aria-label="${T.weaker}">−</button><b class="lvl short"></b><button class="plus" data-a="plus" aria-label="${T.stronger}">+</button></div></div></div><div class="keys">${icon(ses.paused ? 'play' : 'pause', 'pause', T.pause)}<button class="btn quiet" data-a="free" aria-pressed="${ses.free}">${T.free}</button><button class="btn quiet" data-a="too">${T.too}</button><button class="btn" data-a="end" aria-label="0. ${T.end}"><span aria-hidden="true">0 · </span>${T.end}</button></div></div></section>`;
   },
   end() {
     return `<section class="narrow"><header class="head"><div><p class="step">${place(draft.system, draft.organ)} · ${T.minutesShort(draft.minutes)} · ${bodies(draft)}${draft.held >= 5 ? ' · ' + T.heldFor(clock(draft.held)) : ''}</p><h1>${draft.done ? T.endTitle : T.endEarly}</h1></div></header>
@@ -125,7 +145,7 @@ const VIEW = {
     return `<section class="narrow"><header class="head"><h1>${T.nav.settings}</h1></header>${group(S.lang, 'lang', LANGS)}${group(S.theme, 'theme', S.themes)}${group(S.glass, 'glass', S.glasses)}${group(T.music, 'music', T.tunes)}
     <div class="card glass" style="padding:14px 0 8px"><div style="padding:0 20px"><label for="vol">${S.volume}</label><input id="vol" type="range" min="0" max="1" step="0.05" value="${set.volume}" style="width:100%;--v:${set.volume * 100}"></div>${tog('follow', S.follow)}${tog('touch', S.touch)}${canTouch() ? '' : `<p class="hint" style="padding:0 20px 10px">${S.noTouch}</p>`}${tog('pulse', S.pulse)}${tog('motion', S.motion)}</div>
     <div class="card glass opt"><h2>${S.wear}</h2>${!w.available ? `<p class="hint">${S.wearNone}</p>` : w.state === 'connected' ? `${w.records.length ? w.records.map(r => `<p>${S.wearMetrics[r.metric]}: <b>${num(r.value)} ${r.unit}</b> <span class="hint">${new Date(r.timestamp).toLocaleString(set.lang)}</span></p>`).join('') : `<p>${w.issue ? S.wearError : S.wearEmpty}</p>`}<div class="chips">${chip(false, 'wear:read', S.wearRead)}${chip(false, 'wear:off', S.wearOff)}</div>` : `${w.state === 'denied' ? `<p>${S.wearDenied}</p>` : w.state === 'error' ? `<p>${S.wearError}</p>` : ''}<div class="chips">${chip(false, 'wear:on', S.wearConnect)}</div>`}</div>
-    <div class="card glass opt"><p>${T.intro[2][1]}</p><p class="hint">${T.readme.when(new Date(set.agreed.at).toLocaleDateString(set.lang))}</p><div class="chips">${chip(false, 'readme', S.replay)}</div><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
+    <div class="card glass opt"><p>${T.intro[2][1]}</p><p class="hint">${T.readme.when(new Date(set.agreed.at).toLocaleDateString(set.lang))}</p><div class="chips">${chip(false, 'readme', S.replay)}</div><h2>${T.watch[0]}</h2><p class="hint">${T.watch[1]}</p><h2>${S.credits}</h2><p class="hint">${T.credits}</p></div></section>`;
   },
 };
 const card = id => CARDS[id - 1];
@@ -137,12 +157,12 @@ function sugLine() {
 function compose() {
   const s = pick.system, orgs = SYSTEMS[s].organs, pool = poolFor(CARDS, s, pick.organ).length, count = Math.min(pick.count, pool), sug = sugg(pick, count), mins = pick.minutes || sug.minutes;
   const grp = (t, inner) => `<fieldset><legend>${t}</legend>${inner}</fieldset>`;
-  return `<div class="backrow head" style="margin:0">${icon('back', 'where', T.back)}<h1>${T.sys[s][0]}</h1></div>
+  return `<div class="backrow head" style="margin:0">${icon('back', 'where', T.back)}<h1>${numOf(s)} · ${T.sys[s][0]}</h1></div>
   ${grp(T.step[0], `<div class="chips">${orgs.length > 1 ? chip(!pick.organ, 'org:', T.whole) : ''}${orgs.map(o => chip(pick.organ === o || orgs.length === 1, 'org:' + o, T.org[o][0])).join('')}</div>`)}
   ${grp(T.step[1], `<div class="bodies"><div class="dialwrap"><img src="art/systems/${s}.webp" alt="">${dial(true, '')}</div>${rows()}</div><p class="hint">${T.dialHint}</p>`)}
   <div class="card glass">${intensityRow()}</div>
   ${grp(T.step[2], `<div class="pair"><div class="chips">${COUNTS.map(n => chip(count === n || (count < n && n === pick.count), 'cnt:' + n, T.cards(n), n > pool && n !== COUNTS.find(c => c >= pool) ? 'disabled' : '')).join('')}</div><div class="chips">${LENGTHS.map(n => chip(mins === n, 'min:' + n, T.minutes(n))).join('')}</div></div>${pick.count > pool ? `<p class="hint" style="margin-top:8px">${T.fewer(pool)}</p>` : ''}`)}
-  <p class="hint sug" id="sug">${sugLine()}</p><button class="btn" data-a="begin">${T.beginSession}</button>`;
+  <p class="hint sug" id="sug">${sugLine()}</p><button class="btn" data-a="begin">${T.beginSession}${ARROW}</button>`;
 }
 function grid() {
   const q = deckQ.trim().toLocaleLowerCase(), l = CARDS.filter(c => (!deckS || c.s === deckS) && (!q || (c.t[set.lang] + ' ' + c.p[set.lang] + ' ' + T.org[c.o][0] + ' ' + T.sys[c.s][0]).toLocaleLowerCase().includes(q)));
@@ -290,6 +310,7 @@ const saveEntry = () => { draft.note = $('#note').value.trim(); store.set('journ
 const DO = {
   agree() { if (!$('#read').checked) { $('#need').textContent = T.readme.need; return $('#read').focus(); } set.agreed = { v: TERMS, at: Date.now() }; keep(); go('portal'); },
   decline() { $('#read').checked = false; $('#need').textContent = T.readme.declined; },
+  zero() { Object.assign(pick, { system: null, organ: null, first: null, levels: noLevels(), sub: 'where' }); buzz(50); render(); say(T.zeroDone); main.querySelector('[data-a=zero]')?.focus({ preventScroll: true }); },
   readme() { openSheet(`<div class="readme"><h1>${T.readme.title}</h1>${readme()}<button class="btn" data-a="close">${T.close}</button></div>`); }, cont() { pick.sub = 'compose'; go('systems'); }, where() { pick.sub = 'where'; go('systems'); },
   org(v) { pick.organ = SYSTEMS[pick.system].organs.length > 1 ? v || null : null; pick.first = null; redo('org:' + v); }, lay(v) { const o = cur(); if (o.layer === v) { setIntensity(pressAgain(o.levels[v])); buzz([20, 40, 20]); } else { o.layer = v; paint(); plan(); buzz(20); } },
   nextBody() { ses.layer = LAYERS[(LAYERS.indexOf(ses.layer) + 1) % 5]; paint(); buzz(20); say(`${T.lay[ses.layer][0]} ${level(ses.levels[ses.layer])}`); },
@@ -300,6 +321,7 @@ const DO = {
   sound() { openSheet(`<div class="card"><h2 style="margin-bottom:14px;font-size:1.6rem">${T.sound}</h2><div class="chips">${[...BEDS, 'silence'].map(b => chip(ses.bed === b, 'bed:' + b, T.beds[b])).join('')}</div><h2 style="margin:22px 0 14px;font-size:1.6rem">${T.music}</h2><div class="chips">${Object.entries(T.tunes).map(([k, l]) => chip(set.music === k, 'tune:' + k, l)).join('')}</div></div>`); },
   tune(v) { set.music = v; keep(); music.load(v); sheet.close(); },
   bed(v) { ses.bed = v; store.set('bed-' + ses.system, v); if (!ses.paused) sound.play(v); else { sound.play(v).then(() => ses?.paused && sound.pause()); } main.querySelector('[data-a=sound]').innerHTML = svg(v === 'silence' ? 'mute' : 'sound'); sheet.close(); },
+  last() { const e = store.get('journal', [])[0]; Object.assign(pick, { system: e.system, organ: e.organ || null, first: null, layer: e.layer || 'physical', levels: { ...noLevels(), ...(e.levels || { [e.layer]: e.intensity }) }, sub: 'compose' }); go('systems'); },
   save() { saveEntry(); go('journal'); }, repeat() { saveEntry(); Object.assign(pick, { system: draft.system, organ: draft.organ, layer: draft.layer, levels: { ...draft.levels }, sub: 'compose' }); go('systems'); },
   sys(v) { deckS = v || null; main.querySelectorAll('.find .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.a === 'sys:' + v)); grid(); }, close() { sheet.close(); },
   work(id) { const c = card(+id); Object.assign(pick, { system: c.s, organ: SYSTEMS[c.s].organs.length > 1 ? c.o : null, first: c.id, count: 1, sub: 'compose' }); go('systems'); },
@@ -320,6 +342,11 @@ document.addEventListener('input', e => {
   if (e.target.id === 'slider') setIntensity(e.target.value);
   if (e.target.id === 'q') { deckQ = e.target.value; grid(); }
   if (e.target.id === 'vol') { set.volume = +e.target.value; e.target.style.setProperty('--v', set.volume * 100); keep(); }
+});
+// The number keys of a keyboard work like the watch: 1 to 9 choose and strengthen, 0 switches off.
+addEventListener('keydown', e => {
+  if (sheet.open || !/^[0-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range') return;
+  if (e.key === '0') { if (screen === 'session') DO.end(); else if (screen === 'systems') DO.zero(); } else if (screen === 'systems') hexPress(Object.keys(SYSTEMS)[e.key - 1]);
 });
 addEventListener('keydown', e => { if (screen === 'session' && !sheet.open && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') { if (e.key === ' ') { e.preventDefault(); pause(); } if (e.key === 'ArrowRight') jump(1); if (e.key === 'ArrowLeft') jump(-1); } });
 createAir($('#air'), () => ({ theme: screen === 'session' ? 'night' : root.dataset.theme, calm: calm(), lift: ses ? ses.h : 0 }));

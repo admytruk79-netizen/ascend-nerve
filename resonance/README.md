@@ -8,7 +8,7 @@ Resonance Cards is a healing practice you hold in your hand. It joins 108 embroi
 
 ![Home and the ten systems](docs/home.jpg)
 
-**Using it:** [Your first session](#your-first-session) · [The idea](#the-idea) · [The dial](#the-dial) · [Press and hold](#press-and-hold) · [Systems and organs](#systems-and-organs) · [Time](#time) · [Everything else](#everything-else-in-the-app) · [Safety](#safety) · [Questions](#questions)
+**Using it:** [Your first session](#your-first-session) · [The idea](#the-idea) · [The ten numbers](#the-ten-numbers) · [The dial](#the-dial) · [Press and hold](#press-and-hold) · [Systems and organs](#systems-and-organs) · [Time](#time) · [Everything else](#everything-else-in-the-app) · [Safety](#safety) · [Questions](#questions)
 
 **Building it:** [Install](#install) · [Change something](#change-something) · [How it is made](#how-it-is-made) · [What is not finished](#what-is-not-finished) · [Credits](#credits)
 
@@ -17,7 +17,7 @@ Resonance Cards is a healing practice you hold in your hand. It joins 108 embroi
 ## Your first session
 
 1. Open the app, read **Read me first**, tick the box and press **Yes, I agree**. You do this once. Then press the large diamond, **Begin a session**.
-2. Press a system, for example **Circulatory**. Press it again to go one step stronger. Then press **Continue**.
+2. Press a number, for example **4, Circulatory**. Press it again to go one step stronger. **0** switches everything off. Then press **Continue**.
 3. Look at the dial. Each circle is one body. Leave it as it is, or draw round a circle with your finger.
 4. Press **Begin session**.
 5. Put your finger on the card and keep it there. The light and the phone begin to pulse together, and the embroidered border lights up stitch by stitch.
@@ -25,7 +25,7 @@ Resonance Cards is a healing practice you hold in your hand. It joins 108 embroi
 
 **In a hurry?** Press a system and simply keep holding. The session starts under your finger.
 
-**Too much?** Press **Too intense**. All five bodies become gentler at once. **End** stops everything.
+**Too much?** Press **Too intense**. All five bodies become gentler at once. **0 · End** stops everything.
 
 ## The idea
 
@@ -42,8 +42,28 @@ The cards, breath, sound, colour, pulse, vibration, guidance and suggested time 
 **Where it comes from**
 
 - **Steiner:** the human being as more than a physical body. The app uses five: Physical, Etheric, Astral, Mental and I. Steiner usually spoke of four; here the Mental body, the level of form and thought, is named separately.
-- **Levashov's watch:** the principle that a press chooses, more presses strengthen, and the press itself starts the action. We found no published frequencies or timings for that device, so none are claimed here.
+- **Levashov's watch:** in *The Mirror of My Soul*, volume 1, chapter 17, "My psi-toys", Nikolai Levashov describes an electronic watch with a calculator. Each digit was tied to an organ or system, pressing the same digit again made it stronger, and zero switched everything off. See [The ten numbers](#the-ten-numbers).
 - **Ukrainian embroidery:** every system has its own folk motif, and the border of each card is cross-stitch.
+
+## The ten numbers
+
+They work like the buttons on that watch.
+
+| Press | What happens |
+|---|---|
+| **1** to **10** | Chooses a system |
+| The same number again | One step stronger, up to 9 |
+| Keep holding it | The session starts |
+| **0** | Everything is off |
+
+| | | | | |
+|---|---|---|---|---|
+| **1** Nervous | **2** Digestive | **3** Endocrine | **4** Circulatory | **5** Muscles and bones |
+| **6** Immune | **7** Urinary | **8** Respiratory | **9** Reproductive | **10** Skin |
+
+On a computer, the number keys 1 to 9 and 0 do the same.
+
+**What is ours, not his.** Which number belongs to which system, the five circles, the cards, the music, and the size of each step. In the book, as quoted in search results, each extra press multiplied the strength by ten. Here it is one step out of nine. This app is not his device and is not connected with him or his organisation. We have read parts of that chapter in search results, not the whole chapter.
 
 ## The dial
 
@@ -236,7 +256,7 @@ Three rules the tests protect:
 2. All three languages must have the same parts.
 3. No text may promise a cure.
 
-After changing files for a website, raise the number in `resonance-6` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
+After changing files for a website, raise the number in `resonance-7` at the top of `app/sw.js`. Otherwise returning visitors keep the old version.
 
 ## How it is made
 
