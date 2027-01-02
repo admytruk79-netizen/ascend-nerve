@@ -186,7 +186,7 @@ A small gold diamond marks what belongs to membership. The membership page appea
 
 Always free: the disclaimer, **Too intense**, **0**, **Hands free**, and everything that makes the app usable for disabled people.
 
-**Nothing can be bought yet.** Payment is not connected and there is no price.
+**Paying** goes through Google Play, in the Android app only. The app shows the price Google Play gives it, and until the membership exists there it says that nothing can be charged. Members keep their membership offline. They cancel in Google Play.
 
 ## Everything else in the app
 
@@ -253,6 +253,20 @@ Then open `http://localhost:8080`.
 node --test resonance/app/engine.test.mjs
 ```
 
+## Google Play
+
+The same workflow also builds the store version, without the test switch in Settings. It is signed, and offered as `resonance-cards-play-bundle`, once four secrets are saved in this repository: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. ASCEND Keys uses the same four names.
+
+1. In Play Console, create the app **Resonance Cards**.
+2. Upload the bundle to **Internal testing**. Its package name is `com.hiddenlaws.resonancecards`.
+3. Under **Subscriptions**, create `resonance_membership` with two base plans that renew by themselves: monthly and yearly. Set the prices there. A free trial is an offer on a base plan.
+4. Add your own account under **License testing**, so that your test purchases are not charged.
+5. Install the app from the internal testing link and buy.
+
+The names must match exactly. Introductory prices other than a free trial are not shown by the app.
+
+There is no server, so the app trusts what Google Play tells the phone. A determined person could get round that. Checking purchases on a server would close it.
+
 ## Change something
 
 | To change | Open | Look for |
@@ -269,6 +283,7 @@ node --test resonance/app/engine.test.mjs
 | A card's picture | `app/art/cards` and `app/art/thumbs` | `001.webp` to `108.webp` |
 | The border patterns | `app/stitch.js` | `PAL`, `cell` |
 | What is free | `app/plan.js` | `FREE` |
+| The name of the product in Google Play | `app/membership.js` | `PRODUCT` |
 
 Three rules the tests protect:
 
@@ -292,6 +307,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 | `music.js` | The piano that rises while you hold |
 | `haptics.js` | One pulse of the phone |
 | `plan.js` | What is free and what belongs to membership |
+| `membership.js` | Buying, restoring and checking membership with Google Play |
 | `marks.js` | The ten line icons, the star and the gold lines |
 | `stitch.js` | Draws the embroidered border |
 | `air.js` | The drifting points of light |
@@ -308,7 +324,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, nothing loaded from
 - The Ukrainian and Russian guidance needs a careful read by a native speaker.
 - Watch readings are not connected. If they ever are, they will only be shown. They will never steer a session.
 - **Before Google Play:** a lawyer's look at the disclaimer, a signing key, a privacy policy page, a store listing, and a check of every sentence against Google's rules on health claims.
-- **Membership cannot be paid for.** It needs a price, a Google Play developer account and Google's payment system. Settings has a switch that opens membership for testing. Set `TESTING` to `false` in `app/plan.js` before the app goes to a store.
+- **Membership has not been bought for real yet.** The code is ready and was tested with a stand-in for Google Play. See [Google Play](#google-play).
 - There is no iPhone app.
 
 ## Credits

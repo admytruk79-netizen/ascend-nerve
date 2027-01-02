@@ -7,6 +7,12 @@
     "www": "rm -rf www && cp -r ../app www && rm -f www/engine.test.mjs www/package.json www/sw.js",
     "build": "npm run www && npx cap add android && npx cap sync android"
   },
-  "dependencies": { "@capacitor/android": "^8.4.2", "@capacitor/core": "^8.4.2" },
-  "devDependencies": { "@capacitor/cli": "^8.4.2" }
+  "dependencies": {
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/core": "^8.4.2",
+    "cordova-plugin-purchase": "^13.20.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.2"
+  }
 }

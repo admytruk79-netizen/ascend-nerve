@@ -46,3 +46,33 @@ jobs:
         with:
           name: resonance-cards-apk
           path: resonance/android-app/android/app/build/outputs/apk/debug/app-debug.apk
+      # The store version: no test switch, and signed when the four signing secrets are saved in this repository.
+      - name: Build the Google Play bundle
+        working-directory: resonance/android-app/android
+        env:
+          STORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          P=app/src/main/assets/public/plan.js
+          sed -i 's/export const TESTING = true;/export const TESTING = false;/' $P
+          grep -q 'export const TESTING = false;' $P
+          sed -i -E 's/versionCode (= )?1$/versionCode \1${{ github.run_number }}/; s/versionName (= )?"1.0"/versionName \1"1.0.${{ github.run_number }}"/' app/build.gradle
+          grep -qE 'versionCode (= )?${{ github.run_number }}$' app/build.gradle
+          ./gradlew bundleRelease --no-daemon -q
+          B=app/build/outputs/bundle/release/app-release.aab
+          unzip -p $B base/assets/public/plan.js | grep -q 'TESTING = false'
+          unzip -p $B base/manifest/AndroidManifest.xml | grep -aq 'com.android.vending.BILLING'
+          if [ -z "$STORE_B64" ]; then echo "::notice::The Play bundle builds. It is not signed, because the signing secrets are not saved in this repository."; exit 0; fi
+          printf '%s' "$STORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          jarsigner -keystore "$RUNNER_TEMP/upload.jks" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 $B "$KEY_ALIAS" >/dev/null
+          rm "$RUNNER_TEMP/upload.jks"
+          jarsigner -verify $B | grep -q 'jar verified'
+          mkdir -p play && cp $B play/resonance-cards-${{ github.run_number }}.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resonance-cards-play-bundle
+          path: resonance/android-app/android/play/*.aab
+          if-no-files-found: ignore

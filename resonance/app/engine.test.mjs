@@ -63,3 +63,26 @@ test('free version: limits hold, the first session is a gift, members are left a
   const u = o => usesTaste({ member: false, tasted: true, done: false, spent: 10, ...o }); assert.ok(!u({}) && u({ done: true }) && u({ spent: 60 }) && !u({ done: true, tasted: false }) && !u({ done: true, member: true }));
   for (const s of FREE.systems) assert.ok(E.SYSTEMS[s]);
 });
+
+const phase = (price, billingPeriod, paymentMode = 'PayAsYouGo') => ({ price: '$' + price, priceMicros: price * 1e6, billingPeriod, paymentMode, billingCycles: paymentMode === 'FreeTrial' ? 1 : 0 });
+test('membership plans: prices and trials come from Google Play, unknown offers are skipped', async () => {
+  const { plansFrom } = await import('./membership.js'), m = { pricingPhases: [phase(5, 'P1M')] }, y = { pricingPhases: [phase(40, 'P1Y')] }, t = { pricingPhases: [phase(0, 'P1W', 'FreeTrial'), phase(40, 'P1Y')] };
+  assert.deepEqual(plansFrom([y, m, t]).map(p => [p.key, p.price, p.trial]), [['month', '$5', 0], ['year', '$40', 7]]);
+  assert.deepEqual(plansFrom([{ pricingPhases: [phase(1, 'P1M'), phase(5, 'P1M')] }, { pricingPhases: [phase(5, 'P3M')] }, {}, null]), []); assert.deepEqual(plansFrom(), []);
+});
+function fakePlay({ has = false, order = () => undefined, restore = () => undefined } = {}) {
+  const h = {}, when = { productUpdated: f => (h.p = f, when), approved: f => (h.a = f, when), verified: f => (h.v = f, when) }, s = { has, finished: 0 };
+  s.pay = () => { s.has = true; h.a({ verify: () => h.v({ finish: () => s.finished++ }) }); };
+  s.cdv = { Platform: { GOOGLE_PLAY: 'g' }, ProductType: { PAID_SUBSCRIPTION: 'sub' }, ErrorCode: { PAYMENT_CANCELLED: 7 }, store: { register() {}, when: () => when, error() {}, initialize: async () => [], owned: () => s.has, restorePurchases: async () => restore(s), get: () => ({ offers: [{ pricingPhases: [phase(5, 'P1M')], order: async () => order(s) }] }) } };
+  return s;
+}
+test('membership: buying, cancelling, waiting, losing it, and staying a member offline', async () => {
+  const { createMembership } = await import('./membership.js'); let kept = false; const mk = (f, load = () => kept) => createMembership({ get: () => f.cdv, load, save: v => kept = v });
+  let f = fakePlay({ order: s => s.pay() }), m = mk(f); await m.start(); assert.equal(m.owned, false); assert.equal(await m.buy('month'), 'member'); assert.ok(m.owned && kept && f.finished === 1);
+  f = fakePlay({ restore: () => ({ isError: true, code: 1, message: 'offline' }) }); m = mk(f); await m.start(); assert.equal(m.owned, true, 'offline keeps membership');
+  f = fakePlay(); m = mk(f); await m.start(); assert.equal(m.owned, false, 'an ended membership closes'); assert.equal(kept, false);
+  f = fakePlay({ order: () => ({ isError: true, code: 7 }) }); m = mk(f); await m.start(); assert.equal(await m.buy('month'), 'cancelled');
+  f = fakePlay({ order: () => ({ isError: true, code: 3 }) }); m = mk(f); await m.start(); await assert.rejects(m.buy('month')); await assert.rejects(m.buy('year'));
+  f = fakePlay(); m = mk(f); await m.start(); assert.equal(await m.buy('month'), 'waiting'); f.pay(); assert.equal(m.owned, true);
+  m = createMembership({ get: () => undefined }); assert.equal(await m.start(), false); assert.equal(m.available, false); await assert.rejects(m.restore());
+});

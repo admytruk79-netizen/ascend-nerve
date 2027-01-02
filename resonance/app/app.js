@@ -8,6 +8,7 @@ import { createAir } from './air.js';
 import { createSound } from './sound.js';
 import { drawBorder, depth } from './stitch.js';
 import { TESTING, FREE, allows, bodyOpen, usesTaste, fitFree } from './plan.js';
+import { createMembership } from './membership.js';
 import { createWearableCore, wearableMetrics } from './wearable.js';
 
 const $ = s => document.querySelector(s), main = $('#main'), root = document.documentElement, sheet = $('#sheet');
@@ -18,8 +19,9 @@ if (!TEXT[set.lang]) set.lang = 'en';
 const pick = { system: null, organ: null, layer: 'physical', levels: noLevels(), count: 3, minutes: null, get intensity() { return overall(this.levels); }, sub: 'where', first: null };
 let screen = '', T = TEXT[set.lang], ses = null, deckQ = '', deckS = null, wear = null, draft = null;
 const sound = createSound(), music = createMusic(), wearable = createWearableCore({ provider: globalThis.ResonanceWearableProvider || null });
-// Real purchases are not connected yet, so only the test switch can open membership.
-const member = () => TESTING && set.member === true, taste = () => store.get('taste', false), body = l => bodyOpen(member(), taste(), l), may = (kind, v) => allows(member(), kind, v);
+const play = createMembership({ load: () => store.get('member', false), save: v => store.set('member', v), changed: memberChanged });
+// The test switch works only in test builds. In the store version Google Play alone decides.
+const member = () => play.owned || TESTING && set.member === true, taste = () => store.get('taste', false), body = l => bodyOpen(member(), taste(), l), may = (kind, v) => allows(member(), kind, v);
 const calm = () => set.motion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const art = (id, d = 'cards') => `art/${d}/${String(id).padStart(3, '0')}.webp`;
@@ -300,7 +302,7 @@ function finish(done) {
 document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); if (!document.hidden && screen === 'session') navigator.wakeLock?.request('screen').then(l => lock = l).catch(() => {}); });
 
 /* sheets */
-function openSheet(html) { sheet.innerHTML = html; sheet.showModal(); sheet.scrollTop = 0; }
+function openSheet(html) { sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; }
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
 function cardSheet(id) {
   const c = card(id);
@@ -314,11 +316,32 @@ async function exportJournal() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const saveEntry = () => { draft.note = $('#note').value.trim(); store.set('journal', [draft, ...store.get('journal', [])]); };
+// What can be bought, told plainly: the price, when it renews, and how to stop it.
+function offers() {
+  const M = T.member, shut = l => `<button class="btn ${member() || !play.plans.length ? '' : 'quiet'}" data-a="close">${l}</button>`;
+  if (member()) return `<p><b>${M.on}</b></p>${play.owned ? `<button class="btn quiet" data-a="manage">${M.manage}</button>` : ''}${shut(T.close)}`;
+  const note = '<p class="hint" id="paynote" role="status"></p>', again = play.available ? `<button class="link" data-a="restore">${M.restore}</button>` : '';
+  if (!play.plans.length) return `<p><b>${M.soon}</b></p>${note}${shut(M.later)}${again}`;
+  return `<div class="buys">${play.plans.map(p => `<button class="btn" data-a="buy:${p.key}"><span>${p.trial ? M.trial(p.trial, p.price, p.key) : M.per[p.key](esc(p.price))}</span></button>`).join('')}</div><p class="hint">${M.terms}</p>${note}${shut(M.later)}${again}`;
+}
+// Google Play answered. Never redraw under someone who is in a session.
+function memberChanged() {
+  if (!agreed() || !screen) return;
+  if (sheet.open && $('#sheet .member')) DO.member();
+  if (play.owned && !pick.opened) { pick.opened = true; if (pick.count === 1) Object.assign(pick, { count: 3, minutes: null }); }
+  if (['systems', 'deck', 'journal', 'settings'].includes(screen) && !document.activeElement?.matches('input,textarea')) { const y = scrollY; render(); scrollTo(0, y); }
+}
 const DO = {
   member() {
     const M = T.member, list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
-    openSheet(`<div class="card member"><p class="eyebrow">${M.title}</p><h1>${M.head}</h1>${line}<p class="lead">${M.lead}</p><div class="plans"><div><h2>${M.free}</h2>${list(M.frees)}</div><div class="full"><h2>${M.full}</h2>${list(M.fulls)}</div></div><p class="hint">${M.same}</p><p><b>${M.soon}</b></p><button class="btn" data-a="close">${member() ? T.close : M.later}</button></div>`);
+    openSheet(`<div class="card member"><p class="eyebrow">${M.title}</p><h1>${M.head}</h1>${line}<p class="lead">${M.lead}</p><div class="plans"><div><h2>${M.free}</h2>${list(M.frees)}</div><div class="full"><h2>${M.full}</h2>${list(M.fulls)}</div></div><p class="hint">${M.same}</p>${offers()}</div>`);
   },
+  buy(k) {
+    const M = T.member, say2 = t => { const m = $('#paynote'); if (m) m.textContent = t; }, lock = on => sheet.querySelectorAll('[data-a^=buy],[data-a=restore]').forEach(b => b.disabled = on);
+    say2(M.opening); lock(true); play.buy(k).then(r => say2(r === 'waiting' && !play.owned ? M.wait : ''), () => say2(M.fail)).finally(() => lock(false));
+  },
+  restore() { const M = T.member, m = $('#paynote'); m.textContent = M.checking; play.restore().then(v => { if (!v && m.isConnected) m.textContent = M.nothing; }, () => { if (m.isConnected) m.textContent = M.fail; }); },
+  manage() { play.manage(); },
   agree() { if (!$('#read').checked) { $('#need').textContent = T.readme.need; return $('#read').focus(); } set.agreed = { v: TERMS, at: Date.now() }; keep(); go('portal'); },
   decline() { $('#read').checked = false; $('#need').textContent = T.readme.declined; },
   zero() { Object.assign(pick, { system: null, organ: null, first: null, levels: noLevels(), sub: 'where' }); buzz(50); render(); say(T.zeroDone); main.querySelector('[data-a=zero]')?.focus({ preventScroll: true }); },
@@ -363,4 +386,6 @@ addEventListener('keydown', e => {
 addEventListener('keydown', e => { if (screen === 'session' && !sheet.open && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') { if (e.key === ' ') { e.preventDefault(); pause(); } if (e.key === 'ArrowRight') jump(1); if (e.key === 'ArrowLeft') jump(-1); } });
 createAir($('#air'), () => ({ theme: screen === 'session' ? 'night' : root.dataset.theme, calm: calm(), lift: ses ? ses.h : 0 }));
 history.replaceState({ s: 'portal' }, ''); go('portal', false);
+// Inside the Android app Google Play becomes available once the phone side is ready.
+if (globalThis.Capacitor) { document.addEventListener('deviceready', () => play.start()); setTimeout(() => play.start(), 1500); document.addEventListener('resume', () => play.refresh()); }
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !globalThis.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});

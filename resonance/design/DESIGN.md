@@ -309,3 +309,10 @@ Physical and Etheric stay free (our choice of two: vibration and breath).
 Membership is offered once, after the first finished session, never straight
 after the agreement. Safety and accessibility are never behind it, and the
 offer never says that paying makes the practice stronger.
+
+## Paying through Google Play (Alexander, 2027-01-02)
+One subscription, `resonance_membership`, monthly or yearly. The price lives
+in Play Console and nowhere in the code. The page states the price, that it
+renews, and how to cancel, and "Not now" stays as easy to find as buying.
+An offline phone keeps its membership; only a clear answer from Google Play
+ends it, and never in the middle of a session.
