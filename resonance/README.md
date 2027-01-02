@@ -2,9 +2,9 @@
 
 **Choose a place in the body. Choose how strongly each of your five bodies takes part. Then press, and keep holding.**
 
-Resonance Cards is a healing practice you hold in your hand. It joins 108 embroidered cards, the organs and systems of the body, Rudolf Steiner's view of the human being as several bodies, and one simple gesture: a press that works for as long as you keep it.
+Resonance Cards is a well-being modality you hold in your hand. It joins 108 embroidered cards, the organs and systems of the body, Rudolf Steiner's view of the human being as several bodies, and one simple gesture: a press that works for as long as you keep it.
 
-> **Read this first.** This is a personal, symbolic practice. It is not medical care. The app opens only after you have read its first page, ticked that you understand it, and pressed **Yes, I agree**. The full text is under [Safety](#safety).
+> **Read this first.** This is a personal, symbolic well-being modality. It is not medical care. The app opens only after you have read its first page, ticked that you understand it, and pressed **Yes, I agree**. The full text is under [Safety](#safety).
 
 ![Home and the ten systems](docs/home.jpg)
 
@@ -188,7 +188,7 @@ Suggested hold for one card, with the heart:
 
 Everyone agrees to these points before the app opens. You can read them again in Settings.
 
-- This is a symbolic practice. It does not diagnose, treat or cure any condition. If something worries you, see a doctor, and keep taking any treatment you have been given.
+- This is a symbolic well-being modality. It does not diagnose, treat or cure any condition. If something worries you, see a doctor, and keep taking any treatment you have been given.
 - **Pacemaker or other implant:** keep the phone away from it. Do not use Hands free there.
 - **Sensitive to flickering light:** turn off **Pulsing light** before you begin. The light is always slow, at most two soft swells a second, but sensitivity differs from person to person.
 - Do not use it while driving, or when you need to stay alert.

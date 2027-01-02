@@ -49,6 +49,6 @@ test('dial: a finger finds the right circle and amount', () => {
 test('languages have the same parts, and no cure is promised', () => {
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' ? keys(v, p + k + '.') : [p + k]), e = keys(TEXT.en);
   for (const l of ['uk', 'ru']) assert.deepEqual(keys(TEXT[l]), e);
-  for (const l in TEXT) { const { intro, ...rest } = TEXT[l]; assert.doesNotMatch(JSON.stringify(rest), /\b(cures?|heals?|treats?)\b|вилік|исцел|вылеч/i); assert.match(intro[2][1], /not medical care|не є медичною|не является медицинской/); assert.match(intro[3][1], /pacemaker|кардіостимулятор|кардиостимулятор/); }
+  for (const l in TEXT) { const { intro, ...rest } = TEXT[l]; assert.doesNotMatch(JSON.stringify(rest), /\b(cures?|heals?|treats?)\b|вилік|исцел|вылеч/i); assert.doesNotMatch(JSON.stringify(TEXT[l]), /healing|цілющ|зцілен|целительн/i); assert.match(intro[2][1], /not medical care|не є медичною|не является медицинской/); assert.match(intro[3][1], /pacemaker|кардіостимулятор|кардиостимулятор/); }
 });
 test('wearable contract matches the tested one', () => assert.equal(fs.readFileSync(new URL('wearable.js', here), 'utf8'), fs.readFileSync(new URL('../wearable.mjs', here), 'utf8')));

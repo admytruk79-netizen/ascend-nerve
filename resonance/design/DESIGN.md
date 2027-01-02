@@ -295,3 +295,9 @@ The embroidery is Alexander's own: star or sun in the middle of the home
 screen, flowers from the corners, half medallions in the gaps of the
 honeycomb. It never sits behind text. No anatomy drawings. The heading of
 step one is "З чим ти хочеш працювати?".
+
+## A well-being modality (Alexander, 2027-01-02)
+The app calls itself a well-being modality. The word healing is not used for it, in any
+language. Ukrainian and Russian say "метод для доброго самопочуття" and "метод для хорошего
+самочувствия", because "модальність" and
+"модальность" belong to logic and music and would not be understood.
